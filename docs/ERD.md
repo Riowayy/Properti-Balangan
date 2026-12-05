@@ -1,39 +1,52 @@
-# ERD v1.0 — baseline usulan sebelum migrasi
+# ERD — rancangan M5.2 berdasarkan A01–A06
 
 ```mermaid
 erDiagram
-    USERS o|--o| PROPERTY_OWNERS : akun_opsional
-    PROPERTY_OWNERS ||--o{ PROPERTIES : memiliki
-    PROPERTY_CATEGORIES ||--o{ PROPERTIES : kategori
-    PROPERTIES ||--o{ PROPERTY_IMAGES : foto
+    USERS |o..o| PROPERTY_OWNERS : akun_opsional
+    PROPERTY_OWNERS ||..o{ PROPERTIES : memiliki
+    PROPERTY_CATEGORIES ||..o{ PROPERTIES : kategori
+    DISTRICTS ||..o{ VILLAGES : mencakup
+    VILLAGES ||..o{ PROPERTIES : lokasi
+    PROPERTIES ||..o{ PROPERTY_IMAGES : foto
     PROPERTIES ||--o{ FACILITY_PROPERTY : fasilitas
     FACILITIES ||--o{ FACILITY_PROPERTY : digunakan
-    PROPERTIES ||--o{ LISTING_REVIEWS : diperiksa
-    USERS ||--o{ LISTING_REVIEWS : pemeriksa
-    USERS ||--o{ PROPERTIES : membuat
-    USERS ||--o{ PROPERTIES : memperbarui
+    PROPERTIES ||..o{ LISTING_REVIEWS : diperiksa
+    USERS ||..o{ LISTING_REVIEWS : pemeriksa
+    USERS ||..o{ PROPERTIES : membuat
+    USERS ||..o{ PROPERTIES : memperbarui
+    USERS |o..o{ PROPERTIES : soft_delete
 ```
 
-8 tabel bisnis; tabel sesi/cache/migrasi bawaan Laravel terpisah. Semua ID dan FK BIGINT UNSIGNED, PK auto-increment kecuali pivot; timestamps sesuai Laravel. NOT NULL kecuali ditandai. Status dapat diimplementasikan sebagai enum PHP + string terkontrol/check constraint agar mudah dipelihara; tidak perlu enum SQL bila tidak diperlukan. Tipe status final mengikuti BR dan A05.
+Rancangan mencakup 10 tabel domain termasuk `users` yang sudah ada di scaffold Laravel. Tabel framework seperti sesi dan cache tetap terpisah. Pakai InnoDB dan `utf8mb4`. ID dan FK memakai `BIGINT UNSIGNED`. PK auto-increment kecuali pivot. Kolom wajib kecuali ditandai nullable. Gunakan enum PHP dengan kolom string dan CHECK untuk role, periode dan status. Bandingkan kode domain secara biner pada CHECK agar kolasi bawaan tidak menerima variasi kapitalisasi atau spasi.
 
 | Tabel | Atribut dan tipe |
 |---|---|
-| users | id PK; name VARCHAR(150); email VARCHAR(255) UNIQUE; password VARCHAR(255) hash; role VARCHAR(20) admin/owner; is_active BOOLEAN default true; remember_token nullable jika digunakan; created_at/updated_at |
-| property_owners | id PK; user_id FK UNIQUE nullable; name VARCHAR(150); whatsapp_number VARCHAR(20) normalized; contact_consent_at TIMESTAMP nullable; contact_consent_note TEXT nullable (A04); timestamps |
+| users | id PK; name VARCHAR(150); email VARCHAR(255) UNIQUE, dinormalisasi; password VARCHAR(255) hash; role VARCHAR(20) `admin`/`owner`; is_active BOOLEAN default true; kolom auth dan timestamps bawaan Laravel |
+| property_owners | id PK; user_id FK users UNIQUE nullable; name VARCHAR(150); whatsapp_number VARCHAR(20) dinormalisasi; timestamps |
 | property_categories | id PK; name VARCHAR(100) UNIQUE; timestamps |
-| properties | id PK; property_owner_id FK; property_category_id FK; title VARCHAR(150); description TEXT; district VARCHAR(100); village VARCHAR(100); address TEXT; rental_price DECIMAL(15,2); rental_period VARCHAR(20); payment_terms TEXT nullable (informasi saja); publication_status VARCHAR(24) default draft; availability_status VARCHAR(20) nullable; requested_availability_status VARCHAR(20) nullable; created_by FK users; updated_by FK users; published_at TIMESTAMP nullable; timestamps |
-| property_images | id PK; property_id FK; image_path VARCHAR(255); sort_order INT UNSIGNED; UNIQUE(property_id,sort_order); timestamps |
+| districts | id PK; code VARCHAR(20) UNIQUE dari data resmi Balangan; name VARCHAR(100); timestamps |
+| villages | id PK; district_id FK districts; code VARCHAR(20) UNIQUE dari data resmi; name VARCHAR(100); type VARCHAR(10) `desa`/`kelurahan`; timestamps |
+| properties | id PK; property_owner_id FK property_owners; property_category_id FK property_categories; village_id FK villages; title VARCHAR(150); description TEXT; address TEXT; rental_price DECIMAL(15,0); rental_period VARCHAR(10) `monthly`/`yearly`; payment_terms TEXT nullable (informasi saja); publication_status VARCHAR(24) default `draft`; availability_status dan requested_availability_status VARCHAR(20) nullable; submission_version BIGINT UNSIGNED default 0; created_by dan updated_by FK users; published_at TIMESTAMP nullable; deleted_at TIMESTAMP nullable; deleted_by FK users nullable; timestamps |
+| property_images | id PK; property_id FK properties; image_path VARCHAR(255) pada disk privat; sort_order TINYINT UNSIGNED; UNIQUE(property_id, sort_order); timestamps |
 | facilities | id PK; name VARCHAR(100) UNIQUE; timestamps |
-| facility_property | property_id FK; facility_id FK; composite PK (property_id,facility_id) |
-| listing_reviews | id PK; property_id FK; reviewed_by FK users; review_type VARCHAR(24) (owner_submission/admin_direct); decision VARCHAR(24) (approved/revision_required); notes TEXT nullable; permission_note TEXT nullable (wajib admin_direct menurut A04); previous_availability VARCHAR(20) nullable; proposed_availability VARCHAR(20) nullable; created_at TIMESTAMP |
+| facility_property | property_id FK properties; facility_id FK facilities; PK gabungan (property_id, facility_id) |
+| listing_reviews | id PK; property_id FK properties; reviewed_by FK users; review_type VARCHAR(24) `owner_submission`/`admin_direct`; decision VARCHAR(24) `approved`/`revision_required`; submission_version BIGINT UNSIGNED nullable; UNIQUE(property_id, submission_version); notes TEXT nullable; previous_availability dan proposed_availability VARCHAR(20) nullable; created_at TIMESTAMP |
 
-## Integritas
-- Satu akun owner paling banyak terhubung ke satu identitas; admin tidak terhubung sebagai owner. Satu identitas boleh tanpa akun; properti selalu wajib punya identitas pemilik. Pastikan role owner saat linking, cek keunikan dan transaksi atomik.
-- Setiap properti punya satu kategori, 0..N foto/fasilitas/review; submit mensyaratkan foto sesuai A03. Master yang masih direferensikan tidak boleh dihapus; review tidak dapat diubah pemilik. FK RESTRICT untuk owner/category/users yang direferensikan; cascade untuk pivot/media metadata hanya bila deletion yang diotorisasi kelak diperlukan. Tidak ada UI hard delete di MVP.
-- Draf boleh belum lengkap. Rancangan awal mewajibkan field inti non-null saat menyimpan draf, dengan validasi pengajuan mengikuti A03–A04 setelah dikonfirmasi. Jika pengguna menghendaki draf kosong, revisi nullable sebelum migrasi. Tidak membuat placeholder palsu.
-- Semua pengajuan baru dan perubahan penawaran oleh pemilik wajib review admin. Saat pengajuan, simpan perubahan field/foto/pivot, set pending, dan simpan usulan availability secara atomik. Pending tidak editable pemilik. Approve: validasi ulang, terapkan requested jika ada, kosongkan requested, set published, catat review. Revisi: set revision_required, simpan alasan dan pertahankan status approved lama/usulan untuk koreksi. Admin direct: validasi, cek izin, set approved/published, kosongkan usulan, catat review. Gunakan lock/cek status untuk mencegah stale review. Jangan menimpa status lewat mass assignment.
-- Public query: published AND available dengan scope yang sama untuk list, detail, dan foto. Tautan WA mengikuti izin pemilik (BR07). A04 masih mengusulkan izin kontak sebagai syarat tambahan untuk visibilitas penawaran. Ketersediaan approved belum menjamin keadaan aktual. `published_at` = waktu publikasi terakhir.
-- Index awal: properties(publication_status,availability_status), category FK, owner FK, district/village, rental_period/rental_price; review(property_id,created_at); pivot PK dan index facility_id. Ukur query sebelum menambah index.
-- Tidak perlu tabel versi lama/booking/transaksi. Riwayat review adalah keputusan dan catatan, bukan snapshot lengkap atau audit forensik semua data.
+Kolom persetujuan pada `properties` semuanya nullable sebelum dicatat. Persetujuan penawaran memakai `publication_consent_at` (TIMESTAMP), `publication_consent_note` (TEXT), dan `publication_consent_revoked_at` (TIMESTAMP). Persetujuan kontak memakai `whatsapp_consent_at`, `whatsapp_consent_note`, `whatsapp_consent_revoked_at` dengan tipe yang sama, serta `whatsapp_consented_number` (VARCHAR(20)) sebagai bukti nomor yang disetujui.
 
-A01–A06 di BUSINESS_RULES.md masih usulan. Konfirmasi sebelum migrations; tipe dan atribut bisa disesuaikan tanpa mengubah aturan bisnis yang telah disetujui.
+## Constraint dan relasi
+
+- **Identitas dan wilayah.** FK unik yang nullable membatasi satu akun ke paling banyak satu identitas dan membolehkan pemilik tanpa akun. Policy dan service memeriksa role `owner` saat pengaitan. Penawaran menyimpan `village_id` saja dan mengambil kecamatan dari `villages.district_id`. Server menolak ID kecamatan dan desa/kelurahan yang tidak berpasangan serta alamat kosong setelah trim. Pakai FK `ON DELETE RESTRICT` untuk mempertahankan relasi, termasuk data master yang dipakai penawaran terhapus.
+- **Harga dan status.** Server menolak harga pecahan, nonpositif, atau melebihi kapasitas 15 digit sebelum penyimpanan. `DECIMAL(15,0)` menyimpan satu harga rupiah bulat per penawaran. CHECK memastikan `rental_price > 0`, periode `monthly` atau `yearly`, empat status publikasi dan dua nilai ketersediaan, termasuk di catatan review. Nilai NULL pada ketersediaan berarti belum ada nilai yang disetujui atau diusulkan. Status `published` memerlukan ketersediaan yang disetujui, `published_at`, waktu dan sumber kedua persetujuan, nomor yang disetujui, dan usulan ketersediaan yang kosong.
+- **Persetujuan.** Gunakan CHECK untuk kelengkapan waktu, sumber dan nomor pada masing-masing catatan sesuai jenisnya. Waktu pencabutan memerlukan catatan persetujuan yang sudah ada. Service admin memvalidasi sumber yang tidak kosong dan kesesuaian nomor milik pemilik sebelum publikasi.
+- **Foto.** CHECK membatasi `sort_order` dari 1 sampai 5 dan UNIQUE per penawaran mencegah urutan ganda. Pada submit dan publikasi, service memastikan 1–5 foto dengan urutan tanpa celah mulai 1. Foto urutan 1 adalah foto utama. Draf dapat memiliki nol foto dengan field inti dan alamat tetap valid.
+- **Review.** CHECK membatasi tipe dan keputusan review. `owner_submission` wajib mencatat versi pengajuan sehingga UNIQUE membatasi satu keputusan per versi. `admin_direct` hanya mencatat keputusan `approved` dengan versi NULL. `revision_required` memerlukan alasan yang tidak kosong. Policy memeriksa bahwa pemeriksa adalah admin aktif.
+- **Soft delete.** `deleted_at` dan `deleted_by` diisi bersamaan demi keterlacakan. Policy admin mengendalikan tindakan ini dan foreign key menjaga riwayat, metadata, dan relasi penawaran.
+
+## Aturan transaksi dan visibilitas
+
+- Saat pemilik submit, simpan perubahan dan status `pending` secara atomik, lalu naikkan `submission_version`. Wajib ada usulan ketersediaan jika nilai yang disetujui masih kosong. Saat admin memutuskan, kunci baris dan cocokkan versi yang diperiksa dengan versi terkini. Pada persetujuan, cek ulang foto dan persetujuan pemilik, terapkan ketersediaan yang diusulkan bila ada, kosongkan usulan, dan catat keputusan. Publikasi langsung admin tetap memerlukan kelengkapan dan kedua persetujuan.
+- Gunakan satu scope publik untuk katalog, detail, foto, dan WhatsApp. Syaratnya `published`, `available`, `deleted_at` kosong, kedua persetujuan berlaku, dan nomor yang disetujui sama dengan WhatsApp pemilik saat ini. Saat nomor berubah, batalkan persetujuan kontak terkait secara atomik dengan perubahan nomor agar kembali ke nomor lama tetap membutuhkan persetujuan baru. Bukti pencabutan tetap tercatat. Waktu publikasi terakhir disimpan pada `published_at`.
+- Index awal meliputi `properties(publication_status, availability_status, deleted_at)`, `properties(rental_period, rental_price)`, FK kategori/pemilik/desa, `villages(district_id, name)`, `listing_reviews(property_id, created_at)` dan index balik pivot berdasarkan fasilitas. Hindari duplikasi index FK yang sudah tercakup.
+
+Rancangan ini memakai constraint MariaDB untuk integritas satu tabel, serta transaksi dan Policies untuk aturan lintas tabel. Belum ada migrasi bisnis yang dibuat atau dijalankan. [Keputusan bisnis](BUSINESS_RULES.md) · [Constraint MariaDB](https://mariadb.com/docs/server/reference/sql-statements/data-definition/constraint)

@@ -1,11 +1,11 @@
 ---
 name: rental-offer-workflow
-description: Use for Balangan rental property submission, review, publication, ownership, and availability changes.
+description: Gunakan untuk pengajuan, review, publikasi, visibilitas, kepemilikan, ketersediaan, dan soft delete penawaran Balangan.
 ---
-# Rental Offer Workflow
-- Read docs/BUSINESS_RULES.md and relevant PRD/ERD sections. Do not implement unresolved A01–A06 without approval.
-- Admin creates owner accounts; owner identity may have no account. Every listing has owner identity. Enforce role/ownership server-side.
-- Every new owner submission and every submitted change to an offer requires admin review and approval, including availability changes in both directions. Hide the offer on submission and throughout pending or revision. Keep approved availability separate from requested. Admin direct only after check and owner permission; log review/permission according to approved schema.
-- Public only published AND available, with the same scope for detail and media. Show the WhatsApp link with owner consent under BR07. The additional visibility requirement for contact consent in A04 is provisional. Review is not legal or physical verification.
-- Use atomic transitions, validation, policy, stale-state guard. No booking/payment/contracts/chat/AI.
-- Test owner isolation, invalid upload, review/revision, hidden pending/rented, admin direct, both availability directions. Use playwright-cli for affected UI, verification-before-completion. No screenshot bundles. Report <=5 lines.
+# Alur penawaran sewa
+
+- Baca [A01–A06](../../../docs/BUSINESS_RULES.md) dan [ERD](../../../docs/ERD.md). Validasi satu harga bulat dan periode bulanan/tahunan, pasangan wilayah dan alamat, serta 1–5 foto valid dengan kompresi otomatis.
+- Kaitkan akun role owner ke identitas pemilik secara opsional. Cek akun aktif, role, status, dan kepemilikan pada setiap akses privat atau action. Admin menangani akun dan soft delete. Status, persetujuan dan kepemilikan ditentukan server.
+- Setiap pengajuan pemilik masuk `pending` dan tersembunyi hingga disetujui. Simpan usulan ketersediaan terpisah, jalankan transisi atomik, dan cocokkan versi sebelum mencatat review. Admin dapat memublikasikan langsung setelah cek kelengkapan dan kedua persetujuan.
+- Pakai satu scope katalog/detail/foto/WhatsApp untuk penawaran `published` dan `available` yang belum dihapus dan punya persetujuan penawaran serta WhatsApp yang berlaku untuk nomor saat ini.
+- Gunakan [rencana tes](../../../docs/TEST_PLAN.md), `playwright-cli` untuk UI terdampak, dan `verification-before-completion` sebelum klaim selesai.

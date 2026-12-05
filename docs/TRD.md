@@ -4,7 +4,7 @@
 Laravel 13 tanpa starter kit, PHP 8.5.12 lokal, Livewire 4, Blade, Tailwind 4, maryUI 2.x, daisyUI 5, Alpine bawaan Livewire, Vite, Fortify tanpa registrasi publik, dan MariaDB 10.11.16 XAMPP. Verifikasi versi paket saat instalasi dan sertakan `composer.lock` serta `package-lock.json` pada commit yang diizinkan. Monolitik SSR, Eloquent, migrations, seeders, Laravel filesystem. Gunakan konvensi Laravel; komponen Livewire untuk form/filter/tabel, Blade untuk layout/publik. Action kecil untuk workflow lintas tabel bila berguna; jangan repository layer, event bus, SPA atau API terpisah tanpa kebutuhan.
 
 ## Bootstrap (setelah izin)
-Siapkan Laravel di direktori kosong agar dokumen yang sudah ada terjaga. Tambahkan `livewire/livewire` 4.x, `robsontenorio/mary` 2.x, dan `laravel/fortify` pada fase M4 yang diizinkan. Buat tampilan login Blade/maryUI yang dilayani Fortify. Keluarkan `Features::registration()` dari fitur Fortify, hilangkan tautan/form signup, dan uji GET serta POST `/register`. Admin membuat akun pemilik. Perilaku pemulihan akun mengikuti keputusan A06 setelah disetujui.
+Fondasi M4 menyediakan Laravel tanpa starter kit, Livewire 4, maryUI, dan Fortify. Tampilan login sementara memakai Blade/maryUI. Fortify melayani login dan logout sesi melalui rute eksplisit. GET dan POST `/register` tertutup. Pembuatan akun oleh admin dan pemulihan kata sandi sesuai A06 masuk cakupan implementasi akun.
 
 Integrasikan daisyUI 5 dan sumber Blade maryUI ke Tailwind 4 melalui Vite. Gunakan Alpine bawaan Livewire satu kali. Periksa versi PHP/Composer/Node, resolusi dependensi, build CSS/JS, dan login/logout. Jalankan pengujian browser sesuai [rencana tes](TEST_PLAN.md).
 
@@ -18,13 +18,26 @@ Konfigurasi lokal memakai `127.0.0.1:3306` dan kolasi `utf8mb4_unicode_ci`. Akun
 Isi `.env.testing` dari `.env.testing.example` dengan kredensial dan APP_KEY khusus pengujian. PHPUnit menetapkan target MariaDB lokal, nama database dan akun uji, serta path cache konfigurasi yang terpisah. Untuk perintah Artisan dengan `--env=testing`, pastikan `.env.testing` tersedia dan cache konfigurasi aplikasi telah dibersihkan agar Laravel memuat konfigurasi uji.
 
 ## Keamanan
-Policies memeriksa role aktif dan kepemilikan dari server pada setiap akses privat/action Livewire. Middleware login/role; validasi server; CSRF framework; escaped Blade; query bound; hindari raw HTML dari pengguna; jangan expose ID sensitif atau kontak tanpa izin. Rate-limit login dan endpoint yang relevan. Hash password; session regen saat login. Nonaktifkan debug produksi; public document root. Tidak ada route registrasi admin/owner publik. Role admin tidak boleh dimanipulasi melalui form.
+
+Gunakan satu guard sesi `web` dan satu login Fortify. Cek `is_active` saat login dan pada setiap permintaan privat, termasuk action Livewire, agar sesi lama akun nonaktif tidak memberi akses. Role hanya `admin` dan `owner`. Middleware memeriksa autentikasi serta role, lalu Policies memeriksa objek dan tindakan berdasarkan data server.
+
+| Policy | Cakupan rancangan |
+|---|---|
+| Penawaran dan foto privat | Pemilik aktif hanya dapat membaca miliknya dan mengajukan perubahan pada status yang diizinkan. Ambil kepemilikan melalui identitas pemilik yang terkait akun. Admin aktif mengendalikan review, publikasi langsung, pencatatan persetujuan, dan soft delete. Foto mewarisi Policy induk penawaran. |
+| Akun dan identitas pemilik | Admin aktif membuat akun, mengaitkan akun role owner dengan identitas, membantu reset kata sandi, menonaktifkan akun, dan mengubah kontak publik setelah konfirmasi. Pemilik hanya dapat mengelola profil sendiri sesuai izin. |
+| Master data | Admin aktif mengelola kategori dan fasilitas. FK melindungi data yang masih direferensikan. Wilayah berasal dari referensi Balangan yang tervalidasi. |
+
+Jalankan kembali otorisasi dan validasi pada setiap mutasi. Jangan menerima role, ID pemilik, status, waktu persetujuan atau penanda hapus dari mass assignment. Gunakan CSRF framework, Blade ter-escape dan query terikat. Rate-limit login, hash kata sandi, dan regenerasi sesi saat login. Proses reset dibantu admin dan menonaktifkan sesi lama akun terkait. Nonaktifkan debug produksi dan arahkan document root ke `public`.
 
 ## Media
-Simpan foto dengan nama acak di filesystem disk privat (usulan implementasi); validasi MIME aktual, ekstensi, ukuran, jumlah; tidak menerima SVG/executable. Sajikan melalui route/controller terotorisasi: public hanya scope visible, dashboard lewat policy; jangan gunakan public storage URL permanen yang melewati scope. Validasi ulang temporary upload dan bersihkan orphan setelah commit, rollback file baru bila transaksi gagal. Gunakan cache header yang tidak mempertahankan foto tersembunyi. Jangan memakai data nyata tanpa izin.
+Validasi unggahan sebelum kompresi dan penyimpanan. Batasnya 1–5 foto saat pengajuan/publikasi dan maksimal 2 MB (2048 KiB) per foto. Verifikasi isi dan ekstensi JPG/JPEG/PNG/WebP. Usulan teknis memakai GD untuk kompresi server otomatis sambil menjaga rasio gambar dan urutan awal. Foto pertama menjadi utama. Jika kompresi gagal, batalkan perubahan berkas dan transisi status.
+
+Simpan foto dengan nama acak di disk privat. Akses melalui controller yang menerapkan scope publik atau Policy dashboard. Hindari URL penyimpanan permanen dan cache yang tetap menyajikan foto tersembunyi. Bersihkan berkas yatim setelah commit dan berkas unggahan baru bila transaksi gagal. Soft delete mempertahankan metadata serta berkas dan segera menutup akses foto publik.
 
 ## Query dan UI
-Filter kategori, lokasi, rentang harga dengan periode yang konsisten, dan fasilitas (usulan AND seluruh pilihan), pagination, debounce bila diperlukan, eager loading foto utama/kategori. Normalisasi WA menjadi digit internasional untuk wa.me; pesan default opsional berisi judul, tanpa data pribadi pengunjung. Gunakan tautan aman; nomor publik sesuai izin. Desain responsif dan state kosong/error/loading. Tidak ada pencarian eksternal/AI.
+Gunakan dropdown kecamatan dan desa/kelurahan bertingkat. Saat kecamatan berubah, kosongkan pilihan desa/kelurahan sebelumnya, lalu validasi pasangan lokasi dan alamat lengkap di server. Filter rentang harga harus memilih periode yang sama dengan penawaran. Gunakan satu harga rupiah bulat dan satu periode tersimpan (`monthly`/`yearly`). Gunakan pagination dan eager loading foto utama/kategori untuk katalog.
+
+Pakai satu scope publik sesuai [ERD](ERD.md) untuk katalog, detail, foto, dan WhatsApp. Cocokkan nomor internasional dengan nomor yang disetujui sebelum membuat tautan `wa.me`. Rekam persetujuan dan perubahan status melalui transaksi sesuai A04–A05. Sertakan state kosong, error, dan loading pada layar responsif.
 
 ## Deployment dan verifikasi
-Hosting belum dipilih. Pastikan PHP, ekstensi, MariaDB, document root public, HTTPS, file permissions, env dan backup sebelum deployment. Feature tests + browser Playwright wajib untuk fitur UI; Black Box manual sebagai hasil penelitian. Tidak ada hasil tes aplikasi saat ini. Rujuk docs/TEST_PLAN.md.
+Hosting belum dipilih. Verifikasi PHP, ekstensi, MariaDB, document root, HTTPS, izin file, env dan backup sebelum deployment. Feature tests dan browser Playwright wajib untuk UI terdampak. Black Box manual tetap menjadi hasil penelitian. Lihat [audit fondasi M4.6](IMPLEMENTATION_PLAN.md#audit-m46) dan [rencana tes bisnis](TEST_PLAN.md).

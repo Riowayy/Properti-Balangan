@@ -1,6 +1,6 @@
 # Rencana pengujian v1.0
 
-Black Box Testing adalah pengujian fungsional penelitian. Feature tests Laravel dan Playwright CLI mendukung regresi, bukan pengganti dokumentasi Black Box. Semua kasus berikut BELUM DIJALANKAN; isi hasil aktual/status/tanggal/bukti saat uji. Smoke test alat Chrome sebelumnya bukan hasil pengujian aplikasi.
+Black Box Testing adalah pengujian fungsional penelitian. Feature tests dan Playwright CLI mendukung regresi. Kasus Black Box di bawah belum dijalankan secara lengkap. [Audit M4.6](IMPLEMENTATION_PLAN.md#audit-m46) mencatat verifikasi parsial BB01–BB02 untuk login umum dan penutupan registrasi.
 
 | ID | Fitur | Skenario / input | Hasil diharapkan |
 |---|---|---|---|
@@ -8,11 +8,11 @@ Black Box Testing adalah pengujian fungsional penelitian. Feature tests Laravel 
 | BB02 | F02/F07 | Pengunjung cek UI login dan coba GET/POST /register serta akses route admin, lalu owner coba akses admin | Tautan/form registrasi absen, GET/POST registrasi ditolak tanpa membuat akun, dan akses admin ditolak |
 | BB03 | F02 | Admin buat identitas tanpa akun lalu hubungkan akun | Properti tetap milik identitas yang sama |
 | BB04 | F01 | Simpan draf, submit valid | Draft lalu pending; tidak publik |
-| BB05 | F01 | Foto invalid/lebih besar/jumlah melebihi batas | Validasi ditolak (A03) |
+| BB05 | F01/F03 | Ajukan atau publikasikan 0, 1, 5, dan 6 foto. Coba JPG/JPEG/PNG/WebP, MIME palsu, foto tepat 2 MB dan di atas 2 MB, serta kegagalan kompresi | Hanya 1–5 foto valid dan maksimal 2 MB per foto diterima. Server mengompresi otomatis, foto pertama jadi utama, dan kegagalan mempertahankan data/status |
 | BB06 | F07 | Owner A akses/edit URL/action milik B | Ditolak server, data B tidak berubah |
 | BB07 | F03 | Admin approve pengajuan available | Published+available tampil |
 | BB08 | F03 | Admin minta revisi, owner koreksi/submit | Catatan terlihat; tersembunyi sampai approve |
-| BB09 | F03 | Admin input/edit langsung dengan izin | Terbit sesuai status, review/izin tercatat |
+| BB09 | F03 | Admin input/edit langsung dengan serta tanpa masing-masing persetujuan | Publikasi memerlukan kedua persetujuan dengan waktu dan sumber tercatat. Keputusan admin dan ketersediaan tersimpan setelah validasi |
 | BB10 | F04 | Filter kategori, lokasi, harga/periode, fasilitas (sendiri/gabungan) | Hasil sesuai, pagination benar |
 | BB11 | F04 | Akses katalog/detail/foto draft/pending/revisi/rented termasuk URL langsung | Tidak tampil, akses ditolak/404 |
 | BB12 | F05 | Detail listing available; klik WA | Informasi benar, WA pemilik bukan admin |
@@ -20,10 +20,14 @@ Black Box Testing adalah pengujian fungsional penelitian. Feature tests Laravel 
 | BB14 | F06 | Owner available→rented, approve | Hidden saat pending dan setelah rented; status approved berubah saat approve |
 | BB15 | F06 | Owner rented→available, approve | Hidden saat pending, tampil setelah approve |
 | BB16 | F06 | Admin update ketersediaan dua arah dengan izin | Visibilitas berubah sesuai status tanpa antrean |
-| BB17 | F03/F06 | Owner coba approve, edit pending, review stale | Ditolak, status tetap konsisten |
-| BB18 | F07 | Akun nonaktif mencoba login/action | Ditolak sesuai A05 |
+| BB17 | F03/F06 | Owner coba menyetujui atau edit pending. Admin membuka pengajuan lama lalu memutuskan setelah revisi dan submit ulang | Ditolak, versi pengajuan terkini dan status tetap konsisten |
+| BB18 | F07 | Admin menonaktifkan akun yang sedang login, lalu coba login dan akses privat/action Livewire dengan sesi lama | Login dan akses privat ditolak. Identitas dan penawaran tetap tersimpan |
 | BB19 | F04/F05 | Empty filter, mobile/desktop, loading/error | State jelas, tidak overflow, kontrol berfungsi |
-| BB20 | F04/F05 | Izin kontak tidak ada/dicabut | Tautan WA tidak tampil (BR07). Ekspektasi penyembunyian penawaran menunggu konfirmasi A04. |
+| BB20 | F03/F04/F05 | Salah satu persetujuan hilang atau dicabut. Ubah nomor WhatsApp dan coba kembalikan nomor lama. Cek katalog dan URL langsung | Penawaran, foto, dan tautan WhatsApp tetap tersembunyi sampai kedua persetujuan tercatat dan berlaku untuk nomor saat ini |
+| BB21 | F01/F04 | Simpan satu harga dengan periode bulanan atau tahunan. Coba periode di luar pilihan, harga nol/pecahan, beberapa harga, serta filter harga tanpa periode atau dengan periode berbeda | Hanya satu harga rupiah bulat positif dan satu periode sah tersimpan. Filter harga memerlukan periode dan hanya mencocokkan penawaran pada periode itu |
+| BB22 | F01 | Pilih kecamatan dan desa/kelurahan, lalu ubah kecamatan. Kirim pasangan wilayah yang tidak sesuai dan alamat kosong | Daftar desa/kelurahan mengikuti kecamatan dan pilihan lama dikosongkan. Pasangan yang salah atau alamat kosong ditolak di server |
+| BB23 | F06 | Owner dan admin mencoba menghapus penawaran, termasuk penawaran terbit. Cek katalog, detail, foto langsung dan data setelah tindakan | Owner ditolak. Admin dapat soft delete. Penawaran langsung tersembunyi dan riwayat tetap tersimpan. UI tidak menyediakan hard delete |
+| BB24 | F02/F07 | Owner mencoba membuat akun atau reset akun lain. Admin membuat akun dan membantu reset kata sandi | Tindakan owner ditolak. Admin dapat membuat akun dan menyelesaikan reset. Kata sandi lama dan sesi lama tidak dapat dipakai |
 
 ## Pelaksanaan teknis
 - Gunakan database testing terpisah dan data dummy; cek target DB sebelum seeding/reset. Jangan menggunakan data nyata/production. Feature tests untuk policy, workflow, public scope, validation; lint hanya file terkait.

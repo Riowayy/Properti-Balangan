@@ -3,15 +3,15 @@
 |---|---|---|
 | M0 | Audit Windows, DB, CLI | Selesai audit dasar berdasarkan terminal; bukan tes aplikasi |
 | M1 | Pilih UI library dan database | maryUI dan MariaDB disetujui |
-| M2 | PRD, business rules, ERD | Aturan utama selesai; konfirmasi A01–A06 dan baseline sebelum migrations |
+| M2 | PRD, business rules, ERD | Keputusan A01–A06 dikunci pada M5.2. Skema bisnis menunggu otorisasi implementasi. |
 | M3 | Siapkan repo dan dokumentasi | Audit M3.1 mengonfirmasi paket dokumen dan skill di workspace. M3.3 menyiapkan Git dan commit baseline dokumentasi serta skill. Bootstrap aplikasi masuk M4. |
 | M4 | Bootstrap Laravel tanpa starter kit, Livewire 4, maryUI, Fortify, MariaDB | Fondasi teknis lulus [audit M4.6](#audit-m46), termasuk koneksi DB, build, login/logout, penutupan registrasi, dan browser. Gerbang M4 masih terbuka untuk role admin/pemilik. |
-| M5 | UI/UX | Gambar referensi dan baseline per halaman dicatat di DESIGN.md serta disetujui sebelum implementasi. |
-| M6a | Fondasi data | Migrasi, seed, Policies, pemilik dengan/tanpa akun, master data; tes akses |
-| M6b | Pengajuan pemilik | Draf, submit, foto/fasilitas, validasi; browser dan Feature tests |
-| M6c | Review admin | Antrean, approve/revisi, admin direct dengan izin; tes transisi |
+| M5 | UI/UX dan finalisasi aturan | M5.2 menyelaraskan A01–A06, ERD, RBAC, dan rencana tes. Baseline visual per halaman masih menunggu gambar referensi dan persetujuan di DESIGN.md. |
+| M6a | Fondasi data dan akses | Setelah izin, migrasi skema, seed referensi wilayah Balangan yang tervalidasi, siapkan akun admin awal, role, akun nonaktif, Policies, dan tes akses. |
+| M6b | Pengajuan pemilik | Draf, submit, satu harga/periode, dropdown wilayah, kompresi foto dan fasilitas. Uji browser dan Feature tests. |
+| M6c | Review admin | Antrean, persetujuan/revisi, dua bukti persetujuan pemilik dan publikasi langsung. Uji transisi dan penolakan review kedaluwarsa. |
 | M6d | Katalog publik | Filter, pagination, detail, WA, akses media scope; tes kebocoran |
-| M6e | Pembaruan | Semua perubahan penawaran yang diajukan pemilik wajib review admin, termasuk status dua arah. Sembunyikan saat pending/revisi dan uji regresi. Admin dapat mengelola langsung setelah cek dan izin. |
+| M6e | Pembaruan | Semua pengajuan perubahan pemilik memerlukan review, termasuk status dua arah. Admin dapat mengelola langsung setelah cek dan izin, serta melakukan soft delete. Uji visibilitas dan akses URL langsung. |
 | M7 | Pengujian/dokumentasi/deployment jika disetujui | Black Box aktual, perbaikan dan re-test; hosting belum dipilih |
 
 M4 hanya layout dasar; desain halaman bisnis M5 sebelum implementasi masing-masing halaman. M6 per tugas kecil, bukan semua modul sekali jalan. Gunakan Git commit setelah verifikasi jika diizinkan, jangan hapus perubahan pengguna. Tidak ada penginstalan otomatis dari paket dokumen.
@@ -35,4 +35,12 @@ Audit lokal 5 Desember 2026 pada baseline aplikasi `03950f4`, mengacu pada [AGEN
 | PHPUnit dan pemeriksaan kode | 5 tes lulus dengan 50 asersi, termasuk rotasi sesi, logout, kredensial salah, rate limiting, dan registrasi tertutup. Uji isolasi tambahan lulus dengan 5 asersi meski proses mewarisi konfigurasi aplikasi. Lint PHP dan Pint pada sumber terlacak lulus. |
 | Playwright CLI | Chrome desktop 1366 × 768 dan mobile 390 × 844 lulus untuk login, logout, CSRF tanpa token (419), rate limiting (429), dan GET/POST registrasi (404). Tombol maryUI memicu update Livewire (200) pada kedua viewport. Alpine diinisialisasi sekali per halaman smoke test dan console tanpa error. Sesi browser ditutup dan fixture sementara dibersihkan. |
 
-Migrasi hanya dijalankan oleh PHPUnit pada database uji terisolasi. Database pengembangan tetap kosong. Login umum dan penutupan registrasi memverifikasi sebagian BB01–BB02. Pembatasan role admin/pemilik, akun nonaktif, dan Policies belum tersedia. Kasus terkait role dan alur bisnis tetap belum diuji, dan A01–A06 tetap menunggu konfirmasi sebelum migrasi bisnis.
+Saat audit M4.6, migrasi hanya dijalankan oleh PHPUnit pada database uji terisolasi. Database pengembangan tetap kosong. Login umum dan penutupan registrasi memverifikasi sebagian BB01–BB02. Pembatasan role admin/pemilik, akun nonaktif, dan Policies belum tersedia. Kasus terkait role dan alur bisnis belum diuji.
+
+## Finalisasi M5.2
+
+[A01–A06](BUSINESS_RULES.md) sudah ditetapkan. [ERD](ERD.md) mengusulkan satu harga rupiah bulat dan satu periode per penawaran, FK desa/kelurahan, catatan kedua persetujuan, versi pengajuan, dan soft delete oleh admin. [TRD](TRD.md) menetapkan rancangan RBAC/Policies, dan [TEST_PLAN](TEST_PLAN.md) mencakup kriteria baru.
+
+Pemeriksaan rancangan mencocokkan 10 tabel dan 13 relasi ERD dengan FK serta memeriksa tautan dokumentasi. Pemeriksaan baca-saja mengonfirmasi CHECK aktif pada MariaDB 10.11.16 dan dukungan JPEG, PNG, serta WebP pada GD lokal. Constraint skema bisnis dan Policies perlu diuji setelah implementasi.
+
+Sebelum implementasi, verifikasi sumber resmi daftar kecamatan dan desa/kelurahan untuk seed. Baseline visual masih membutuhkan referensi yang disetujui. Gerbang fondasi role M4 tetap terbuka. Pekerjaan M5.2 hanya mengubah dokumentasi dan skill proyek. Tidak ada fitur, migrasi, atau hasil Black Box baru.

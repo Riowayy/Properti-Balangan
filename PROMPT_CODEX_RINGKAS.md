@@ -7,7 +7,7 @@ Bentuk: Tugas: ... Batasan: ... Selesai jika: ...; ideal 20–60 kata, maksimum 
 ## Setelah izin tiap tahap
 **Bootstrap:** Siapkan Laravel 13 tanpa starter kit, Livewire 4, maryUI dan Fortify tanpa registrasi publik sesuai TRD. Verifikasi koneksi MariaDB, login/logout, akses signup, build dan browser. Jangan buat modul bisnis.
 
-**Migrasi:** Buat migrations dan seed sesuai ERD yang disetujui. Gunakan DB uji terpisah. Verifikasi FK, status dan constraint; jangan buat modul UI.
+**Migrasi:** Buat migrasi sesuai ERD M5.2 setelah izin. Pakai data wilayah Balangan yang tervalidasi untuk seed. Gunakan DB uji terpisah dan verifikasi FK, constraint, serta status.
 
 **UI:** Terapkan gambar referensi dan baseline DESIGN.md halaman [nama] sesuai docs/UI_WORKFLOW.md. Prioritaskan maryUI dan uji langsung dengan playwright-cli.
 

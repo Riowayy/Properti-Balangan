@@ -5,7 +5,7 @@ Laravel 13 tanpa starter kit, PHP 8.5.12 lokal, Livewire 4, Blade, Tailwind 4, m
 
 ## Sumber acuan
 - `docs/HANDOFF.md`: konteks penelitian, fakta As-Is, audit lingkungan.
-- `docs/BUSINESS_RULES.md`: aturan yang disepakati dan asumsi yang menunggu konfirmasi.
+- `docs/BUSINESS_RULES.md`: aturan bisnis dan keputusan A01–A06.
 - `docs/PRD_MVP.md`: scope dan acceptance criteria; `docs/ERD.md`: skema; `docs/TRD.md`: teknis.
 - `docs/IMPLEMENTATION_PLAN.md`, `docs/UI_WORKFLOW.md`, `DESIGN.md`, `docs/TEST_PLAN.md`, `docs/SKILLS.md` sesuai tugas.
 - Jika dokumen bertentangan, utamakan keputusan eksplisit pengguna, aturan bisnis, lalu spesifikasi terkait. Jangan menebak aturan penting.
@@ -16,7 +16,7 @@ Laravel 13 tanpa starter kit, PHP 8.5.12 lokal, Livewire 4, Blade, Tailwind 4, m
 - Gunakan maryUI terlebih dahulu dan Tailwind untuk komponen khusus. Jangan menambah UI library.
 - Implementasikan UI dari gambar referensi dan `DESIGN.md` yang disetujui. Ambil aturan bisnis dan data dari spesifikasi terkait.
 - Terapkan Policies pada semua akses privat dan mutasi Livewire, validasi server, CSRF, anti-IDOR/mass assignment, autentikasi dan pembatasan role. Jangan percaya ID/role/status dari klien.
-- Publik hanya `published` AND `available`, termasuk direct URL dan foto. Seluruh perubahan penawaran yang diajukan pemilik wajib review admin dan penawaran disembunyikan selama pemeriksaan atau revisi. Admin dapat memublikasikan langsung setelah cek dan izin pemilik. Tidak ada booking, transaksi, chat, kontrak atau verifikasi legal otomatis.
+- Publik hanya `published` AND `available`, belum dihapus, serta memiliki persetujuan publikasi dan WhatsApp yang berlaku. Terapkan pada katalog, URL langsung dan foto. Semua perubahan yang diajukan pemilik wajib review dan disembunyikan selama pemeriksaan atau revisi. Admin memublikasikan langsung setelah cek dan persetujuan tercatat. Soft delete penawaran khusus admin. Tidak ada hard delete penawaran via UI, booking, transaksi, chat, kontrak atau verifikasi legal otomatis.
 
 ## Definition of done
 - Gunakan skill sesuai `docs/SKILLS.md`; `verification-before-completion` wajib sebelum klaim selesai.
