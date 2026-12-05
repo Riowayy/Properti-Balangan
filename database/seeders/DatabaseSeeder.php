@@ -46,13 +46,9 @@ class DatabaseSeeder extends Seeder
             }, $villages);
             DB::table('villages')->upsert($villages, ['code'], ['district_id', 'name', 'type', 'is_active']);
 
-            foreach ([
-                'property_categories' => ['Rumah', 'Kos', 'Tanah', 'Ruko'],
-                'facilities' => ['Air Bersih', 'Listrik', 'Parkir', 'Kamar Mandi', 'Dapur', 'Wi-Fi'],
-            ] as $table => $names) {
-                $rows = array_map(fn (string $name): array => ['name' => $name] + $timestamps, $names);
-                DB::table($table)->upsert($rows, ['name'], ['name']);
-            }
+            $categories = array_map(fn (string $name): array => ['name' => $name] + $timestamps, ['Rumah', 'Kos', 'Tanah', 'Ruko']);
+            DB::table('property_categories')->upsert($categories, ['name'], ['name']);
+            $this->call(FacilitySeeder::class);
         });
     }
 }

@@ -16,7 +16,7 @@ BR10. maryUI dan MariaDB disetujui. Black Box Testing tetap; Waterfall sementara
 
 | ID | Keputusan |
 |---|---|
-| A01 | Sewa bulanan atau tahunan. Usulan teknis M5.2 adalah satu harga rupiah bulat yang positif dan satu periode per penawaran. Filter rentang harga harus memakai periode yang sama. Ketentuan pembayaran dapat dicatat sebagai teks opsional. |
+| A01 | Sewa bulanan atau tahunan. Usulan teknis M5.2 adalah satu harga rupiah bulat yang positif dan satu periode per penawaran. Filter rentang harga dan pengurutan harga hanya berlaku setelah satu periode dipilih. Ketentuan pembayaran dapat dicatat sebagai teks opsional. |
 | A02 | Kecamatan dan desa/kelurahan dipilih melalui dropdown bertingkat dari data wilayah Balangan yang tervalidasi. Alamat lengkap wajib dan pasangan kecamatan dengan desa/kelurahan diperiksa di server. |
 | A03 | Pengajuan dan publikasi memerlukan 1–5 foto JPG/JPEG/PNG/WebP. Maksimal 2 MB per foto saat unggah, urutan pertama menjadi foto utama, dan server mengompresi gambar secara otomatis. Draf baru boleh disimpan sebelum memiliki foto. |
 | A04 | Admin mencatat persetujuan publikasi penawaran dan persetujuan penggunaan kontak WhatsApp sebelum publikasi. Keduanya dicatat per penawaran dengan waktu dan catatan sumber. Persetujuan WhatsApp mengikuti nomor yang disetujui. Jika salah satu persetujuan dicabut atau nomor berubah, penawaran disembunyikan sampai persetujuan yang berlaku tersedia. Perubahan nomor publik dilakukan melalui admin setelah konfirmasi pemilik. |
@@ -42,6 +42,6 @@ Saat pending, pemilik tidak dapat mengubah pengajuan. Admin mengembalikan revisi
 
 - Akun nonaktif kehilangan akses login dan akses privat dari sesi lama. Penawaran tetap mengikuti status dan persetujuannya. Identitas pemilik tetap tercatat.
 - Soft delete merupakan tindakan admin di luar transisi publikasi. Penawaran dan fotonya langsung dikeluarkan dari akses publik, termasuk URL langsung. Riwayat dan metadata dipertahankan.
-- Admin mengelola kategori dan fasilitas. Data master yang masih direferensikan dilindungi dari penghapusan.
+- Admin mengelola kategori dan fasilitas. Pilihan fasilitas P02 adalah Garasi, Wi-Fi, Dapur, AC, Furniture, Akses Jalan, Security, dan Angkutan Sampah. Filter gabungan mencocokkan semua fasilitas yang dipilih. Entri historis tetap tersimpan agar relasi penawaran lama terjaga.
 
 Keputusan A01–A06 menjadi acuan rancangan. Penerapan skema menunggu otorisasi fase implementasi.

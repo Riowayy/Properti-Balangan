@@ -18,7 +18,7 @@
 @endphp
 
 <div class="home-container" x-data="homePreview($wire)">
-    <form id="cari" role="search" aria-label="Cari contoh properti" action="#properti" class="home-search" x-on:submit.prevent="search">
+    <form id="cari" role="search" aria-label="Cari properti di katalog" action="{{ route('catalog.index') }}" class="home-search">
         <div class="home-keyword">
             <x-icon name="o-magnifying-glass" class="size-5" aria-hidden="true" />
             <label class="sr-only" for="kata-kunci">Kata kunci properti</label>
@@ -30,6 +30,7 @@
                 $choices = collect(['semua' => "Semua $label"] + $options)
                     ->map(fn ($name, $id) => ['id' => $id, 'name' => $name])->values();
             @endphp
+            <input type="hidden" name="{{ $field }}" x-bind:value="filters.{{ $field }} === 'semua' ? '' : filters.{{ $field }}">
             <div class="home-choice" data-field="{{ $field }}" data-label="{{ $label }}" x-init="$nextTick(() => setupChoice($el))">
                 <x-choices
                     wire:model="{{ $field }}"

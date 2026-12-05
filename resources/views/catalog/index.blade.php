@@ -1,0 +1,202 @@
+@php
+    $villageOptions = $districts->mapWithKeys(fn ($district) => [
+        $district->name => $district->villages->map(fn ($village) => ['id' => $village->id, 'name' => $village->name]),
+    ]);
+    $currentVillages = $villageOptions->get($filters['district'], collect());
+    $hasFilters = collect($filters)->except(['sort', 'page'])
+        ->contains(fn ($value) => $value !== null && $value !== '' && $value !== []);
+    $facilityIcons = [
+        'Garasi' => 'o-home-modern', 'Wi-Fi' => 'o-wifi', 'Dapur' => 'o-fire',
+        'AC' => 'o-sun', 'Furniture' => 'o-archive-box', 'Akses Jalan' => 'o-map',
+        'Security' => 'o-shield-check', 'Angkutan Sampah' => 'o-trash',
+    ];
+@endphp
+
+<x-layouts.public title="Katalog">
+    <header class="catalog-heading">
+        <img src="{{ asset('images/beranda/hero.webp') }}" alt="" width="1800" height="600" fetchpriority="high">
+        <div class="catalog-container">
+            <h1>Jelajahi Properti di Balangan</h1>
+            <p>Temukan tempat tinggal dan ruang usaha di Kabupaten Balangan.</p>
+        </div>
+    </header>
+
+    <form action="{{ route('catalog.index') }}" method="get" class="catalog-container catalog-layout"
+        x-data="{ district: @js($filters['district']), period: @js($filters['period']), villages: @js($villageOptions) }">
+        <aside class="catalog-sidebar" x-data="{ expanded: @js($filterErrors->any()) }" aria-labelledby="judul-filter">
+            <button class="catalog-filter-toggle" type="button" aria-controls="panel-filter"
+                x-bind:aria-expanded="expanded" x-on:click="expanded = !expanded">
+                <x-icon name="o-adjustments-horizontal" aria-hidden="true" /> Filter Pencarian
+                <x-icon name="o-chevron-down" aria-hidden="true" />
+            </button>
+
+            <div id="panel-filter" class="catalog-filter-panel" x-bind:data-expanded="String(expanded)">
+                <div class="catalog-filter-heading">
+                    <h2 id="judul-filter"><x-icon name="o-adjustments-horizontal" aria-hidden="true" /> Filter Pencarian</h2>
+                    <a href="{{ route('catalog.index') }}">Reset</a>
+                </div>
+
+                <fieldset class="catalog-filter-group">
+                    <legend>Kategori Properti</legend>
+                    <div class="catalog-category-options">
+                        @foreach (['' => 'Semua'] + array_combine($categories, $categories) as $value => $label)
+                            <label>
+                                <input class="sr-only" type="radio" name="category" value="{{ $value }}" @checked($filters['category'] === $value)>
+                                <span>{{ $label }}</span>
+                            </label>
+                        @endforeach
+                    </div>
+                </fieldset>
+
+                <fieldset class="catalog-filter-group">
+                    <legend>Lokasi</legend>
+                    <label for="catalog-district">Kecamatan</label>
+                    <select id="catalog-district" name="district" class="catalog-input" x-model="district"
+                        x-on:change="$refs.village.replaceChildren(new Option('Semua Desa/Kelurahan', ''), ...(villages[district] || []).map(item => new Option(item.name, item.id)))">
+                        <option value="">Semua Kecamatan</option>
+                        @foreach ($districts as $district)
+                            <option value="{{ $district->name }}" @selected($filters['district'] === $district->name)>{{ $district->name }}</option>
+                        @endforeach
+                    </select>
+                    <label for="catalog-village">Desa/Kelurahan</label>
+                    <select id="catalog-village" name="village" class="catalog-input" x-ref="village" x-bind:disabled="!district"
+                        @disabled($filters['district'] === '')>
+                        <option value="">Semua Desa/Kelurahan</option>
+                        @foreach ($currentVillages as $village)
+                            <option value="{{ $village['id'] }}" @selected($filters['village'] == $village['id'])>{{ $village['name'] }}</option>
+                        @endforeach
+                    </select>
+                </fieldset>
+
+                <fieldset class="catalog-filter-group">
+                    <legend>Periode Sewa</legend>
+                    @foreach (['' => 'Semua Periode', 'bulan' => 'Bulanan', 'tahun' => 'Tahunan'] as $value => $label)
+                        <label class="catalog-check">
+                            <input type="radio" name="period" value="{{ $value }}" x-model="period"
+                                x-on:change="if (!period) { $refs.minPrice.value = ''; $refs.maxPrice.value = ''; $refs.sort.value = 'latest' }"
+                                @checked($filters['period'] === $value)>
+                            {{ $label }}
+                        </label>
+                    @endforeach
+                </fieldset>
+
+                <fieldset class="catalog-filter-group">
+                    <legend>Rentang Harga</legend>
+                    <div class="catalog-price-fields">
+                        <label class="sr-only" for="min-price">Harga minimum</label>
+                        <input id="min-price" class="catalog-input" type="number" min="0" max="999999999999999" step="1"
+                            name="min_price" placeholder="Rp Minimum" value="{{ $filters['min_price'] }}" x-ref="minPrice"
+                            x-bind:disabled="!period" @disabled($filters['period'] === '') aria-describedby="hint-harga">
+                        <span aria-hidden="true">–</span>
+                        <label class="sr-only" for="max-price">Harga maksimum</label>
+                        <input id="max-price" class="catalog-input" type="number" min="0" max="999999999999999" step="1"
+                            name="max_price" placeholder="Rp Maksimum" value="{{ $filters['max_price'] }}" x-ref="maxPrice"
+                            x-bind:disabled="!period" @disabled($filters['period'] === '') aria-describedby="hint-harga">
+                    </div>
+                    <p id="hint-harga" class="catalog-hint">Pilih periode untuk membandingkan harga.</p>
+                </fieldset>
+
+                <fieldset class="catalog-filter-group">
+                    <legend>Fasilitas</legend>
+                    <div class="catalog-facility-options">
+                        @foreach ($facilities as $facility)
+                            <label class="catalog-check">
+                                <input type="checkbox" name="facilities[]" value="{{ $facility }}" @checked(in_array($facility, $filters['facilities'], true))>
+                                <x-icon :name="$facilityIcons[$facility]" aria-hidden="true" />
+                                {{ $facility }}
+                            </label>
+                        @endforeach
+                    </div>
+                </fieldset>
+
+                <div class="catalog-filter-actions">
+                    <x-button label="Terapkan Filter" icon="o-funnel" type="submit" class="home-primary" />
+                    <a href="{{ route('catalog.index') }}" class="catalog-reset"><x-icon name="o-arrow-path" aria-hidden="true" /> Reset Filter</a>
+                </div>
+            </div>
+        </aside>
+
+        <section class="catalog-results" id="cari" aria-labelledby="judul-hasil">
+            <div class="catalog-search" role="search">
+                <x-icon name="o-magnifying-glass" aria-hidden="true" />
+                <label class="sr-only" for="catalog-query">Cari properti atau lokasi</label>
+                <input id="catalog-query" type="search" name="q" value="{{ $filters['q'] }}" maxlength="100" placeholder="Cari properti atau lokasi…">
+                <x-button label="Cari" type="submit" class="home-primary" />
+            </div>
+
+            <div class="catalog-results-heading">
+                <div>
+                    <h2 id="judul-hasil">{{ $filters['category'] ?: 'Semua Properti' }}</h2>
+                    @if ($properties)
+                        <p>{{ $properties->firstItem() ? 'Menampilkan '.$properties->firstItem().'–'.$properties->lastItem().' dari '.$properties->total().' properti' : $properties->total().' properti ditemukan' }}</p>
+                    @endif
+                </div>
+                <label class="catalog-sort">
+                    <x-icon name="o-bars-arrow-down" aria-hidden="true" />
+                    <span>Urutkan</span>
+                    <select name="sort" aria-label="Urutkan properti" x-ref="sort" x-on:change="$el.form.requestSubmit()">
+                        <option value="latest" @selected($filters['sort'] === 'latest')>Terbaru</option>
+                        <option value="price_asc" x-bind:disabled="!period" @disabled($filters['period'] === '') @selected($filters['sort'] === 'price_asc')>Harga terendah</option>
+                        <option value="price_desc" x-bind:disabled="!period" @disabled($filters['period'] === '') @selected($filters['sort'] === 'price_desc')>Harga tertinggi</option>
+                    </select>
+                </label>
+            </div>
+
+            @if ($filterErrors->any())
+                <div class="catalog-empty" role="alert">
+                    <x-icon name="o-exclamation-circle" class="h-9 w-9" aria-hidden="true" />
+                    <h3>Periksa kembali filter</h3>
+                    <p>{{ $filterErrors->first() }}</p>
+                    <a class="home-text-link" href="{{ route('catalog.index') }}">Reset Filter</a>
+                </div>
+            @elseif ($properties->isEmpty())
+                <div class="catalog-empty">
+                    <x-icon name="o-magnifying-glass" class="h-9 w-9" aria-hidden="true" />
+                    @if ($properties->total())
+                        <h3>Halaman ini kosong</h3>
+                        <p>Kembali ke halaman pertama untuk melihat hasil pencarian.</p>
+                        <a class="home-text-link" href="{{ $properties->url(1) }}">Ke Halaman Pertama</a>
+                    @elseif ($hasFilters)
+                        <h3>Belum ada properti yang cocok</h3>
+                        <p>Hapus filter atau coba kata kunci dan wilayah lain.</p>
+                        <a class="home-text-link" href="{{ route('catalog.index') }}">Lihat semua properti</a>
+                    @else
+                        <h3>Belum ada properti tersedia</h3>
+                        <p>Penawaran yang masih tersedia akan tampil setelah dipublikasikan.</p>
+                    @endif
+                </div>
+            @else
+                <div class="catalog-grid">
+                    @foreach ($properties as $property)
+                        <article class="catalog-card">
+                            <div class="catalog-card-media">
+                                @if ($property->primaryImage)
+                                    <img src="{{ route('catalog.photo', [$property, $property->primaryImage]) }}" alt="" width="400" height="170" loading="lazy">
+                                @else
+                                    <x-icon name="o-photo" class="h-9 w-9" aria-hidden="true" />
+                                @endif
+                                <span class="catalog-card-category">{{ $property->category->name }}</span>
+                                <span class="catalog-card-status">Tersedia</span>
+                            </div>
+                            <div class="catalog-card-body">
+                                <h3>{{ $property->title }}</h3>
+                                <p class="catalog-card-location"><x-icon name="o-map-pin" aria-hidden="true" /> {{ $property->village->name }}, {{ $property->village->district->name }}</p>
+                                <ul class="catalog-card-facilities" aria-label="Fasilitas">
+                                    @foreach ($property->facilities->sortBy(fn ($facility) => array_search($facility->name, $facilities, true))->take(3) as $facility)
+                                        <li><x-icon :name="$facilityIcons[$facility->name] ?? 'o-check'" aria-hidden="true" /> {{ $facility->name }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                            <div class="catalog-card-bottom">
+                                <p>Rp{{ number_format($property->rental_price, 0, ',', '.') }} <span>/ {{ $property->rental_period === \App\Enums\RentalPeriod::Monthly ? 'bulan' : 'tahun' }}</span></p>
+                                <x-button label="Lihat Detail" icon-right="o-arrow-right" class="home-detail"
+                                    aria-label="Lihat detail {{ $property->title }}" :link="route('catalog.show', $property)" />
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+                {{ $properties->onEachSide(1)->links('catalog.pagination') }}
+            @endif
+        </section>
+    </form>
+</x-layouts.public>

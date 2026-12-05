@@ -12,6 +12,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 #[UsePolicy(ReferenceDataPolicy::class)]
 class Facility extends Model
 {
+    public const CATALOG_NAMES = ['Garasi', 'Wi-Fi', 'Dapur', 'AC', 'Furniture', 'Akses Jalan', 'Security', 'Angkutan Sampah'];
+
     public function properties(): BelongsToMany
     {
         return $this->belongsToMany(Property::class);

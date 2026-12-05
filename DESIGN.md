@@ -11,7 +11,7 @@ Baseline M5.7.2 memakai [referensi P01 Beranda](docs/design/P01-Beranda.png). Pe
 | Visual | Plus Jakarta Sans, Heroicons melalui maryUI, latar krem `#faf5ef`, teks cokelat tua `#352219`, aksi `#714735`, dan aksen persik `#eac09f`. |
 | Penyesuaian | Empat kategori Rumah, Kos, Tanah, Ruko. Lokasi di Kabupaten Balangan, Kalimantan Selatan, dengan periode bulanan/tahunan. Kartu menyediakan pratinjau dan tidak memiliki wishlist. |
 
-Filter dan detail beroperasi pada enam contoh tampilan berlabel ilustrasi. Foto WebP terpisah di `public/images/beranda` merupakan ilustrasi hasil ImageGen dengan arahan foto arsitektur tropis untuk hero dan Rumah, Kos, Tanah, serta Ruko untuk kartu. Katalog yang memakai database dan scope publik mengikuti tahap modul bisnis.
+Enam kartu P01 tetap berupa contoh tampilan berlabel ilustrasi. Pilihan kategori pada kartu menyaring contoh lokal, sedangkan form pencarian membawa kata kunci, kecamatan, kategori, dan periode ke P02. Foto WebP terpisah di `public/images/beranda` merupakan ilustrasi ImageGen untuk hero dan kartu P01.
 
 Playwright memverifikasi desktop 1536 px, tablet 810 px, dan seluler 390/320 px. Pencarian, hasil kosong, reset, pilihan kategori, detail, menu seluler, serta login/logout lulus tanpa error console. Pemeriksaan visual 1440/768/390 px mempertahankan label hero, palet krem, kerapatan teks kartu, dan bayangan tipis dari referensi statis.
 
@@ -35,6 +35,22 @@ Acuan komponen dan gaya tersedia pada [Choices](https://mary-ui.com/docs/compone
 
 Overlay hero memakai abu-abu netral yang memudar dari area teks ke foto. Foto kartu dan hero memakai aset asli dengan warna alami. Hover dan pressed memakai tingkat abu-abu yang konsisten. Aksen dipakai pada tautan, ikon, fokus, dan penanda pilihan. Border kontrol memakai `#888891` agar terbaca pada permukaan netral.
 
-Token hanya diterapkan pada P01 dalam tema gelap. Tema terang, susunan responsif, aset, dan perilaku V1.1 menjadi baseline pembanding. [Tema daisyUI](https://daisyui.com/docs/themes/) · [Theme Toggle maryUI](https://mary-ui.com/docs/components/theme-toggle) · [WCAG 2.2 — kontras teks](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · [WCAG 2.2 — kontras kontrol](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
+Token tema gelap V1.2 menjadi acuan halaman publik. Tema terang, susunan responsif, dan aset P01 tetap menjadi baseline pembanding. [Tema daisyUI](https://daisyui.com/docs/themes/) · [Theme Toggle maryUI](https://mary-ui.com/docs/components/theme-toggle) · [WCAG 2.2 — kontras teks](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · [WCAG 2.2 — kontras kontrol](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
 
 Playwright mengonfirmasi warna dan tata letak tema terang cocok dengan V1.1 pada 1536 dan 390 px. Pada tema gelap, kontras minimum di area teks hero adalah 9,18:1 pada ukuran yang diuji (1536/768/390/320 px). Kontras teks tombol primer 6,55:1 saat diam, 5,30:1 saat hover, dan 8,42:1 saat ditekan. Label dropdown saat ditekan mencapai 4,68:1, border dropdown 4,24:1, dan penanda pilihan 5,28:1 terhadap permukaannya.
+
+## P02 — Katalog properti
+
+Baseline M5.7.3 memakai [mockup P02](docs/design/P02-Katalog.png), navbar, footer, Plus Jakarta Sans, Heroicons, dan token terang/Neutral Dark P01 V1.2.
+
+| Area | Baseline P02 |
+|---|---|
+| Header | Judul dan deskripsi dalam bidang ringkas dengan potongan foto arsitektur P01 di sisi kanan. |
+| Desktop | Sidebar filter di kiri. Pencarian, jumlah hasil, pengurutan, dan grid tiga kolom di kanan. Sembilan penawaran per halaman. |
+| Tablet dan seluler | Grid dua kolom di tablet dan satu kolom pada ponsel. Panel filter bisa dibuka di atas hasil saat layar sempit. |
+| Kartu | Foto utama, kategori, status tersedia, lokasi, sampai tiga fasilitas, harga per periode, dan tautan detail. |
+| Interaksi | Form GET menjaga filter di URL dan halaman pagination. Saat kecamatan berubah, pilihan desa/kelurahan direset. Filter dan pengurutan harga aktif setelah memilih periode. |
+
+Tampilan kosong dan kesalahan filter memakai permukaan netral dengan instruksi pemulihan. Tautan detail, foto, dan kontak menggunakan pemeriksaan visibilitas yang sama dengan katalog. [Referensi Orange maryUI](https://orange.mary-ui.com/) · [Kustomisasi maryUI](https://mary-ui.com/docs/customizing)
+
+Playwright memverifikasi tema terang dan gelap di desktop 1536 px dan ponsel 390 px, serta dua kolom pada tablet 810 px. Pemeriksaan mencakup pagination, filter bertingkat, perpindahan dari P01, detail dan foto, pengurutan harga, serta tampilan kosong dan pesan kesalahan.

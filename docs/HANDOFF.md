@@ -2,7 +2,7 @@
 
 ## Status per 5 Desember 2026
 
-[Audit M5.6](IMPLEMENTATION_PLAN.md#audit-final-fondasi-m56) mengonfirmasi ulang gerbang M4, isolasi database, RBAC, model, relasi, Policies, dan `admin:create`. Pengguna sudah memverifikasi login admin pengembangan. Skema A01–A06 dan data master tersedia di `properti_balangan`. Pengelolaan akun melalui aplikasi dan modul bisnis masih terbuka.
+[Audit M5.6](IMPLEMENTATION_PLAN.md#audit-final-fondasi-m56) mengonfirmasi ulang gerbang M4, isolasi database, RBAC, model, relasi, Policies, dan `admin:create`. Pengguna sudah memverifikasi login admin pengembangan. P01 mengirim filter ke [P02 katalog publik](../DESIGN.md#p02--katalog-properti). Delapan pilihan fasilitas P02 tersedia di `properti_balangan` dengan entri historis dan relasi tetap tersimpan. Pengelolaan akun dan alur pengajuan/review tetap menjadi pekerjaan modul berikutnya.
 
 ### Pekerjaan hari ini
 

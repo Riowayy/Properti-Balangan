@@ -23,7 +23,7 @@ class MasterDataSeederTest extends TestCase
         $this->assertDatabaseHas('villages', ['code' => '63.11.01.2020', 'name' => 'Wonorejo', 'is_active' => false]);
         $this->assertDatabaseHas('villages', ['code' => '63.11.01.2021', 'name' => 'Sumber Rejeki', 'is_active' => true]);
         $this->assertSame(['Kos', 'Ruko', 'Rumah', 'Tanah'], DB::table('property_categories')->orderBy('name')->pluck('name')->all());
-        $this->assertSame(['Air Bersih', 'Dapur', 'Kamar Mandi', 'Listrik', 'Parkir', 'Wi-Fi'], DB::table('facilities')->orderBy('name')->pluck('name')->all());
+        $this->assertSame(['AC', 'Akses Jalan', 'Angkutan Sampah', 'Dapur', 'Furniture', 'Garasi', 'Security', 'Wi-Fi'], DB::table('facilities')->orderBy('name')->pluck('name')->all());
 
         $villagesByDistrict = DB::table('villages')
             ->join('districts', 'districts.id', '=', 'villages.district_id')

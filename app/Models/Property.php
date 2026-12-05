@@ -6,10 +6,12 @@ use App\Enums\AvailabilityStatus;
 use App\Enums\PublicationStatus;
 use App\Enums\RentalPeriod;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 #[Fillable(['title', 'description', 'address', 'rental_price', 'rental_period', 'payment_terms'])]
@@ -36,6 +38,23 @@ class Property extends Model
         ];
     }
 
+    public function scopeVisibleToPublic(Builder $query): Builder
+    {
+        $now = now();
+
+        return $query
+            ->where('properties.publication_status', PublicationStatus::Published)
+            ->where('properties.availability_status', AvailabilityStatus::Available)
+            ->whereNull('properties.deleted_at')
+            ->where('properties.published_at', '<=', $now)
+            ->where('properties.publication_consent_at', '<=', $now)
+            ->whereNull('properties.publication_consent_revoked_at')
+            ->where('properties.whatsapp_consent_at', '<=', $now)
+            ->whereNull('properties.whatsapp_consent_revoked_at')
+            ->whereHas('owner', fn (Builder $owner) => $owner
+                ->whereColumn('property_owners.whatsapp_number', 'properties.whatsapp_consented_number'));
+    }
+
     public function owner(): BelongsTo
     {
         return $this->belongsTo(PropertyOwner::class, 'property_owner_id');
@@ -54,6 +73,11 @@ class Property extends Model
     public function images(): HasMany
     {
         return $this->hasMany(PropertyImage::class)->orderBy('sort_order');
+    }
+
+    public function primaryImage(): HasOne
+    {
+        return $this->hasOne(PropertyImage::class)->where('sort_order', 1);
     }
 
     public function facilities(): BelongsToMany

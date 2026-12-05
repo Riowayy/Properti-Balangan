@@ -10,7 +10,7 @@
 | M6a | Fondasi data dan akses | Skema, data master, RBAC, model, relasi, Policies minimum, dan perintah pembuatan admin telah diaudit pada [M5.6](#audit-final-fondasi-m56). Pengguna mengonfirmasi login admin pengembangan. Pengelolaan akun melalui aplikasi menunggu tahap berikutnya. |
 | M6b | Pengajuan pemilik | Draf, submit, satu harga/periode, dropdown wilayah, kompresi foto dan fasilitas. Uji browser dan Feature tests. |
 | M6c | Review admin | Antrean, persetujuan/revisi, dua bukti persetujuan pemilik dan publikasi langsung. Uji transisi dan penolakan review kedaluwarsa. |
-| M6d | Katalog publik | Filter, pagination, detail, WA, akses media scope; tes kebocoran |
+| M6d | Katalog publik | P02 menyediakan filter, pagination, tampilan detail dasar, WhatsApp, dan akses media sesuai scope publik pada M5.7.3. |
 | M6e | Pembaruan | Semua pengajuan perubahan pemilik memerlukan review, termasuk status dua arah. Admin dapat mengelola langsung setelah cek dan izin, serta melakukan soft delete. Uji visibilitas dan akses URL langsung. |
 | M7 | Pengujian/dokumentasi/deployment jika disetujui | Black Box aktual, perbaikan dan re-test; hosting belum dipilih |
 
@@ -96,3 +96,7 @@ Audit lokal 5 Desember 2026 memeriksa baseline `6b191a8`. Login admin pengembang
 | Playwright CLI 0.1.22 di Chrome | Admin desktop 1366 × 768 dan pemilik mobile 390 × 844 lulus login/logout, pembatasan role, dan pembaruan Livewire (200) dengan satu inisialisasi Alpine. Form memakai CSS hasil build dan tidak meluber. CSRF tanpa token ditolak (419), GET/POST registrasi tertutup (404), dan percobaan login keenam ditolak (429). Console tidak mencatat error. Akun sementara, sesi browser, dan server audit dibersihkan. |
 
 Gerbang M4 terverifikasi ulang. Rute diagnostik hanya tersedia pada server audit sementara. Policies minimum siap dipanggil oleh modul bisnis saat diterapkan. Pengelolaan akun melalui aplikasi, pencabutan serentak seluruh sesi, dan hasil Black Box penelitian tetap mengikuti tahap terkait.
+
+## P02 katalog publik M5.7.3
+
+Katalog, detail dasar, foto, dan pengalihan WhatsApp memakai scope publik yang sama. Pencarian dari P01 diteruskan ke P02 dan filter dibuat dapat dibagikan lewat URL. `FacilitySeeder` menambah enam nama ke database pengembangan sehingga kedelapan pilihan final tersedia. Empat entri historis, ID fasilitas lama, dan relasi penawaran tetap tersimpan. Penawaran contoh hanya digunakan pada MariaDB pengujian. [Baseline P02](../DESIGN.md#p02--katalog-properti) · [Cakupan tes](TEST_PLAN.md)
