@@ -1,5 +1,16 @@
 # Baseline visual Properti Sewaan Balangan
 
-Belum ada gambar referensi atau baseline halaman yang disetujui. Isi dokumen ini saat gambar referensi tersedia, sesuai [workflow UI](docs/UI_WORKFLOW.md).
+## P01 — Beranda
 
-Untuk setiap halaman, catat nama halaman, tautan atau path gambar referensi, keputusan visual yang disetujui (layout desktop/mobile, warna, tipografi dan komponen), serta status persetujuan. Gunakan [PRD](docs/PRD_MVP.md) dan [aturan bisnis](docs/BUSINESS_RULES.md) sebagai acuan perilaku, data dan akses.
+Baseline M5.7.2 memakai [referensi P01 Beranda](docs/design/P01-Beranda.png). Perilaku katalog dan akses publik mengikuti [PRD](docs/PRD_MVP.md) serta [aturan bisnis](docs/BUSINESS_RULES.md).
+
+| Area | Baseline P01 |
+|---|---|
+| Desktop | Navbar krem, hero foto arsitektur dengan teks di kiri, dan bar pencarian yang menumpang batas bawah hero. Empat kartu kategori dan enam kartu properti masing-masing satu baris mulai lebar 1280 px. Footer cokelat empat kolom. |
+| Seluler | Tautan navbar melalui menu lipat. Hero mempertahankan teks dan aksi utama di depan foto. Pencarian tersusun dalam beberapa baris. Kategori dan kartu properti masing-masing dua kolom. |
+| Visual | Plus Jakarta Sans, Heroicons melalui maryUI, latar krem `#faf5ef`, teks cokelat tua `#352219`, aksi `#714735`, dan aksen persik `#eac09f`. |
+| Penyesuaian | Empat kategori Rumah, Kos, Tanah, Ruko. Lokasi di Kabupaten Balangan, Kalimantan Selatan, dengan periode bulanan/tahunan. Kartu menyediakan pratinjau dan tidak memiliki wishlist. |
+
+Filter dan detail beroperasi pada enam contoh tampilan berlabel ilustrasi. Foto WebP terpisah di `public/images/beranda` merupakan ilustrasi hasil ImageGen dengan arahan foto arsitektur tropis untuk hero dan Rumah, Kos, Tanah, serta Ruko untuk kartu. Katalog yang memakai database dan scope publik mengikuti tahap modul bisnis.
+
+Playwright memverifikasi desktop 1536 px, tablet 810 px, dan seluler 390/320 px. Pencarian, hasil kosong, reset, pilihan kategori, detail, menu seluler, serta login/logout lulus tanpa error console. Pemeriksaan visual 1440/768/390 px mempertahankan label hero, palet krem, kerapatan teks kartu, dan bayangan tipis dari referensi statis.
