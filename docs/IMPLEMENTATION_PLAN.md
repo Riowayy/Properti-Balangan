@@ -7,7 +7,7 @@
 | M3 | Siapkan repo dan dokumentasi | Audit M3.1 mengonfirmasi paket dokumen dan skill di workspace. M3.3 menyiapkan Git dan commit baseline dokumentasi serta skill. Bootstrap aplikasi masuk M4. |
 | M4 | Bootstrap Laravel tanpa starter kit, Livewire 4, maryUI, Fortify, MariaDB | Fondasi teknis lulus [audit M4.6](#audit-m46), termasuk koneksi DB, build, login/logout, penutupan registrasi, dan browser. Gate role terverifikasi pada [M5.5.1](#fondasi-rbac-dan-akun-aktif-m551). |
 | M5 | UI/UX dan finalisasi aturan | M5.2 menyelaraskan A01–A06, ERD, RBAC, dan rencana tes. Baseline visual per halaman masih menunggu gambar referensi dan persetujuan di DESIGN.md. |
-| M6a | Fondasi data dan akses | Skema dan data master diterapkan pada [M5.4.3](#penerapan-database-pengembangan-m543). Gate role dan penegakan status akun lulus pada [M5.5.1](#fondasi-rbac-dan-akun-aktif-m551). Akun admin awal, pengelolaan akun, dan Policies per objek menunggu tahap berikutnya. |
+| M6a | Fondasi data dan akses | Skema dan data master diterapkan pada [M5.4.3](#penerapan-database-pengembangan-m543). Gate role dan penegakan status akun lulus pada [M5.5.1](#fondasi-rbac-dan-akun-aktif-m551). Model, relasi, dan Policies minimum tersedia pada [M5.5.2](#model-domain-dan-policies-m552). Akun admin awal dan pengelolaan akun menunggu tahap berikutnya. |
 | M6b | Pengajuan pemilik | Draf, submit, satu harga/periode, dropdown wilayah, kompresi foto dan fasilitas. Uji browser dan Feature tests. |
 | M6c | Review admin | Antrean, persetujuan/revisi, dua bukti persetujuan pemilik dan publikasi langsung. Uji transisi dan penolakan review kedaluwarsa. |
 | M6d | Katalog publik | Filter, pagination, detail, WA, akses media scope; tes kebocoran |
@@ -72,3 +72,9 @@ Pada percobaan awal, facade Schema masih mengarah ke akun aplikasi, sehingga CRE
 Role akun memakai enum `admin` dan `owner`. Login tunggal Fortify menolak akun nonaktif dengan pesan kredensial umum. Gate `access-admin` dan `access-owner` mengotorisasi role aktif. Middleware grup `web` mengakhiri sesi akun nonaktif pada permintaan berikutnya, termasuk update Livewire. Pengelolaan akun dan Policies per objek tetap dijadwalkan pada tahap berikutnya.
 
 PHPUnit lulus 12 tes dan 268 asersi di database uji terisolasi. Cakupan mencakup login dua role, penolakan akses silang, rate limiting, pemeriksaan role ulang pada endpoint Livewire, dan invalidasi sesi serta token CSRF saat akun nonaktif. Playwright CLI memverifikasi login/logout admin di desktop, login pemilik di mobile, dan perpindahan sesi lama ke login setelah pemilik dinonaktifkan. Login ulang pemilik ditolak. Console bebas error dan fixture uji dibersihkan. [Detail teknis](TRD.md#keamanan).
+
+## Model domain dan Policies M5.5.2
+
+Model Eloquent memetakan relasi ERD, termasuk pemilik tanpa akun, fasilitas many-to-many, urutan foto dan pengguna yang tercatat dalam audit. Policies memeriksa role aktif, kepemilikan, status penawaran, dan soft delete. Tes MariaDB memakai route model binding dan Gate melalui rute khusus tes untuk memverifikasi IDOR. Validasi dan transaksi bisnis, scope publik, serta UI mengikuti tahap modul terkait. [Detail Policies](TRD.md#keamanan) · [Cakupan tes](TEST_PLAN.md#pelaksanaan-teknis).
+
+PHPUnit lulus 16 tes dengan 451 asersi di `properti_balangan_test`, termasuk regresi login dan Livewire. Lint PHP dan Pint lulus. Verifikasi M5.5.2 dilakukan pada model, Policy, dan rute khusus tes.

@@ -23,15 +23,17 @@ Migrasi M5.4.1 menambahkan kolom role wajib pada `users` dan sembilan tabel doma
 
 M5.5.1 memakai satu guard sesi `web` dan satu login Fortify. Akun nonaktif menerima pesan kredensial yang sama dengan login gagal. Middleware grup `web` memeriksa akun sebelum meneruskan permintaan, termasuk ke endpoint update Livewire. Jika akun nonaktif, middleware melakukan logout, menginvalidasi sesi yang sedang dipakai, dan memperbarui token CSRF. Respons JSON mendapat 401 dan navigasi browser diarahkan ke login.
 
-Lindungi rute privat dengan `auth:web` dan, sesuai kebutuhan, `can:access-admin` atau `can:access-owner`. Gate memeriksa role dan status dari akun tersimpan. Livewire menjalankan ulang middleware `auth` dan `can` milik rute asal. Policies per objek dan pencabutan serentak seluruh sesi saat admin menonaktifkan akun masuk tahap pengelolaan akun dan modul terkait.
+Lindungi rute privat dengan `auth:web` dan, sesuai kebutuhan, `can:access-admin` atau `can:access-owner`. Gate memeriksa role dan status dari akun tersimpan. Livewire menjalankan ulang middleware `auth` dan `can` milik rute asal. Policies minimum tersedia sejak M5.5.2. Pencabutan serentak seluruh sesi saat penonaktifan menunggu modul pengelolaan akun.
 
-| Policy | Cakupan rancangan |
+| Policy | Cakupan |
 |---|---|
-| Penawaran dan foto privat | Pemilik aktif hanya dapat membaca miliknya dan mengajukan perubahan pada status yang diizinkan. Ambil kepemilikan melalui identitas pemilik yang terkait akun. Admin aktif mengendalikan review, publikasi langsung, pencatatan persetujuan, dan soft delete. Foto mewarisi Policy induk penawaran. |
-| Akun dan identitas pemilik | Admin aktif membuat akun, mengaitkan akun role owner dengan identitas, membantu reset kata sandi, menonaktifkan akun, dan mengubah kontak publik setelah konfirmasi. Pemilik hanya dapat mengelola profil sendiri sesuai izin. |
+| Penawaran, foto, dan catatan review privat | Pemilik aktif dapat membaca penawaran miliknya, mengedit draf atau revisi, dan mengajukan draf, revisi, atau perubahan penawaran terbit lewat `submit`. Admin aktif boleh melakukan `review` pada status `pending` serta `publish` dan `delete` pada penawaran yang belum dihapus. Foto dan catatan review memakai Policy baca penawaran induk. |
+| Akun dan identitas pemilik | Admin aktif berwenang membuat akun pemilik, mengelola identitas, mengaitkan akun role `owner`, dan mereset atau menonaktifkan akun pemilik. Akun aktif dapat memperbarui profilnya sendiri. Perubahan kontak publik melalui admin setelah konfirmasi. |
 | Master data | Admin aktif mengelola kategori dan fasilitas. FK melindungi data yang masih direferensikan. Wilayah berasal dari referensi Balangan yang tervalidasi. |
 
 Jalankan kembali otorisasi dan validasi pada setiap mutasi. Jangan menerima role, ID pemilik, status, waktu persetujuan atau penanda hapus dari mass assignment. Gunakan CSRF framework, Blade ter-escape dan query terikat. Rate-limit login, hash kata sandi, dan regenerasi sesi saat login. Proses reset dibantu admin dan menonaktifkan sesi lama akun terkait. Nonaktifkan debug produksi dan arahkan document root ke `public`.
+
+Ambil daftar pemilik melalui relasi `User::propertyOwner` dan `PropertyOwner::properties` milik akun yang sedang login. `viewAny` hanya mengizinkan membuka daftar. Untuk detail dan action, muat target dari database dan jalankan Policy sebelum mengakses atau mengubah data. Mutasi foto dan catatan review dilakukan melalui tindakan pada penawaran. Publikasi dan perubahan status tetap memerlukan validasi dan transaksi bisnis. Query Eloquent standar menyembunyikan penawaran terhapus. Saat alur penghapusan diterapkan, isi `deleted_at` dan `deleted_by` bersama dalam satu pembaruan sesuai CHECK database.
 
 ## Media
 Validasi unggahan sebelum kompresi dan penyimpanan. Batasnya 1–5 foto saat pengajuan/publikasi dan maksimal 2 MB (2048 KiB) per foto. Verifikasi isi dan ekstensi JPG/JPEG/PNG/WebP. Usulan teknis memakai GD untuk kompresi server otomatis sambil menjaga rasio gambar dan urutan awal. Foto pertama menjadi utama. Jika kompresi gagal, batalkan perubahan berkas dan transisi status.

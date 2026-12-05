@@ -2,7 +2,7 @@
 
 ## Status per 5 Desember 2026
 
-Fondasi Laravel dan login Fortify lulus [audit M4.6](IMPLEMENTATION_PLAN.md#audit-m46). Skema A01–A06 dan data master sudah diterapkan di `properti_balangan`. Gate admin/pemilik dan penegakan akun aktif terverifikasi di MariaDB pengujian. Login pengembangan menunggu penyediaan akun aplikasi. Policies per objek dan pengelolaan akun masih terbuka.
+Fondasi Laravel dan login Fortify lulus [audit M4.6](IMPLEMENTATION_PLAN.md#audit-m46). Skema A01–A06 dan data master sudah diterapkan di `properti_balangan`. Gate admin/pemilik dan penegakan akun aktif terverifikasi di MariaDB pengujian. [M5.5.2](IMPLEMENTATION_PLAN.md#model-domain-dan-policies-m552) menyediakan model, relasi, dan Policies minimum. Login pengembangan menunggu penyediaan akun aplikasi.
 
 ### Pekerjaan hari ini
 
@@ -37,7 +37,7 @@ Fondasi Laravel dan login Fortify lulus [audit M4.6](IMPLEMENTATION_PLAN.md#audi
 
 - Untuk mengulang verifikasi, jalankan `npm.cmd run build` dan `php vendor/phpunit/phpunit/phpunit --colors=never` dari root dengan MariaDB XAMPP aktif. Tes autentikasi dan skema menyegarkan `properti_balangan_test`. Simpan hanya data dummy di database uji.
 - Untuk migrasi pengembangan berikutnya yang disetujui, administrator database dapat merotasi kredensial akun migrasi, membuka akses sementara, lalu menguncinya setelah selesai. Saat dropdown diimplementasikan, tampilkan pilihan aktif dan pertahankan referensi historis Wonorejo.
-- Rute privat menggunakan `auth:web` dan Gate `can:access-admin` atau `can:access-owner` sesuai role. Pengelolaan akun oleh admin, pencabutan serentak seluruh sesi saat penonaktifan, Policies per objek, dan modul bisnis masih terbuka. BB01–BB02 dan sebagian BB18 punya bukti teknis dari database uji. Baseline visual halaman bisnis menunggu gambar referensi dan persetujuan di [DESIGN.md](../DESIGN.md). [Roadmap](IMPLEMENTATION_PLAN.md).
+- Rute privat menggunakan `auth:web` dan Gate role yang sesuai. Model dan Policies siap dipanggil oleh modul privat. Pengelolaan akun, pencabutan serentak seluruh sesi saat penonaktifan, dan modul bisnis masih terbuka. Baseline halaman bisnis menunggu gambar referensi dan persetujuan di [DESIGN.md](../DESIGN.md). [Roadmap](IMPLEMENTATION_PLAN.md).
 
 ## Konteks penelitian
 Judul: Rancang Bangun Sistem Informasi Promosi dan Pencarian Properti Sewaan Berbasis Web di Kabupaten Balangan. Skripsi S1 SI, satu pengembang. Objek rumah, kos, tanah dan ruko di Balangan. Studi pendahuluan tujuh pemilik dan observasi: promosi Facebook, WhatsApp dan kenalan; informasi harga/lokasi/fasilitas/ketersediaan kadang tidak lengkap atau mutakhir; calon penyewa sering bertanya ulang; beberapa pemilik membutuhkan bantuan promosi. Jangan generalisasi ke seluruh pemilik Balangan.
