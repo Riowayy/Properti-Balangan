@@ -2,7 +2,7 @@
 
 ## Status per 5 Desember 2026
 
-Fondasi Laravel dan login Fortify lulus [audit M4.6](IMPLEMENTATION_PLAN.md#audit-m46). Skema A01–A06 dan data master sudah diterapkan di `properti_balangan`. Gate admin/pemilik dan penegakan akun aktif terverifikasi di MariaDB pengujian. [M5.5.2](IMPLEMENTATION_PLAN.md#model-domain-dan-policies-m552) menyediakan model, relasi, dan Policies minimum. [M5.5.3](IMPLEMENTATION_PLAN.md#perintah-artisan-admin-m553) menyediakan perintah untuk membuat admin aktif. Pembuatan akun pengembangan menunggu operator yang berwenang menjalankan [perintah Artisan](TRD.md#pembuatan-akun-admin).
+[Audit M5.6](IMPLEMENTATION_PLAN.md#audit-final-fondasi-m56) mengonfirmasi ulang gerbang M4, isolasi database, RBAC, model, relasi, Policies, dan `admin:create`. Pengguna sudah memverifikasi login admin pengembangan. Skema A01–A06 dan data master tersedia di `properti_balangan`. Pengelolaan akun melalui aplikasi dan modul bisnis masih terbuka.
 
 ### Pekerjaan hari ini
 
@@ -21,6 +21,9 @@ Fondasi Laravel dan login Fortify lulus [audit M4.6](IMPLEMENTATION_PLAN.md#audi
 | M5.4.2 | Seeder idempotent mencakup 8 kecamatan, 157 desa/kelurahan, 4 kategori, serta 6 fasilitas. Wonorejo sementara nonaktif. | `f04c19f` |
 | M5.4.3 | Migrasi dan seeder pengembangan lulus. Koneksi Laravel mengonfirmasi 18 tabel, 13 FK, dan data master. | `e0fbf57` |
 | M5.5.1 | Fortify menolak akun nonaktif. Gate membatasi akses admin/pemilik dan middleware mengakhiri sesi lama akun nonaktif pada permintaan berikutnya. | `4974043` |
+| M5.5.2 | Model, relasi, dan Policies minimum tersedia. | `be6306f` |
+| M5.5.3 | Perintah interaktif `admin:create` tersedia dengan aturan bersama minimum 6 karakter. | `96024ec`, `6b191a8` |
+| M5.6 | Gerbang M4 diaudit ulang dengan regresi MariaDB, Playwright, dan pemeriksaan isolasi. | [Bukti audit](IMPLEMENTATION_PLAN.md#audit-final-fondasi-m56) |
 
 ### Lingkungan dan bukti verifikasi
 

@@ -58,4 +58,4 @@ Gunakan dropdown kecamatan dan desa/kelurahan bertingkat. Saat kecamatan berubah
 Pakai satu scope publik sesuai [ERD](ERD.md) untuk katalog, detail, foto, dan WhatsApp. Cocokkan nomor internasional dengan nomor yang disetujui sebelum membuat tautan `wa.me`. Rekam persetujuan dan perubahan status melalui transaksi sesuai A04–A05. Sertakan state kosong, error, dan loading pada layar responsif.
 
 ## Deployment dan verifikasi
-Hosting belum dipilih. Verifikasi PHP, ekstensi, MariaDB, document root, HTTPS, izin file, env dan backup sebelum deployment. Feature tests dan browser Playwright wajib untuk UI terdampak. Black Box manual tetap menjadi hasil penelitian. Lihat [audit fondasi M4.6](IMPLEMENTATION_PLAN.md#audit-m46) dan [rencana tes bisnis](TEST_PLAN.md).
+Hosting belum dipilih. Verifikasi PHP, ekstensi, MariaDB, document root, HTTPS, izin file, env dan backup sebelum deployment. Feature tests dan browser Playwright wajib untuk UI terdampak. Black Box manual tetap menjadi hasil penelitian. Lihat [audit final fondasi M5.6](IMPLEMENTATION_PLAN.md#audit-final-fondasi-m56) dan [rencana tes bisnis](TEST_PLAN.md).

@@ -1,6 +1,6 @@
 # Rencana pengujian v1.0
 
-Black Box Testing adalah pengujian fungsional penelitian. Feature tests dan Playwright CLI mendukung regresi. Kasus Black Box di bawah belum dijalankan secara lengkap. [Audit M4.6](IMPLEMENTATION_PLAN.md#audit-m46) mencatat verifikasi parsial BB01–BB02 untuk login umum dan penutupan registrasi.
+Black Box Testing adalah pengujian fungsional penelitian. Feature tests dan Playwright CLI mendukung regresi. Kasus Black Box di bawah belum dijalankan secara lengkap. [Audit M5.6](IMPLEMENTATION_PLAN.md#audit-final-fondasi-m56) memuat bukti regresi autentikasi, akses, dan fondasi teknis.
 
 | ID | Fitur | Skenario / input | Hasil diharapkan |
 |---|---|---|---|

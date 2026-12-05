@@ -5,9 +5,9 @@
 | M1 | Pilih UI library dan database | maryUI dan MariaDB disetujui |
 | M2 | PRD, business rules, ERD | Keputusan A01–A06 dikunci pada M5.2 dan skema domain diterapkan di database uji pada M5.4.1. |
 | M3 | Siapkan repo dan dokumentasi | Audit M3.1 mengonfirmasi paket dokumen dan skill di workspace. M3.3 menyiapkan Git dan commit baseline dokumentasi serta skill. Bootstrap aplikasi masuk M4. |
-| M4 | Bootstrap Laravel tanpa starter kit, Livewire 4, maryUI, Fortify, MariaDB | Fondasi teknis lulus [audit M4.6](#audit-m46), termasuk koneksi DB, build, login/logout, penutupan registrasi, dan browser. Gate role terverifikasi pada [M5.5.1](#fondasi-rbac-dan-akun-aktif-m551). |
+| M4 | Bootstrap Laravel tanpa starter kit, Livewire 4, maryUI, Fortify, MariaDB | Gerbang fondasi lulus [audit M4.6](#audit-m46) dan dikonfirmasi ulang pada [audit M5.6](#audit-final-fondasi-m56). |
 | M5 | UI/UX dan finalisasi aturan | M5.2 menyelaraskan A01–A06, ERD, RBAC, dan rencana tes. Baseline visual per halaman masih menunggu gambar referensi dan persetujuan di DESIGN.md. |
-| M6a | Fondasi data dan akses | Skema dan data master diterapkan pada [M5.4.3](#penerapan-database-pengembangan-m543). Gate role dan penegakan status akun lulus pada [M5.5.1](#fondasi-rbac-dan-akun-aktif-m551). Model, relasi, dan Policies minimum tersedia pada [M5.5.2](#model-domain-dan-policies-m552), diikuti perintah pembuatan admin pada [M5.5.3](#perintah-artisan-admin-m553). Pengelolaan akun aplikasi menunggu tahap berikutnya. |
+| M6a | Fondasi data dan akses | Skema, data master, RBAC, model, relasi, Policies minimum, dan perintah pembuatan admin telah diaudit pada [M5.6](#audit-final-fondasi-m56). Pengguna mengonfirmasi login admin pengembangan. Pengelolaan akun melalui aplikasi menunggu tahap berikutnya. |
 | M6b | Pengajuan pemilik | Draf, submit, satu harga/periode, dropdown wilayah, kompresi foto dan fasilitas. Uji browser dan Feature tests. |
 | M6c | Review admin | Antrean, persetujuan/revisi, dua bukti persetujuan pemilik dan publikasi langsung. Uji transisi dan penolakan review kedaluwarsa. |
 | M6d | Katalog publik | Filter, pagination, detail, WA, akses media scope; tes kebocoran |
@@ -82,3 +82,17 @@ PHPUnit lulus 16 tes dengan 451 asersi di `properti_balangan_test`, termasuk reg
 ## Perintah Artisan admin M5.5.3
 
 `php artisan admin:create` menyediakan pembuatan akun admin aktif melalui terminal interaktif. PHPUnit lulus 22 tes dengan 509 asersi di `properti_balangan_test`. Cakupan meliputi validasi nama, email unik dan normalisasi, kekuatan serta konfirmasi kata sandi, hash tersimpan, login Fortify, dan penolakan mode noninteraktif. Lint PHP, Pint, dan bantuan Artisan terverifikasi. Seluruh pembuatan akun untuk verifikasi berlangsung di database uji. [Cara penggunaan](TRD.md#pembuatan-akun-admin).
+
+## Audit final fondasi M5.6
+
+Audit lokal 5 Desember 2026 memeriksa baseline `6b191a8`. Login admin pengembangan dikonfirmasi oleh pengguna. Codex memeriksa koneksi pengembangan secara baca-saja dan menjalankan tes autentikasi dengan akun uji.
+
+| Cakupan | Hasil aktual |
+|---|---|
+| Stack | PHP 8.5.12, Laravel 13.45.0, Livewire 4.4.11, maryUI 2.9.11, Fortify 1.44.0, Tailwind CSS 4.3.5, daisyUI 5.8.3, Vite 8.4.1, MariaDB 10.11.16. |
+| Build dan dependensi | Validasi Composer, pemeriksaan syarat platform, build Vite, lint 67 berkas PHP, dan Pint lulus. Audit Composer dan npm tidak melaporkan kerentanan. Build menampilkan peringatan paket fallback font opsional `fontaine`. |
+| Isolasi database | Koneksi Laravel mengonfirmasi database dan akun pengembangan serta pengujian yang terpisah. Kedua koneksi memakai `utf8mb4` dan `utf8mb4_unicode_ci`. Percobaan mengganti database ke lingkungan lain ditolak (1044) pada kedua arah. |
+| Regresi PHPUnit | 22 tes lulus dengan 508 asersi di `properti_balangan_test`. Cakupan mencakup login Fortify, role/status akun dan sesi lama, pembatasan Livewire, skema, data master, relasi Eloquent, dan Policies untuk kepemilikan, IDOR, status penawaran, serta soft delete. `admin:create` diuji untuk email unik, kata sandi minimum 6 karakter, konfirmasi, hash, status aktif, dan autentikasi hasil pembuatan. |
+| Playwright CLI 0.1.22 di Chrome | Admin desktop 1366 × 768 dan pemilik mobile 390 × 844 lulus login/logout, pembatasan role, dan pembaruan Livewire (200) dengan satu inisialisasi Alpine. Form memakai CSS hasil build dan tidak meluber. CSRF tanpa token ditolak (419), GET/POST registrasi tertutup (404), dan percobaan login keenam ditolak (429). Console tidak mencatat error. Akun sementara, sesi browser, dan server audit dibersihkan. |
+
+Gerbang M4 terverifikasi ulang. Rute diagnostik hanya tersedia pada server audit sementara. Policies minimum siap dipanggil oleh modul bisnis saat diterapkan. Pengelolaan akun melalui aplikasi, pencabutan serentak seluruh sesi, dan hasil Black Box penelitian tetap mengikuti tahap terkait.
