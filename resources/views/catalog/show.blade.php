@@ -1,33 +1,141 @@
 <x-layouts.public :title="$property->title">
-    <article class="catalog-container catalog-detail-page">
-        <a class="home-text-link" href="{{ route('catalog.index') }}"><x-icon name="o-arrow-left" aria-hidden="true" /> Kembali ke katalog</a>
-        <header>
-            <h1>{{ $property->title }}</h1>
-            <p>{{ $property->category->name }} · {{ $property->village->name }}, {{ $property->village->district->name }}, Balangan</p>
-        </header>
+    @php
+        $photos = $property->images->values();
+        $photoSlides = $photos->map(fn ($photo, $index) => [
+            'src' => route('catalog.photo', [$property, $photo]),
+            'alt' => 'Foto '.($index + 1).' dari '.$photos->count().' untuk '.$property->title,
+        ])->all();
+        $catalogUrl = route('catalog.index', request()->query());
+        $location = $property->village->name.', '.$property->village->district->name.', Balangan';
+        $period = $property->rental_period === \App\Enums\RentalPeriod::Monthly ? 'bulan' : 'tahun';
+        $facilityIcons = [
+            'Garasi' => 'o-home-modern', 'Wi-Fi' => 'o-wifi', 'Dapur' => 'o-fire',
+            'AC' => 'o-sun', 'Furniture' => 'o-archive-box', 'Akses Jalan' => 'o-map',
+            'Security' => 'o-shield-check', 'Angkutan Sampah' => 'o-trash',
+        ];
+        $breadcrumbs = [
+            ['label' => 'Beranda', 'link' => route('home'), 'icon' => 'o-home'],
+            ['label' => 'Katalog', 'link' => $catalogUrl],
+            ['label' => $property->category->name, 'link' => route('catalog.index', ['category' => $property->category->name])],
+            ['label' => $property->title],
+        ];
+    @endphp
 
-        @if ($property->images->isNotEmpty())
-            <div class="catalog-detail-photos">
-                @foreach ($property->images as $photo)
-                    <img src="{{ route('catalog.photo', [$property, $photo]) }}"
-                        alt="Foto {{ $loop->iteration }} {{ $property->title }}" width="800" height="480" loading="lazy">
-                @endforeach
+    <article class="catalog-container catalog-detail-page" x-data="{
+        active: 0,
+        photos: @js($photoSlides),
+        openViewer() { this.$refs.viewer.showModal() },
+        closeViewer() { this.$refs.viewer.close() },
+        move(step) { this.active = (this.active + step + this.photos.length) % this.photos.length },
+    }" @keydown.arrow-right.window="if ($refs.viewer.open) move(1)" @keydown.arrow-left.window="if ($refs.viewer.open) move(-1)">
+        <nav class="catalog-detail-breadcrumbs" aria-label="Breadcrumb">
+            <x-breadcrumbs :items="$breadcrumbs" separator="o-chevron-right" />
+        </nav>
+
+        <div class="catalog-detail-layout">
+            <div class="catalog-detail-main">
+                <section class="catalog-gallery" aria-label="Galeri foto properti">
+                    @if ($photos->isNotEmpty())
+                        <div class="catalog-gallery-stage">
+                            <button type="button" class="catalog-gallery-open" x-on:click="openViewer()" aria-label="Perbesar foto properti">
+                                <img :src="photos[active].src" :alt="photos[active].alt" width="1200" height="800" fetchpriority="high">
+                            </button>
+                            <span class="catalog-gallery-category">{{ $property->category->name }}</span>
+                            <span class="catalog-card-status catalog-gallery-status">Tersedia</span>
+                            @if ($photos->count() > 1)
+                                <button type="button" class="catalog-gallery-arrow is-previous" x-on:click="move(-1)" aria-label="Foto sebelumnya">
+                                    <x-icon name="o-chevron-left" aria-hidden="true" />
+                                </button>
+                                <button type="button" class="catalog-gallery-arrow is-next" x-on:click="move(1)" aria-label="Foto berikutnya">
+                                    <x-icon name="o-chevron-right" aria-hidden="true" />
+                                </button>
+                            @endif
+                            <span class="catalog-gallery-count" x-text="`${active + 1} / ${photos.length}`" aria-live="polite"></span>
+                        </div>
+                        @if ($photos->count() > 1)
+                            <div class="catalog-gallery-thumbnails" aria-label="Pilih foto">
+                                @foreach ($photoSlides as $index => $photo)
+                                    <button type="button" class="catalog-gallery-thumbnail" x-on:click="active = {{ $index }}"
+                                        x-bind:aria-current="active === {{ $index }} ? 'true' : 'false'"
+                                        aria-label="Tampilkan foto {{ $index + 1 }}">
+                                        <img src="{{ $photo['src'] }}" alt="" width="144" height="104" loading="lazy">
+                                    </button>
+                                @endforeach
+                            </div>
+                        @endif
+                    @else
+                        <div class="catalog-gallery-empty">
+                            <x-icon name="o-photo" class="size-10" aria-hidden="true" />
+                            <p>Foto properti belum tersedia.</p>
+                        </div>
+                    @endif
+                </section>
+
+                <section class="catalog-detail-card catalog-detail-description">
+                    <h2><x-icon name="o-document-text" aria-hidden="true" /> Deskripsi properti</h2>
+                    <p class="whitespace-pre-line">{{ $property->description }}</p>
+                    @if ($property->payment_terms)
+                        <div class="catalog-payment-terms">
+                            <h3>Ketentuan pembayaran</h3>
+                            <p class="whitespace-pre-line">{{ $property->payment_terms }}</p>
+                        </div>
+                    @endif
+                </section>
+
+                <section class="catalog-detail-card catalog-detail-facilities">
+                    <h2><x-icon name="o-squares-2x2" aria-hidden="true" /> Fasilitas</h2>
+                    @if ($property->facilities->isNotEmpty())
+                        <ul>
+                            @foreach ($property->facilities as $facility)
+                                <li><x-icon :name="$facilityIcons[$facility->name] ?? 'o-check'" aria-hidden="true" /> {{ $facility->name }}</li>
+                            @endforeach
+                        </ul>
+                    @else
+                        <p class="catalog-detail-muted">Belum ada fasilitas yang dicantumkan.</p>
+                    @endif
+                </section>
+
+                <section class="catalog-detail-card catalog-detail-address">
+                    <h2><x-icon name="o-map-pin" aria-hidden="true" /> Alamat properti</h2>
+                    <p>{{ $property->address }}</p>
+                    <p class="catalog-detail-muted">{{ $location }}</p>
+                </section>
             </div>
-        @endif
 
-        <div class="catalog-detail-info">
-            <p class="catalog-card-status">Tersedia</p>
-            <p class="catalog-detail-price">Rp{{ number_format($property->rental_price, 0, ',', '.') }}
-                / {{ $property->rental_period === \App\Enums\RentalPeriod::Monthly ? 'bulan' : 'tahun' }}</p>
-            <p>{{ $property->address }}</p>
-            <p class="whitespace-pre-line">{{ $property->description }}</p>
-            @if ($property->payment_terms)
-                <p>{{ $property->payment_terms }}</p>
-            @endif
-            @if ($property->facilities->isNotEmpty())
-                <p>{{ $property->facilities->pluck('name')->join(', ') }}</p>
-            @endif
-            <x-button label="Hubungi via WhatsApp" :link="route('catalog.contact', $property)" class="home-primary" icon="o-chat-bubble-oval-left" />
+            <aside class="catalog-detail-aside" aria-label="Informasi penawaran">
+                <section class="catalog-detail-card catalog-detail-offer">
+                    <p class="catalog-detail-category">{{ $property->category->name }} <span aria-hidden="true">/</span> Balangan</p>
+                    <h1>{{ $property->title }}</h1>
+                    <p class="catalog-detail-location"><x-icon name="o-map-pin" aria-hidden="true" /> {{ $location }}</p>
+                    <p class="catalog-detail-price">Rp{{ number_format($property->rental_price, 0, ',', '.') }} <span>/ {{ $period }}</span></p>
+                    <div class="catalog-detail-period"><x-icon name="o-calendar-days" aria-hidden="true" /><span>Periode sewa</span><strong>{{ $property->rental_period === \App\Enums\RentalPeriod::Monthly ? 'Bulanan' : 'Tahunan' }}</strong></div>
+                    <x-button label="Hubungi via WhatsApp" :link="route('catalog.contact', $property)" no-wire-navigate class="home-primary catalog-detail-contact" icon="o-chat-bubble-oval-left" />
+                    <p class="catalog-detail-contact-note">Hubungi pemilik untuk menanyakan ketersediaan dan kesepakatan sewa.</p>
+                </section>
+
+                <section class="catalog-detail-card catalog-detail-owner">
+                    <h2>Informasi pemilik</h2>
+                    <div class="catalog-detail-owner-row">
+                        <span class="catalog-owner-mark"><x-icon name="o-user" aria-hidden="true" /></span>
+                        <div><strong>{{ $property->owner->name }}</strong><p>Pemilik properti</p></div>
+                    </div>
+                    <p class="catalog-owner-note">Gunakan WhatsApp untuk bertanya langsung kepada pemilik mengenai penawaran ini.</p>
+                </section>
+            </aside>
         </div>
+
+        @if ($photos->isNotEmpty())
+            <dialog class="catalog-photo-dialog" x-ref="viewer" aria-label="Galeri foto {{ $property->title }}" @click.self="closeViewer()">
+                <button type="button" class="catalog-dialog-close" x-on:click="closeViewer()" aria-label="Tutup galeri">
+                    <x-icon name="o-x-mark" aria-hidden="true" />
+                </button>
+                <img :src="photos[active].src" :alt="photos[active].alt" width="1600" height="1000">
+                @if ($photos->count() > 1)
+                    <button type="button" class="catalog-gallery-arrow is-previous" x-on:click="move(-1)" aria-label="Foto sebelumnya"><x-icon name="o-chevron-left" aria-hidden="true" /></button>
+                    <button type="button" class="catalog-gallery-arrow is-next" x-on:click="move(1)" aria-label="Foto berikutnya"><x-icon name="o-chevron-right" aria-hidden="true" /></button>
+                @endif
+                <p class="catalog-dialog-count" x-text="`${active + 1} / ${photos.length}`" aria-live="polite"></p>
+            </dialog>
+        @endif
     </article>
 </x-layouts.public>

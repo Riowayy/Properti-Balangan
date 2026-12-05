@@ -67,6 +67,20 @@ class PublicCatalogTest extends TestCase
         $this->get(route('catalog.index'))->assertOk()
             ->assertSeeText($visible->title)->assertDontSeeText('Penawaran privat');
         $this->get(route('catalog.show', $visible))->assertOk()->assertSeeText($visible->title);
+        $detailUrl = route('catalog.show', ['property' => $visible->id, 'q' => 'Rumah tampil', 'period' => 'bulan']);
+        $this->get($detailUrl)->assertOk()
+            ->assertSee('catalog-detail-breadcrumbs', false)
+            ->assertSee('catalog-gallery-stage', false)
+            ->assertSee('catalog-photo-dialog', false)
+            ->assertSeeText($this->owner->name)
+            ->assertSeeText('Fasilitas')
+            ->assertSee('q=Rumah%20tampil&amp;period=bulan', false);
+        for ($order = 2; $order <= 5; $order++) {
+            $visible->images()->forceCreate(['image_path' => 'photos/catalog-'.$order.'.webp', 'sort_order' => $order]);
+        }
+        $this->get(route('catalog.show', $visible))->assertOk()
+            ->assertSee('Tampilkan foto 5', false)
+            ->assertSee('Foto berikutnya', false);
         $this->get(route('catalog.photo', [$visible, $image]))->assertOk()
             ->assertHeader('Content-Type', 'image/webp')->assertHeader('X-Content-Type-Options', 'nosniff');
         $this->get(route('catalog.contact', $visible))->assertRedirect('https://wa.me/628123456789');

@@ -84,7 +84,7 @@ class PublicCatalogController extends Controller
     public function show(string $property): Response
     {
         $listing = Property::visibleToPublic()->with([
-            'category', 'village.district', 'images',
+            'owner', 'category', 'village.district', 'images',
             'facilities' => fn ($facilities) => $facilities->whereIn('facilities.name', Facility::CATALOG_NAMES),
         ])->findOrFail($property);
 

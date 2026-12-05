@@ -10,7 +10,7 @@
 | M6a | Fondasi data dan akses | Skema, data master, RBAC, model, relasi, Policies minimum, dan perintah pembuatan admin telah diaudit pada [M5.6](#audit-final-fondasi-m56). Pengguna mengonfirmasi login admin pengembangan. Pengelolaan akun melalui aplikasi menunggu tahap berikutnya. |
 | M6b | Pengajuan pemilik | Draf, submit, satu harga/periode, dropdown wilayah, kompresi foto dan fasilitas. Uji browser dan Feature tests. |
 | M6c | Review admin | Antrean, persetujuan/revisi, dua bukti persetujuan pemilik dan publikasi langsung. Uji transisi dan penolakan review kedaluwarsa. |
-| M6d | Katalog publik | P02 menyediakan filter, pagination, tampilan detail dasar, WhatsApp, dan akses media sesuai scope publik pada M5.7.3. |
+| M6d | Katalog publik | P02 menyediakan filter, pagination, tampilan detail, WhatsApp, dan akses media sesuai scope publik pada M5.7.3–M5.7.4. |
 | M6e | Pembaruan | Semua pengajuan perubahan pemilik memerlukan review, termasuk status dua arah. Admin dapat mengelola langsung setelah cek dan izin, serta melakukan soft delete. Uji visibilitas dan akses URL langsung. |
 | M7 | Pengujian/dokumentasi/deployment jika disetujui | Black Box aktual, perbaikan dan re-test; hosting belum dipilih |
 
@@ -100,3 +100,9 @@ Gerbang M4 terverifikasi ulang. Rute diagnostik hanya tersedia pada server audit
 ## P02 katalog publik M5.7.3
 
 Katalog, detail dasar, foto, dan pengalihan WhatsApp memakai scope publik yang sama. Pencarian dari P01 diteruskan ke P02 dan filter dibuat dapat dibagikan lewat URL. `FacilitySeeder` menambah enam nama ke database pengembangan sehingga kedelapan pilihan final tersedia. Empat entri historis, ID fasilitas lama, dan relasi penawaran tetap tersimpan. Penawaran contoh hanya digunakan pada MariaDB pengujian. [Baseline P02](../DESIGN.md#p02--katalog-properti) · [Cakupan tes](TEST_PLAN.md)
+
+## P03 detail properti M5.7.4
+
+P03 menyajikan galeri responsif hingga lima foto, modal pembesar, breadcrumb yang membawa filter asal, harga/periode, detail penawaran, fasilitas, alamat, identitas pemilik dan WhatsApp. Tidak ada data baru atau aturan visibilitas baru: detail, foto, dan kontak tetap memakai `visibleToPublic`. [Baseline P03](../DESIGN.md#p03--detail-properti) · [Cakupan tes](TEST_PLAN.md).
+
+Build Vite dan Pint lulus; seluruh PHPUnit lulus 25 tes/608 asersi, termasuk `PublicCatalogTest` 3 tes/100 asersi di MariaDB uji. Playwright memverifikasi 1536 px dan 390 px, tema terang/Neutral Dark, galeri lima foto, modal Escape/panah, navigasi breadcrumb dengan filter, tujuan WhatsApp, dan tidak ada overflow. Asset CSS/font dimuat dari manifest build; tidak ada `public/hot`. Fixture dan berkas sementara dibersihkan. Browser eksternal WhatsApp berakhir di nomor pemilik uji; pesan console hanya berasal dari web app WhatsApp yang tidak mendukung manifest/handler browser uji.

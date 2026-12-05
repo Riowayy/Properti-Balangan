@@ -54,3 +54,15 @@ Baseline M5.7.3 memakai [mockup P02](docs/design/P02-Katalog.png), navbar, foote
 Tampilan kosong dan kesalahan filter memakai permukaan netral dengan instruksi pemulihan. Tautan detail, foto, dan kontak menggunakan pemeriksaan visibilitas yang sama dengan katalog. [Referensi Orange maryUI](https://orange.mary-ui.com/) · [Kustomisasi maryUI](https://mary-ui.com/docs/customizing)
 
 Playwright memverifikasi tema terang dan gelap di desktop 1536 px dan ponsel 390 px, serta dua kolom pada tablet 810 px. Pemeriksaan mencakup pagination, filter bertingkat, perpindahan dari P01, detail dan foto, pengurutan harga, serta tampilan kosong dan pesan kesalahan.
+
+## P03 — Detail properti
+
+Baseline M5.7.4 memakai [referensi P03](docs/design/P03-%20Detail-Properti.png), dengan navbar, footer, Plus Jakarta Sans, Heroicons, dan token terang/Neutral Dark P01 V1.2.
+
+| Area | Baseline P03 |
+|---|---|
+| Breadcrumb | Beranda, katalog dengan filter asal, kategori, dan judul properti. Breadcrumb maryUI menyederhanakan jalur pada layar sempit. |
+| Galeri | Foto pertama tampil besar, foto lainnya menjadi thumbnail, dan maksimal lima foto dapat dipilih. Tombol navigasi dan modal pembesar menyinkronkan foto aktif; modal mendukung Escape dan tombol panah. |
+| Informasi | Harga dan periode sewa serta WhatsApp pemilik ditempatkan pada panel ringkas. Deskripsi, ketentuan pembayaran bila ada, fasilitas, alamat, dan nama pemilik memakai data penawaran. |
+| Batas tampilan | Tidak menampilkan wishlist, status verifikasi, peta, atau atribut yang tidak tersimpan pada skema. Foto dan kontak mengikuti scope publik yang sama dengan katalog. |
+| Seluler | Galeri dan thumbnail dapat dipakai dengan sentuhan. Ringkasan harga dan kontak mengikuti galeri; semua panel tersusun satu kolom tanpa overflow. |

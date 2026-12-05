@@ -2,7 +2,7 @@
 
 ## Status per 5 Desember 2026
 
-Baseline aplikasi terbaru adalah `48b6a12` di `main`. [P01 beranda](../DESIGN.md#p01--beranda) ada di `/` dan [P02 katalog publik](../DESIGN.md#p02--katalog-properti) di `/katalog`. Keduanya berbagi navbar, footer, dan preferensi tema terang atau Neutral Dark. Form P01 meneruskan kata kunci, kategori, kecamatan, dan periode ke P02. Enam kartu P01 diberi label contoh tampilan, sedangkan P02 membaca penawaran dari database.
+Baseline aplikasi mencakup P01, P02, dan P03. [P01 beranda](../DESIGN.md#p01--beranda) ada di `/`, [P02 katalog publik](../DESIGN.md#p02--katalog-properti) di `/katalog`, dan [P03 detail properti](../DESIGN.md#p03--detail-properti) di `/katalog/{id}`. Ketiganya berbagi navbar, footer, dan preferensi tema terang atau Neutral Dark. Form P01 meneruskan kata kunci, kategori, kecamatan, dan periode ke P02. Enam kartu P01 tetap berupa contoh tampilan; P02 dan P03 membaca penawaran dari database.
 
 [Audit M5.6](IMPLEMENTATION_PLAN.md#audit-final-fondasi-m56) mengonfirmasi gerbang M4, isolasi database, RBAC, model, relasi, Policies, dan `admin:create`. Pengguna sudah memverifikasi login admin pengembangan.
 
@@ -29,6 +29,7 @@ Baseline aplikasi terbaru adalah `48b6a12` di `main`. [P01 beranda](../DESIGN.md
 | M5.7.2 | Beranda P01 berbasis referensi dengan enam kartu ilustrasi dan komposisi responsif. | `adb0c79` |
 | P01 V1.1–V1.2 | Choices satu pilihan, toggle kategori, preferensi tema persisten, dan Neutral Dark dengan Brown Accent. | `18a9c35`, `99b9fe9` |
 | M5.7.3 | P02 dengan lokasi bertingkat, filter fasilitas dan harga, pengurutan per periode, pagination sembilan penawaran, detail dasar, foto privat, dan pengalihan WhatsApp. | `48b6a12` |
+| M5.7.4 | P03 detail properti responsif dengan breadcrumb/filter kembali, galeri hingga lima foto, modal, detail penawaran, pemilik, dan WhatsApp. | Verifikasi fitur dan browser tercatat di bawah. |
 
 ### Lingkungan dan bukti verifikasi
 
@@ -41,13 +42,14 @@ Baseline aplikasi terbaru adalah `48b6a12` di `main`. [P01 beranda](../DESIGN.md
 - Pada M5.4.3, `properti_balangan_migration@127.0.0.1` menjalankan migrasi dan seed dengan hak terbatas pada database pengembangan. Akun migrasi terkunci setelah penerapan. Koneksi Laravel terverifikasi dengan akun aplikasi rutin. Tabel akun dan data bisnis kosong. [Verifikasi pengembangan](IMPLEMENTATION_PLAN.md#penerapan-database-pengembangan-m543).
 - Pada M5.5.1, PHPUnit lulus 12 tes dan 268 asersi di `properti_balangan_test`, termasuk akses silang, pemeriksaan role ulang pada Livewire, dan invalidasi sesi serta token CSRF setelah akun dinonaktifkan. Playwright CLI memverifikasi login/logout admin di desktop, login pemilik di mobile, serta penolakan sesi lama dan login ulang setelah akun pemilik dinonaktifkan. Console bersih dan fixture uji dibersihkan. [Verifikasi autentikasi dan akses](IMPLEMENTATION_PLAN.md#fondasi-rbac-dan-akun-aktif-m551).
 - Pada M5.7.3, build Vite, lint, Pint, dan PHPUnit lulus dengan 25 tes dan 598 asersi di `properti_balangan_test`. Playwright memverifikasi kedua tema di desktop 1536 px dan seluler 390 px, grid dua kolom di tablet 810 px, serta filter, pagination, foto, detail, dan perpindahan dari P01. Penawaran uji dibersihkan setelah pemeriksaan. [Baseline dan verifikasi P02](../DESIGN.md#p02--katalog-properti).
+- Pada M5.7.4, seluruh PHPUnit lulus 25 tes/608 asersi, termasuk `PublicCatalogTest` 3 tes/100 asersi; build Vite dan Pint juga lulus. Playwright memeriksa P03 pada desktop 1536 px dan seluler 390 px dalam tema terang/Neutral Dark, lima thumbnail, pergantian foto, modal keyboard, breadcrumb dengan filter, tautan WhatsApp, dan tidak ada tombol Keluar. Fixture hanya menggunakan database uji. Tujuan akhir WhatsApp mengarah ke nomor pemilik yang disetujui; error console tersisa berasal dari manifest/handler eksternal WhatsApp di browser uji. [Baseline P03](../DESIGN.md#p03--detail-properti).
 - Seeder pengembangan menambah enam fasilitas sehingga delapan pilihan final tersedia. Empat entri historis dan relasinya tetap tersimpan. P02 memakai satu scope untuk katalog, detail, foto, dan WhatsApp yang memeriksa status terbit dan tersedia, soft delete, serta persetujuan publikasi dan kontak yang masih berlaku. [Rincian P02](IMPLEMENTATION_PLAN.md#p02-katalog-publik-m573) · [Aturan bisnis](BUSINESS_RULES.md).
 
 ### Lanjutan yang masih terbuka
 
 - Untuk mengulang verifikasi, jalankan `npm.cmd run build` dan `php vendor/phpunit/phpunit/phpunit --colors=never` dari root dengan MariaDB XAMPP aktif. Gunakan `properti_balangan_test` untuk percobaan dengan penawaran uji.
 - Rute privat memakai `auth:web` dan Gate role yang sesuai. Pekerjaan yang masih terbuka mencakup pengelolaan akun oleh admin, pencabutan serentak sesi saat penonaktifan, serta pengajuan, review, dan pembaruan penawaran. Saat membuat form privat, gunakan desa/kelurahan aktif sebagai pilihan baru dan pertahankan referensi historis Wonorejo. [Roadmap](IMPLEMENTATION_PLAN.md).
-- P02 sudah memiliki detail dasar. Gunakan baseline yang disetujui sebelum mengerjakan halaman berikutnya. Catat Black Box penelitian dari eksekusi aktual setelah alur terkait tersedia. [Baseline visual](../DESIGN.md) · [Rencana tes](TEST_PLAN.md).
+- P01, P02, dan P03 memiliki baseline visual. Alur pengajuan, review, pembaruan penawaran, dan pengelolaan akun tetap terbuka sesuai roadmap. Catat Black Box penelitian dari eksekusi aktual setelah alur terkait tersedia. [Baseline visual](../DESIGN.md) · [Rencana tes](TEST_PLAN.md).
 
 ## Konteks penelitian
 Judul: Rancang Bangun Sistem Informasi Promosi dan Pencarian Properti Sewaan Berbasis Web di Kabupaten Balangan. Skripsi S1 SI, satu pengembang. Objek rumah, kos, tanah dan ruko di Balangan. Studi pendahuluan tujuh pemilik dan observasi: promosi Facebook, WhatsApp dan kenalan; informasi harga/lokasi/fasilitas/ketersediaan kadang tidak lengkap atau mutakhir; calon penyewa sering bertanya ulang; beberapa pemilik membutuhkan bantuan promosi. Jangan generalisasi ke seluruh pemilik Balangan.

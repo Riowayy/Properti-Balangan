@@ -5,6 +5,7 @@
     $currentVillages = $villageOptions->get($filters['district'], collect());
     $hasFilters = collect($filters)->except(['sort', 'page'])
         ->contains(fn ($value) => $value !== null && $value !== '' && $value !== []);
+    $returnFilters = array_filter($filters, fn ($value) => $value !== null && $value !== '' && $value !== []);
     $facilityIcons = [
         'Garasi' => 'o-home-modern', 'Wi-Fi' => 'o-wifi', 'Dapur' => 'o-fire',
         'AC' => 'o-sun', 'Furniture' => 'o-archive-box', 'Akses Jalan' => 'o-map',
@@ -190,7 +191,7 @@
                             <div class="catalog-card-bottom">
                                 <p>Rp{{ number_format($property->rental_price, 0, ',', '.') }} <span>/ {{ $property->rental_period === \App\Enums\RentalPeriod::Monthly ? 'bulan' : 'tahun' }}</span></p>
                                 <x-button label="Lihat Detail" icon-right="o-arrow-right" class="home-detail"
-                                    aria-label="Lihat detail {{ $property->title }}" :link="route('catalog.show', $property)" />
+                                    aria-label="Lihat detail {{ $property->title }}" :link="route('catalog.show', ['property' => $property->id] + $returnFilters)" />
                             </div>
                         </article>
                     @endforeach
