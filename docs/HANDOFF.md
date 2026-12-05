@@ -2,7 +2,7 @@
 
 ## Status per 5 Desember 2026
 
-Fondasi Laravel dan login Fortify lulus [audit M4.6](IMPLEMENTATION_PLAN.md#audit-m46). Skema A01–A06 dan seeder data master terverifikasi di MariaDB pengujian. Database pengembangan masih kosong. Login dengan akun pengembangan menunggu izin migrasi dan penyediaan akun. Penegakan akses admin/pemilik, akun nonaktif, dan Policies masih terbuka.
+Fondasi Laravel dan login Fortify lulus [audit M4.6](IMPLEMENTATION_PLAN.md#audit-m46). Skema A01–A06 dan data master sudah diterapkan di `properti_balangan`. Login pengembangan menunggu penyediaan akun aplikasi. Penegakan akses admin/pemilik, akun nonaktif, dan Policies masih terbuka.
 
 ### Pekerjaan hari ini
 
@@ -19,6 +19,7 @@ Fondasi Laravel dan login Fortify lulus [audit M4.6](IMPLEMENTATION_PLAN.md#audi
 | M5.3 | Review ERD dan sumber resmi wilayah. Status Wonorejo dan Sumber Rejeki perlu dipastikan sebelum seed. | Audit baca-saja |
 | M5.4.1 | Migrasi memperluas `users` dan menambah sembilan tabel domain, termasuk `villages.is_active`. | `01aff23` |
 | M5.4.2 | Seeder idempotent mencakup 8 kecamatan, 157 desa/kelurahan, 4 kategori, serta 6 fasilitas. Wonorejo sementara nonaktif. | [Data master dan sumber](IMPLEMENTATION_PLAN.md#seeder-data-master-m542) |
+| M5.4.3 | Migrasi dan seeder pengembangan lulus. Koneksi Laravel mengonfirmasi 18 tabel, 13 FK, dan data master. | [Verifikasi pengembangan](IMPLEMENTATION_PLAN.md#penerapan-database-pengembangan-m543) |
 
 ### Lingkungan dan bukti verifikasi
 
@@ -28,11 +29,12 @@ Fondasi Laravel dan login Fortify lulus [audit M4.6](IMPLEMENTATION_PLAN.md#audi
 - Pada M4.6, Playwright CLI 0.1.22 di Chrome desktop dan mobile memverifikasi login/logout, CSRF (419), rate limiting (429), registrasi (404), dan pembaruan Livewire (200). Console bersih, Alpine diinisialisasi sekali pada halaman smoke test, serta fixture dan sesi browser dibersihkan.
 - Pada M5.4.1, PHPUnit lulus 8 tes dan 179 asersi, termasuk CHECK, UNIQUE, 13 FK dan indeks pendukung. Rollback dan penerapan ulang seluruh sepuluh migrasi terverifikasi hanya di `properti_balangan_test`. Lint PHP dan Pint lulus. [Bukti verifikasi skema](IMPLEMENTATION_PLAN.md#verifikasi-m541).
 - Pada M5.4.2, tes seeder lulus 25 asersi di `properti_balangan_test`, mencakup jumlah, integritas relasi, dan dua eksekusi dengan hasil baris yang sama. Seeder bawaan hanya mengisi tabel referensi. [Verifikasi data master](IMPLEMENTATION_PLAN.md#seeder-data-master-m542).
+- Pada M5.4.3, `properti_balangan_migration@127.0.0.1` menjalankan migrasi dan seed dengan hak terbatas pada database pengembangan. Akun migrasi terkunci setelah penerapan. Koneksi Laravel terverifikasi dengan akun aplikasi rutin. Tabel akun dan data bisnis kosong. [Verifikasi pengembangan](IMPLEMENTATION_PLAN.md#penerapan-database-pengembangan-m543).
 
 ### Lanjutan yang masih terbuka
 
 - Untuk mengulang verifikasi, jalankan `npm.cmd run build` dan `php vendor/phpunit/phpunit/phpunit --colors=never` dari root dengan MariaDB XAMPP aktif. Tes autentikasi dan skema menyegarkan `properti_balangan_test`. Simpan hanya data dummy di database uji.
-- Migrasi role berhenti jika `users` sudah berisi akun. Database yang sudah berisi akun memerlukan pemetaan role yang disetujui sebelum penerapan. Migrasi dan seed di database pengembangan menunggu izin. Saat dropdown diimplementasikan, tampilkan pilihan aktif dan pertahankan referensi historis Wonorejo.
+- Untuk migrasi pengembangan berikutnya yang disetujui, administrator database dapat merotasi kredensial akun migrasi, membuka akses sementara, lalu menguncinya setelah selesai. Saat dropdown diimplementasikan, tampilkan pilihan aktif dan pertahankan referensi historis Wonorejo.
 - Penegakan role admin/pemilik, pemeriksaan akun nonaktif, pengelolaan akun oleh admin, Policies, dan modul bisnis menunggu implementasi. BB01–BB02 baru terverifikasi sebagian melalui login umum dan penutupan registrasi. Baseline visual halaman bisnis menunggu gambar referensi dan persetujuan di [DESIGN.md](../DESIGN.md). [Roadmap](IMPLEMENTATION_PLAN.md).
 
 ## Konteks penelitian

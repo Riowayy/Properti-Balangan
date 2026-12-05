@@ -7,7 +7,7 @@
 | M3 | Siapkan repo dan dokumentasi | Audit M3.1 mengonfirmasi paket dokumen dan skill di workspace. M3.3 menyiapkan Git dan commit baseline dokumentasi serta skill. Bootstrap aplikasi masuk M4. |
 | M4 | Bootstrap Laravel tanpa starter kit, Livewire 4, maryUI, Fortify, MariaDB | Fondasi teknis lulus [audit M4.6](#audit-m46), termasuk koneksi DB, build, login/logout, penutupan registrasi, dan browser. Gerbang M4 masih terbuka untuk role admin/pemilik. |
 | M5 | UI/UX dan finalisasi aturan | M5.2 menyelaraskan A01–A06, ERD, RBAC, dan rencana tes. Baseline visual per halaman masih menunggu gambar referensi dan persetujuan di DESIGN.md. |
-| M6a | Fondasi data dan akses | Skema dan seeder data master lulus di database uji pada [M5.4.1](#verifikasi-m541) dan [M5.4.2](#seeder-data-master-m542). Penerapan pengembangan, akun admin awal, penegakan role dan akun nonaktif, serta Policies dan tes akses menunggu tahap berikutnya. |
+| M6a | Fondasi data dan akses | Skema dan seeder data master lulus di database uji pada [M5.4.1](#verifikasi-m541) dan [M5.4.2](#seeder-data-master-m542), lalu diterapkan di pengembangan pada [M5.4.3](#penerapan-database-pengembangan-m543). Akun admin awal, penegakan role dan akun nonaktif, serta Policies dan tes akses menunggu tahap berikutnya. |
 | M6b | Pengajuan pemilik | Draf, submit, satu harga/periode, dropdown wilayah, kompresi foto dan fasilitas. Uji browser dan Feature tests. |
 | M6c | Review admin | Antrean, persetujuan/revisi, dua bukti persetujuan pemilik dan publikasi langsung. Uji transisi dan penolakan review kedaluwarsa. |
 | M6d | Katalog publik | Filter, pagination, detail, WA, akses media scope; tes kebocoran |
@@ -59,4 +59,10 @@ Cuplikan memuat 8 kecamatan, 154 desa, dan 3 kelurahan. BPS Balangan mencatat 15
 
 Kategori awal adalah Rumah, Kos, Tanah, dan Ruko. PRD F01/F04/F07 menetapkan penggunaan fasilitas dan pengelolaannya oleh admin. Pilihan awal proyek adalah Air Bersih, Listrik, Parkir, Kamar Mandi, Dapur, dan Wi-Fi. Seeder menyelaraskan wilayah berdasarkan kode dan mencocokkan kategori serta fasilitas berdasarkan nama unik dalam satu transaksi. ID dan timestamp baris yang sudah ada tetap sama, dan entri di luar daftar tetap tersimpan.
 
-`MasterDataSeederTest` lulus dengan 25 asersi di `properti_balangan_test`. Uji menjalankan seeder dua kali, memeriksa jumlah per kecamatan, kecocokan FK dengan awalan kode desa/kelurahan, status aktif, serta kesamaan seluruh baris master setelah eksekusi ulang. Tabel akun, pemilik, penawaran, foto, pivot fasilitas, dan review tetap kosong. Penerapan di database pengembangan menunggu otorisasi.
+`MasterDataSeederTest` lulus dengan 25 asersi di `properti_balangan_test`. Uji menjalankan seeder dua kali, memeriksa jumlah per kecamatan, kecocokan FK dengan awalan kode desa/kelurahan, status aktif, serta kesamaan seluruh baris master setelah eksekusi ulang. Tabel akun, pemilik, penawaran, foto, pivot fasilitas, dan review tetap kosong.
+
+## Penerapan database pengembangan M5.4.3
+
+Artisan `migrate` dan `db:seed` berhasil dijalankan pada `properti_balangan` dengan `properti_balangan_migration@127.0.0.1`. Haknya terbatas pada `ALTER`, `CREATE`, `INSERT`, `SELECT`, dan `UPDATE` di schema itu. Akses ke database uji ditolak (1044). Kredensial sementara hanya dipakai di proses migrasi. Akun migrasi dikunci kembali dan koneksi baru ditolak (4151). Aplikasi tetap memakai `properti_balangan_app`.
+
+Pada percobaan awal, facade Schema masih mengarah ke akun aplikasi, sehingga CREATE ditolak dan hanya tabel pencatat migrasi kosong yang terbentuk lewat akun migrasi. Setelah koneksi diselaraskan, `migrate` biasa melanjutkan dari tabel pencatat tersebut. Verifikasi baca-saja melalui koneksi aplikasi Laravel menemukan 13 migrasi tercatat, 18 tabel, dan 13 FK domain dengan `ON DELETE RESTRICT`. Seluruh 157 entri desa/kelurahan cocok dengan sumber lokal dan kecamatannya. Data master mencakup 8 kecamatan, 4 kategori, dan 6 fasilitas. Wonorejo satu-satunya entri nonaktif. Tabel akun pengguna dan data bisnis kosong.
