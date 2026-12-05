@@ -14,3 +14,11 @@ Baseline M5.7.2 memakai [referensi P01 Beranda](docs/design/P01-Beranda.png). Pe
 Filter dan detail beroperasi pada enam contoh tampilan berlabel ilustrasi. Foto WebP terpisah di `public/images/beranda` merupakan ilustrasi hasil ImageGen dengan arahan foto arsitektur tropis untuk hero dan Rumah, Kos, Tanah, serta Ruko untuk kartu. Katalog yang memakai database dan scope publik mengikuti tahap modul bisnis.
 
 Playwright memverifikasi desktop 1536 px, tablet 810 px, dan seluler 390/320 px. Pencarian, hasil kosong, reset, pilihan kategori, detail, menu seluler, serta login/logout lulus tanpa error console. Pemeriksaan visual 1440/768/390 px mempertahankan label hero, palet krem, kerapatan teks kartu, dan bayangan tipis dari referensi statis.
+
+### Refinement P01 V1.1
+
+- Navbar memakai ikon bulan untuk beralih ke tema gelap dan matahari untuk kembali ke tema terang. Kunjungan pertama memakai tema terang. Preferensi disimpan di browser. Tombol Keluar tersedia di footer setelah login dan memakai rute POST yang sama.
+- Kecamatan, kategori, dan periode memakai Choices single selection dari maryUI 2.9.11. Kontrol bersudut bulat, bayangan tipis, dan pilihan aktif beraksen cokelat/persik melanjutkan palet Warm Minimalist pada kedua tema. Form dan kartu berbagi status pilihan melalui Livewire dengan perubahan lokal.
+- Klik kategori menerapkan pencarian dengan pilihan itu. Klik ulang kategori aktif atau pilih Lihat Semua untuk menghapus filter dan menampilkan keenam contoh. Layout, foto, dan kategori P01 mengikuti baseline awal.
+
+Acuan komponen dan gaya tersedia pada [Choices](https://mary-ui.com/docs/components/choices), [Theme Toggle](https://mary-ui.com/docs/components/theme-toggle), [Customizing](https://mary-ui.com/docs/customizing), dan [demo Orange](https://orange.mary-ui.com/).
