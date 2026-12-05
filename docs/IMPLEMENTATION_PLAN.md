@@ -7,7 +7,7 @@
 | M3 | Siapkan repo dan dokumentasi | Audit M3.1 mengonfirmasi paket dokumen dan skill di workspace. M3.3 menyiapkan Git dan commit baseline dokumentasi serta skill. Bootstrap aplikasi masuk M4. |
 | M4 | Bootstrap Laravel tanpa starter kit, Livewire 4, maryUI, Fortify, MariaDB | Fondasi teknis lulus [audit M4.6](#audit-m46), termasuk koneksi DB, build, login/logout, penutupan registrasi, dan browser. Gate role terverifikasi pada [M5.5.1](#fondasi-rbac-dan-akun-aktif-m551). |
 | M5 | UI/UX dan finalisasi aturan | M5.2 menyelaraskan A01–A06, ERD, RBAC, dan rencana tes. Baseline visual per halaman masih menunggu gambar referensi dan persetujuan di DESIGN.md. |
-| M6a | Fondasi data dan akses | Skema dan data master diterapkan pada [M5.4.3](#penerapan-database-pengembangan-m543). Gate role dan penegakan status akun lulus pada [M5.5.1](#fondasi-rbac-dan-akun-aktif-m551). Model, relasi, dan Policies minimum tersedia pada [M5.5.2](#model-domain-dan-policies-m552). Akun admin awal dan pengelolaan akun menunggu tahap berikutnya. |
+| M6a | Fondasi data dan akses | Skema dan data master diterapkan pada [M5.4.3](#penerapan-database-pengembangan-m543). Gate role dan penegakan status akun lulus pada [M5.5.1](#fondasi-rbac-dan-akun-aktif-m551). Model, relasi, dan Policies minimum tersedia pada [M5.5.2](#model-domain-dan-policies-m552), diikuti perintah pembuatan admin pada [M5.5.3](#perintah-artisan-admin-m553). Pengelolaan akun aplikasi menunggu tahap berikutnya. |
 | M6b | Pengajuan pemilik | Draf, submit, satu harga/periode, dropdown wilayah, kompresi foto dan fasilitas. Uji browser dan Feature tests. |
 | M6c | Review admin | Antrean, persetujuan/revisi, dua bukti persetujuan pemilik dan publikasi langsung. Uji transisi dan penolakan review kedaluwarsa. |
 | M6d | Katalog publik | Filter, pagination, detail, WA, akses media scope; tes kebocoran |
@@ -78,3 +78,7 @@ PHPUnit lulus 12 tes dan 268 asersi di database uji terisolasi. Cakupan mencakup
 Model Eloquent memetakan relasi ERD, termasuk pemilik tanpa akun, fasilitas many-to-many, urutan foto dan pengguna yang tercatat dalam audit. Policies memeriksa role aktif, kepemilikan, status penawaran, dan soft delete. Tes MariaDB memakai route model binding dan Gate melalui rute khusus tes untuk memverifikasi IDOR. Validasi dan transaksi bisnis, scope publik, serta UI mengikuti tahap modul terkait. [Detail Policies](TRD.md#keamanan) · [Cakupan tes](TEST_PLAN.md#pelaksanaan-teknis).
 
 PHPUnit lulus 16 tes dengan 451 asersi di `properti_balangan_test`, termasuk regresi login dan Livewire. Lint PHP dan Pint lulus. Verifikasi M5.5.2 dilakukan pada model, Policy, dan rute khusus tes.
+
+## Perintah Artisan admin M5.5.3
+
+`php artisan admin:create` menyediakan pembuatan akun admin aktif melalui terminal interaktif. PHPUnit lulus 22 tes dengan 509 asersi di `properti_balangan_test`. Cakupan meliputi validasi nama, email unik dan normalisasi, kekuatan serta konfirmasi kata sandi, hash tersimpan, login Fortify, dan penolakan mode noninteraktif. Lint PHP, Pint, dan bantuan Artisan terverifikasi. Seluruh pembuatan akun untuk verifikasi berlangsung di database uji. [Cara penggunaan](TRD.md#pembuatan-akun-admin).

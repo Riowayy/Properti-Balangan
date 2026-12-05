@@ -2,7 +2,7 @@
 
 ## Status per 5 Desember 2026
 
-Fondasi Laravel dan login Fortify lulus [audit M4.6](IMPLEMENTATION_PLAN.md#audit-m46). Skema A01–A06 dan data master sudah diterapkan di `properti_balangan`. Gate admin/pemilik dan penegakan akun aktif terverifikasi di MariaDB pengujian. [M5.5.2](IMPLEMENTATION_PLAN.md#model-domain-dan-policies-m552) menyediakan model, relasi, dan Policies minimum. Login pengembangan menunggu penyediaan akun aplikasi.
+Fondasi Laravel dan login Fortify lulus [audit M4.6](IMPLEMENTATION_PLAN.md#audit-m46). Skema A01–A06 dan data master sudah diterapkan di `properti_balangan`. Gate admin/pemilik dan penegakan akun aktif terverifikasi di MariaDB pengujian. [M5.5.2](IMPLEMENTATION_PLAN.md#model-domain-dan-policies-m552) menyediakan model, relasi, dan Policies minimum. [M5.5.3](IMPLEMENTATION_PLAN.md#perintah-artisan-admin-m553) menyediakan perintah untuk membuat admin aktif. Pembuatan akun pengembangan menunggu operator yang berwenang menjalankan [perintah Artisan](TRD.md#pembuatan-akun-admin).
 
 ### Pekerjaan hari ini
 
