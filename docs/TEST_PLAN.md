@@ -1,0 +1,36 @@
+# Rencana pengujian v1.0
+
+Black Box Testing adalah pengujian fungsional penelitian. Feature tests Laravel dan Playwright CLI mendukung regresi, bukan pengganti dokumentasi Black Box. Semua kasus berikut BELUM DIJALANKAN; isi hasil aktual/status/tanggal/bukti saat uji. Smoke test alat Chrome sebelumnya bukan hasil pengujian aplikasi.
+
+| ID | Fitur | Skenario / input | Hasil diharapkan |
+|---|---|---|---|
+| BB01 | F07 | Login admin/owner kredensial benar/salah | Masuk role benar / ditolak |
+| BB02 | F02/F07 | Pengunjung cek UI login dan coba GET/POST /register serta akses route admin, lalu owner coba akses admin | Tautan/form registrasi absen, GET/POST registrasi ditolak tanpa membuat akun, dan akses admin ditolak |
+| BB03 | F02 | Admin buat identitas tanpa akun lalu hubungkan akun | Properti tetap milik identitas yang sama |
+| BB04 | F01 | Simpan draf, submit valid | Draft lalu pending; tidak publik |
+| BB05 | F01 | Foto invalid/lebih besar/jumlah melebihi batas | Validasi ditolak (A03) |
+| BB06 | F07 | Owner A akses/edit URL/action milik B | Ditolak server, data B tidak berubah |
+| BB07 | F03 | Admin approve pengajuan available | Published+available tampil |
+| BB08 | F03 | Admin minta revisi, owner koreksi/submit | Catatan terlihat; tersembunyi sampai approve |
+| BB09 | F03 | Admin input/edit langsung dengan izin | Terbit sesuai status, review/izin tercatat |
+| BB10 | F04 | Filter kategori, lokasi, harga/periode, fasilitas (sendiri/gabungan) | Hasil sesuai, pagination benar |
+| BB11 | F04 | Akses katalog/detail/foto draft/pending/revisi/rented termasuk URL langsung | Tidak tampil, akses ditolak/404 |
+| BB12 | F05 | Detail listing available; klik WA | Informasi benar, WA pemilik bukan admin |
+| BB13 | F06 | Owner ajukan perubahan penawaran, uji perwakilan perubahan kecil pada deskripsi dan perubahan harga/foto/fasilitas | Setiap pengajuan masuk pending, versi publik disembunyikan sejak submit dan sepanjang revisi, lalu tampil kembali jika disetujui dan tersedia |
+| BB14 | F06 | Owner available→rented, approve | Hidden saat pending dan setelah rented; status approved berubah saat approve |
+| BB15 | F06 | Owner rented→available, approve | Hidden saat pending, tampil setelah approve |
+| BB16 | F06 | Admin update ketersediaan dua arah dengan izin | Visibilitas berubah sesuai status tanpa antrean |
+| BB17 | F03/F06 | Owner coba approve, edit pending, review stale | Ditolak, status tetap konsisten |
+| BB18 | F07 | Akun nonaktif mencoba login/action | Ditolak sesuai A05 |
+| BB19 | F04/F05 | Empty filter, mobile/desktop, loading/error | State jelas, tidak overflow, kontrol berfungsi |
+| BB20 | F04/F05 | Izin kontak tidak ada/dicabut | Tautan WA tidak tampil (BR07). Ekspektasi penyembunyian penawaran menunggu konfirmasi A04. |
+
+## Pelaksanaan teknis
+- Gunakan database testing terpisah dan data dummy; cek target DB sebelum seeding/reset. Jangan menggunakan data nyata/production. Feature tests untuk policy, workflow, public scope, validation; lint hanya file terkait.
+- Untuk UI, jalankan aplikasi lokal dengan Vite bila diperlukan. Baca skill playwright-cli. Open localhost, snapshot, interaksi (click/fill/filter/submit), cek hasil nyata, error browser, viewport relevan. Uji role dengan sesi terpisah/bersih. Tutup sesi selesai. Jangan gunakan example.com lagi untuk tes aplikasi.
+- Tidak ada screenshot otomatis massal; screenshot hanya dengan kebutuhan akademik/desain/debug yang disepakati. Hindari menampilkan kredensial di bukti. Jangan mengklaim lulus tanpa eksekusi. Gunakan verification-before-completion.
+
+## Format pencatatan hasil
+| ID | Tanggal | Input aktual | Hasil aktual | Status (Lulus/Gagal/Belum diuji) | Bukti/catatan |
+|---|---|---|---|---|---|
+| BBxx | — | — | — | Belum diuji | — |

@@ -1,0 +1,27 @@
+# Instruksi Codex — Properti Sewaan Balangan
+
+## Konteks dan batasan
+Laravel 13 tanpa starter kit, PHP 8.5.12 lokal, Livewire 4, Blade, Tailwind 4, maryUI, daisyUI, Alpine bawaan Livewire, Fortify tanpa registrasi publik, MariaDB 10.11.16. Monolitik. Admin, pemilik (akun opsional, dibuat admin), calon penyewa publik. Bukan proyek Berkat Ikhtiar. Waterfall sementara; Black Box Testing penelitian.
+
+## Sumber acuan
+- `docs/HANDOFF.md`: konteks penelitian, fakta As-Is, audit lingkungan.
+- `docs/BUSINESS_RULES.md`: aturan yang disepakati dan asumsi yang menunggu konfirmasi.
+- `docs/PRD_MVP.md`: scope dan acceptance criteria; `docs/ERD.md`: skema; `docs/TRD.md`: teknis.
+- `docs/IMPLEMENTATION_PLAN.md`, `docs/UI_WORKFLOW.md`, `DESIGN.md`, `docs/TEST_PLAN.md`, `docs/SKILLS.md` sesuai tugas.
+- Jika dokumen bertentangan, utamakan keputusan eksplisit pengguna, aturan bisnis, lalu spesifikasi terkait. Jangan menebak aturan penting.
+
+## Eksekusi dan token
+- Satu tugas/fitur per prompt. Baca file yang relevan saja; jangan muat seluruh skill. Perubahan minimal; prioritaskan konvensi Laravel, lean-code dan ponytail.
+- Jangan membuat fitur, memasang package, mengubah konfigurasi global atau memulai fase tanpa izin. Audit awal read-only.
+- Gunakan maryUI terlebih dahulu dan Tailwind untuk komponen khusus. Jangan menambah UI library.
+- Implementasikan UI dari gambar referensi dan `DESIGN.md` yang disetujui. Ambil aturan bisnis dan data dari spesifikasi terkait.
+- Terapkan Policies pada semua akses privat dan mutasi Livewire, validasi server, CSRF, anti-IDOR/mass assignment, autentikasi dan pembatasan role. Jangan percaya ID/role/status dari klien.
+- Publik hanya `published` AND `available`, termasuk direct URL dan foto. Seluruh perubahan penawaran yang diajukan pemilik wajib review admin dan penawaran disembunyikan selama pemeriksaan atau revisi. Admin dapat memublikasikan langsung setelah cek dan izin pemilik. Tidak ada booking, transaksi, chat, kontrak atau verifikasi legal otomatis.
+
+## Definition of done
+- Gunakan skill sesuai `docs/SKILLS.md`; `verification-before-completion` wajib sebelum klaim selesai.
+- Lint/format file berubah, jalankan tes relevan serta regresi akses/status minimal.
+- Untuk setiap fitur UI/alur browser terdampak, WAJIB jalankan aplikasi lokal dan gunakan skill `playwright-cli` langsung pada browser. Uji interaksi nyata, hasil, hak akses, error, responsivitas yang relevan. Pemeriksaan kode saja bukan bukti.
+- Jika browser tidak dapat diuji, laporkan blocker dan status belum terverifikasi; jangan klaim selesai. Tugas non-UI cukup verifikasi sesuai tugas.
+- Snapshot DOM seperlunya, jangan menghasilkan paket screenshot/video/log otomatis. Screenshot hanya untuk permintaan, baseline visual, diagnosis bug atau bukti akademik yang disepakati. Tutup sesi browser. Gunakan data uji, jangan menyimpan rahasia.
+- Laporan akhir maksimal 5 baris: perubahan, file, tes aktual, status browser, blocker/risiko. Jangan mengulang prompt.
