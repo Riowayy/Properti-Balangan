@@ -17,7 +17,7 @@ Konfigurasi lokal memakai `127.0.0.1:3306` dan kolasi `utf8mb4_unicode_ci`. Akun
 
 Isi `.env.testing` dari `.env.testing.example` dengan kredensial dan APP_KEY khusus pengujian. PHPUnit menetapkan target MariaDB lokal, nama database dan akun uji, serta path cache konfigurasi yang terpisah. Untuk perintah Artisan dengan `--env=testing`, pastikan `.env.testing` tersedia dan cache konfigurasi aplikasi telah dibersihkan agar Laravel memuat konfigurasi uji.
 
-Migrasi M5.4.1 menambahkan kolom role wajib pada `users` dan sembilan tabel domain baru. Migrasi role memerlukan tabel `users` kosong agar akun lama tidak mendapat role secara otomatis. Untuk database yang sudah berisi akun, siapkan pemetaan role yang disetujui sebelum penerapan migrasi. Referensi desa/kelurahan memiliki `is_active` agar pilihan aktif dapat ditampilkan tanpa menghapus data historis. Seeder wilayah mengikuti verifikasi status resmi Wonorejo dan Sumber Rejeki sebelum diizinkan.
+Migrasi M5.4.1 menambahkan kolom role wajib pada `users` dan sembilan tabel domain baru. Migrasi role memerlukan tabel `users` kosong agar akun lama tidak mendapat role secara otomatis. Untuk database yang sudah berisi akun, siapkan pemetaan role yang disetujui sebelum penerapan migrasi. Referensi desa/kelurahan memiliki `is_active` agar pilihan aktif dapat ditampilkan tanpa menghapus data historis. Seeder M5.4.2 menyimpan Wonorejo sebagai nonaktif dan Sumber Rejeki sebagai aktif. [Sumber dan cakupan seeder](IMPLEMENTATION_PLAN.md#seeder-data-master-m542).
 
 ## Keamanan
 
