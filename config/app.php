@@ -54,6 +54,8 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
+    'vite_hmr' => (bool) env('VITE_HMR', false),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone

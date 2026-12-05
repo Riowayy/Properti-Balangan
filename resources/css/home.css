@@ -251,13 +251,20 @@ html[data-theme='dark'] .home-hero-label {
     min-width: 0;
     min-height: 2.5rem;
     align-items: center;
-    gap: .75rem;
-    padding-inline: .65rem 1rem;
+    gap: .45rem;
+    padding-inline: .55rem .25rem;
+    margin-inline-end: .6rem;
+    border: 1px solid var(--home-line);
+    border-radius: .55rem;
 }
 
 .home-keyword svg { flex: none; width: 1.15rem; height: 1.15rem; color: var(--home-icon); }
 .home-keyword input { width: 100%; min-width: 0; padding-block: .38rem; font-size: .83rem; }
+.home-page .home-keyword input:focus { outline: none; }
+.home-keyword input::-webkit-search-cancel-button { appearance: none; }
 .home-keyword input::placeholder { color: var(--home-muted); opacity: 1; }
+.home-keyword:focus-within { outline: 2px solid var(--home-icon); outline-offset: 2px; }
+.home-page .home-keyword-clear { flex: none; width: 2.25rem; height: 2.25rem; min-height: 0; padding: 0; }
 .home-choice { min-width: 0; margin-inline-end: .6rem; }
 .home-choice .home-choice-trigger {
     display: grid;
@@ -315,7 +322,7 @@ html[data-theme='dark'] .home-hero-label {
 }
 
 .home-choice-options > [role='option'] { border-color: transparent; }
-.home-choice-options > [role='option']:is(:hover, :focus-visible, [aria-selected='true']) {
+.home-choice-options > [role='option']:is(:hover, .is-highlighted, [aria-selected='true']) {
     border-inline-start-color: var(--home-icon);
     background: var(--home-hover);
 }
@@ -574,7 +581,7 @@ html[data-theme='dark'] .home-footer-decoration { color: #3f3f465c; }
     .home-hero h1 { max-width: 23rem; }
     .home-hero-content > p:not(.home-hero-label) { max-width: 20rem; }
     .home-search { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; padding: .65rem; }
-    .home-keyword { grid-column: 1 / -1; border: 1px solid var(--home-control-line); border-radius: .45rem; padding-inline: .48rem; }
+    .home-keyword { grid-column: 1 / -1; margin-inline-end: 0; border-color: var(--home-control-line); }
     .home-keyword > svg { width: 1.05rem; height: 1.05rem; }
     .home-choice { margin-inline-end: 0; }
     .home-keyword, .home-choice .home-choice-trigger, .home-page .home-search-submit { min-height: 2.75rem; }

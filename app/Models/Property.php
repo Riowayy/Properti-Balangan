@@ -13,6 +13,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\ValidationException;
 
 #[Fillable(['title', 'description', 'address', 'rental_price', 'rental_period', 'payment_terms'])]
 class Property extends Model
@@ -20,6 +22,11 @@ class Property extends Model
     use SoftDeletes;
 
     protected $attributes = ['publication_status' => PublicationStatus::Draft->value];
+
+    protected $hidden = [
+        'latitude', 'longitude', 'location_is_demo', 'location_consent_at', 'location_consent_note',
+        'location_consent_revoked_at', 'location_consented_latitude', 'location_consented_longitude',
+    ];
 
     protected function casts(): array
     {
@@ -35,7 +42,63 @@ class Property extends Model
             'whatsapp_consent_at' => 'datetime',
             'whatsapp_consent_revoked_at' => 'datetime',
             'published_at' => 'datetime',
+            'latitude' => 'decimal:6',
+            'longitude' => 'decimal:6',
+            'location_consented_latitude' => 'decimal:6',
+            'location_consented_longitude' => 'decimal:6',
+            'location_consent_at' => 'datetime',
+            'location_consent_revoked_at' => 'datetime',
+            'location_is_demo' => 'boolean',
         ];
+    }
+
+    public function setLocationCoordinates(mixed $latitude, mixed $longitude): void
+    {
+        Validator::validate(compact('latitude', 'longitude'), [
+            'latitude' => ['required_with:longitude', 'nullable', 'numeric', 'decimal:0,6', 'between:-90,90'],
+            'longitude' => ['required_with:latitude', 'nullable', 'numeric', 'decimal:0,6', 'between:-180,180'],
+        ]);
+
+        $this->latitude = $latitude === '' ? null : $latitude;
+        $this->longitude = $longitude === '' ? null : $longitude;
+
+        if ($this->isDirty(['latitude', 'longitude'])) {
+            $this->location_consent_at = null;
+            $this->location_consent_note = null;
+            $this->location_consent_revoked_at = null;
+            $this->location_consented_latitude = null;
+            $this->location_consented_longitude = null;
+            $this->location_is_demo = false;
+        }
+    }
+
+    public function recordLocationConsent(string $source): void
+    {
+        $source = trim($source);
+        if ($source === '' || $this->latitude === null || $this->longitude === null) {
+            throw ValidationException::withMessages(['location_consent' => 'Koordinat lengkap dan sumber persetujuan wajib diisi.']);
+        }
+
+        $this->location_consent_note = $source;
+        $this->location_consent_at = now();
+        $this->location_consent_revoked_at = null;
+        $this->location_consented_latitude = $this->latitude;
+        $this->location_consented_longitude = $this->longitude;
+    }
+
+    /** @return array{latitude: float, longitude: float}|null */
+    public function publicCoordinates(): ?array
+    {
+        if ($this->latitude === null || $this->longitude === null
+            || $this->location_consent_at === null || $this->location_consent_at->isFuture()
+            || $this->location_consent_revoked_at !== null
+            || $this->latitude !== $this->location_consented_latitude
+            || $this->longitude !== $this->location_consented_longitude
+            || ($this->location_is_demo && ! app()->environment('local'))) {
+            return null;
+        }
+
+        return ['latitude' => (float) $this->latitude, 'longitude' => (float) $this->longitude];
     }
 
     public function scopeVisibleToPublic(Builder $query): Builder

@@ -1,6 +1,6 @@
 # Handoff Properti Sewaan Balangan
 
-## Status per 5 Desember 2026
+## Status per 6 Desember 2026
 
 Commit baseline P03 terakhir yang tercatat adalah `8721a23` di `main`. Workspace kini mencakup P01, P02, P03, P04, dan P05. [P01 beranda](../DESIGN.md#p01--beranda) ada di `/`, [P02 katalog publik](../DESIGN.md#p02--katalog-properti) di `/katalog`, [P03 detail properti](../DESIGN.md#p03--detail-properti) di `/katalog/{id}`, [P04 Tentang Kami](../DESIGN.md#p04--tentang-kami) di `/tentang-kami`, dan [P05 Panduan](../DESIGN.md#p05--panduan) di `/panduan`. Halaman berbagi navbar, footer, serta tema terang atau Neutral Dark. Form P01 meneruskan kata kunci, kategori, kecamatan, dan periode ke P02. Enam kartu P01 tetap berupa contoh tampilan; P02 dan P03 membaca penawaran dari database.
 
@@ -32,6 +32,7 @@ Commit baseline P03 terakhir yang tercatat adalah `8721a23` di `main`. Workspace
 | M5.7.4 | P03 detail properti responsif dengan breadcrumb/filter kembali, galeri hingga lima foto, modal, detail penawaran, pemilik, dan WhatsApp. | `8721a23` |
 | M5.7.5 | P04 Tentang Kami berdasarkan referensi; kategori dan delapan kecamatan menuju filter katalog. | Implementasi lokal |
 | M5.7.6 | P05 Panduan pencarian/pengajuan, ketentuan, FAQ satu kolom, dan CTA katalog. Kontak admin dari `ADMIN_WHATSAPP_NUMBER`; tanpa nomor valid, tombol menampilkan fallback. | Implementasi lokal |
+| P05 V1.1 | Dua kartu jalur pengajuan informatif, empat langkah vertikal, lima ketentuan dengan judul dan ikon, serta tombol pil Mulai Cari Properti. CTA login dihapus dari Panduan, navbar publik, dan menu seluler. Rute Fortify `GET /login` dan `POST /login` tetap aktif. | Implementasi lokal |
 
 ### Lingkungan dan bukti verifikasi
 
@@ -47,15 +48,18 @@ Commit baseline P03 terakhir yang tercatat adalah `8721a23` di `main`. Workspace
 - Pada M5.7.4, seluruh PHPUnit lulus 25 tes/608 asersi, termasuk `PublicCatalogTest` 3 tes/100 asersi; build Vite dan Pint juga lulus. Playwright memeriksa P03 pada desktop 1536 px dan seluler 390 px dalam tema terang/Neutral Dark, lima thumbnail, pergantian foto, modal keyboard, breadcrumb dengan filter, tautan WhatsApp, dan tidak ada tombol Keluar. Fixture hanya menggunakan database uji. Tujuan akhir WhatsApp mengarah ke nomor pemilik yang disetujui; error console tersisa berasal dari manifest/handler eksternal WhatsApp di browser uji. [Baseline P03](../DESIGN.md#p03--detail-properti).
 - Pada M5.7.5, Playwright memeriksa P04 pada desktop 1280 px dan seluler 390 px dalam tema terang/gelap. CSS Vite serta foto hero dan Tugu termuat; delapan kecamatan dan empat kategori mengarah ke query filter katalog. Menu seluler, CTA pencarian, dan P01–P03 lulus smoke check tanpa overflow.
 - Pada M5.7.6, build Vite, kompilasi Blade, dan rute `/panduan` berhasil. Playwright memeriksa desktop 1280 px dan seluler 390 px pada kedua tema, aset lokal, FAQ satu kolom dengan jawaban tepat setelah pertanyaan, CTA katalog, fallback WhatsApp admin, menu seluler, serta P01–P04. Tidak ada overflow atau error console. `ADMIN_WHATSAPP_NUMBER` belum dikonfigurasi di lingkungan lokal, sehingga tombol admin tampil nonaktif; jalur akun pemilik tetap tersedia.
+- Pada P05 V1.1, build Vite dan kompilasi Blade lulus. PHPUnit lulus 25 tes dan 608 asersi di `properti_balangan_test`. Playwright CLI memeriksa desktop 1280 px dan seluler 390 px dalam tema terang dan Neutral Dark tanpa overflow horizontal. FAQ, menu seluler, fokus dan navigasi CTA katalog lewat keyboard, serta formulir login melalui URL langsung terverifikasi. Tombol WhatsApp diuji dalam keadaan nonaktif dan dengan nomor uji yang membuka tab baru melalui intersepsi lokal. Sesi browser dan server uji ditutup. [Baseline P05](../DESIGN.md#p05--panduan)
 - Seeder pengembangan menambah enam fasilitas sehingga delapan pilihan final tersedia. Empat entri historis dan relasinya tetap tersimpan. P02 memakai satu scope untuk katalog, detail, foto, dan WhatsApp yang memeriksa status terbit dan tersedia, soft delete, serta persetujuan publikasi dan kontak yang masih berlaku. [Rincian P02](IMPLEMENTATION_PLAN.md#p02-katalog-publik-m573) · [Aturan bisnis](BUSINESS_RULES.md).
 
 ### Lanjutan yang masih terbuka
+
+- P06 M5.7.7B tersedia di `/wilayah` dengan filter, daftar, ringkasan, drawer seluler, dan peta jalan OSM. Titik tetap memerlukan izin yang berlaku. Mode satelit masuk tahap C. [Sumber dan selisih kode wilayah](GEO_P06.md)
 
 - Untuk mengulang verifikasi, jalankan `npm.cmd run build` dan `php vendor/phpunit/phpunit/phpunit --colors=never` dari root dengan MariaDB XAMPP aktif. Gunakan `properti_balangan_test` untuk percobaan dengan penawaran uji.
 - Rute privat memakai `auth:web` dan Gate role yang sesuai. Pekerjaan yang masih terbuka mencakup pengelolaan akun oleh admin, pencabutan serentak sesi saat penonaktifan, serta pengajuan, review, dan pembaruan penawaran. Saat membuat form privat, gunakan desa/kelurahan aktif sebagai pilihan baru dan pertahankan referensi historis Wonorejo. [Roadmap](IMPLEMENTATION_PLAN.md).
 - P01, P02, dan P03 memiliki baseline visual. Alur pengajuan, review, pembaruan penawaran, dan pengelolaan akun tetap terbuka sesuai roadmap. Catat Black Box penelitian dari eksekusi aktual setelah alur terkait tersedia. [Baseline visual](../DESIGN.md) · [Rencana tes](TEST_PLAN.md).
 - P04 Tentang Kami tersedia pada `/tentang-kami`; halaman memakai aset lokal Tugu Paringin dan tautan filter kategori/wilayah. [Baseline P04](../DESIGN.md#p04--tentang-kami).
-- P05 Panduan tersedia pada `/panduan`; kontak admin memakai `ADMIN_WHATSAPP_NUMBER` di `.env` dalam format digit internasional (tanpa tanda `+`). Jika kosong/tidak valid, tombol tampil nonaktif dan jalur akun pemilik dijelaskan sebagai fallback. [Baseline P05](../DESIGN.md#p05--panduan).
+- P05 Panduan tersedia pada `/panduan`. Kontak admin memakai `ADMIN_WHATSAPP_NUMBER` di `.env` dalam format digit internasional tanpa tanda `+`. Jika nomor kosong atau tidak valid, tombol nonaktif dan menampilkan keterangan bahwa kontak belum tersedia. Admin dan pemilik dapat membuka `/login` secara langsung. [Baseline P05](../DESIGN.md#p05--panduan)
 
 ## Konteks penelitian
 Judul: Rancang Bangun Sistem Informasi Promosi dan Pencarian Properti Sewaan Berbasis Web di Kabupaten Balangan. Skripsi S1 SI, satu pengembang. Objek rumah, kos, tanah dan ruko di Balangan. Studi pendahuluan tujuh pemilik dan observasi: promosi Facebook, WhatsApp dan kenalan; informasi harga/lokasi/fasilitas/ketersediaan kadang tidak lengkap atau mutakhir; calon penyewa sering bertanya ulang; beberapa pemilik membutuhkan bantuan promosi. Jangan generalisasi ke seluruh pemilik Balangan.

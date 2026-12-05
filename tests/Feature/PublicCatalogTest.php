@@ -6,6 +6,7 @@ use App\Enums\AvailabilityStatus;
 use App\Enums\PublicationStatus;
 use App\Enums\RentalPeriod;
 use App\Enums\UserRole;
+use App\Livewire\PropertyExplorer;
 use App\Models\District;
 use App\Models\Facility;
 use App\Models\Property;
@@ -13,8 +14,12 @@ use App\Models\PropertyCategory;
 use App\Models\PropertyOwner;
 use App\Models\User;
 use App\Models\Village;
+use App\Queries\PublicPropertyMap;
 use Database\Seeders\FacilitySeeder;
+use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
+use Livewire\Livewire;
 use Tests\Concerns\RefreshesIsolatedMariaDb;
 use Tests\TestCase;
 
@@ -138,6 +143,105 @@ class PublicCatalogTest extends TestCase
         $this->get(route('catalog.index', ['q' => 'Hunian halaman', 'page' => 3]))
             ->assertOk()->assertSeeText('Halaman ini kosong')->assertSee('q=Hunian%20halaman');
         $this->get(route('home'))->assertOk()->assertSee('action="'.route('catalog.index').'"', false);
+    }
+
+    public function test_location_publication_is_optional_bound_to_the_pair_and_uses_catalog_visibility(): void
+    {
+        $visible = $this->offer('Peta uji');
+        $visible->setLocationCoordinates('-2.337060', '115.477550');
+        $visible->save();
+        $url = route('catalog.show', $visible);
+        $map = new PublicPropertyMap;
+        $this->get($url)->assertOk()->assertDontSee('maps.google.com/maps?ll=', false);
+        $this->assertSame(1, $map->get()['summary']['total']);
+        $this->assertSame([], $map->get()['markers']);
+
+        foreach ([
+            ['publication_status' => PublicationStatus::Pending, 'submission_version' => 1],
+            ['publication_status' => PublicationStatus::RevisionRequired, 'submission_version' => 1],
+            ['availability_status' => AvailabilityStatus::Rented],
+            ['publication_consent_revoked_at' => now()],
+            ['whatsapp_consented_number' => '628123456700'],
+            ['deleted_at' => now(), 'deleted_by' => $this->admin->id],
+        ] as $index => $state) {
+            $hidden = $this->offer('Lokasi privat '.$index, $state);
+            $hidden->setLocationCoordinates(-2.33, 115.47);
+            $hidden->recordLocationConsent('Uji');
+            $hidden->save();
+        }
+
+        $visible->recordLocationConsent('Uji');
+        $visible->save();
+        $this->assertArrayNotHasKey('latitude', $visible->toArray());
+        $this->get($url)->assertOk()->assertSee('maps.google.com/maps?ll=-2.33706%2C115.47755', false);
+        $data = $map->get($this->village->district->code, $this->village->code, $visible->property_category_id);
+        $this->assertSame([$visible->id], array_column($data['markers'], 'id'));
+        $this->assertSame(1, $data['summary']['total']);
+        $this->assertSame(1, $data['summary']['mapped']);
+        $this->assertSame(1, $data['summary']['by_village'][$this->village->code]);
+        $this->assertSame(0, $map->get(villageCode: '63.11.00.0000')['summary']['total']);
+
+        $visible->location_consent_at = now()->addDay();
+        $visible->save();
+        $this->assertSame([], $map->get()['markers']);
+        $visible->recordLocationConsent('Uji');
+        $visible->location_consent_revoked_at = now();
+        $visible->save();
+        $this->assertSame([], $map->get()['markers']);
+        $this->get($url)->assertDontSee('maps.google.com/maps?ll=', false);
+
+        $visible->recordLocationConsent('Uji');
+        $visible->location_is_demo = true;
+        $visible->save();
+        $this->assertSame([], $map->get()['markers']);
+        $this->get($url)->assertDontSee('maps.google.com/maps?ll=', false);
+        $visible->setLocationCoordinates(-2.34, 115.48);
+        $visible->save();
+        $this->assertNull($visible->refresh()->location_consent_at);
+        $this->assertFalse($visible->location_is_demo);
+        $this->assertSame([], $map->get()['markers']);
+    }
+
+    public function test_coordinates_have_server_validation_and_database_constraints(): void
+    {
+        $property = $this->offer('Validasi lokasi');
+        foreach ([[null, 115.47], [91, 115.47], [-2.3370609, 115.47], [-2.33, 181], ['NaN', 115.47]] as [$latitude, $longitude]) {
+            try {
+                $property->setLocationCoordinates($latitude, $longitude);
+                $this->fail('Koordinat tidak valid lolos validasi.');
+            } catch (ValidationException $exception) {
+                $this->assertNotEmpty($exception->errors());
+            }
+        }
+
+        $property->setLocationCoordinates(-2.33, 115.47);
+        $property->recordLocationConsent('Uji');
+        $property->save();
+
+        $this->expectException(QueryException::class);
+        Property::whereKey($property)->update(['latitude' => -2.34]);
+    }
+
+    public function test_region_explorer_validates_filters_and_keeps_private_points_out_of_the_page(): void
+    {
+        $monthly = $this->offer('Rumah bulanan P06');
+        $monthly->setLocationCoordinates(-2.33, 115.47);
+        $monthly->recordLocationConsent('Uji');
+        $monthly->save();
+        $this->offer('Rumah tahunan P06', ['rental_period' => RentalPeriod::Yearly]);
+        $this->offer('Privat P06', ['publication_status' => PublicationStatus::Pending, 'submission_version' => 1]);
+
+        $response = $this->get(route('region'))->assertOk()->assertSee('Rumah bulanan P06')->assertDontSee('Privat P06');
+        $this->assertStringContainsString('no-store', $response->headers->get('Cache-Control'));
+
+        Livewire::test(PropertyExplorer::class)
+            ->set('minimum', 1000)->call('apply')->assertHasErrors(['period' => 'required_with'])
+            ->set('period', 'monthly')->set('maximum', 1)->call('apply')->assertHasErrors(['maximum' => 'gte'])
+            ->set('maximum', 9999999)->set('district', $this->village->district->code)
+            ->set('village', '63.11.01.2020')->call('apply')->assertHasErrors(['village' => 'in'])
+            ->set('village', $this->village->code)->call('apply')->assertHasNoErrors()
+            ->assertSee('Rumah bulanan P06')->assertDontSee('Rumah tahunan P06')->assertDispatched('p06-results')
+            ->call('clearFilters')->assertSee('Rumah tahunan P06')->assertDispatched('p06-results');
     }
 
     private function offer(string $title, array $attributes = []): Property

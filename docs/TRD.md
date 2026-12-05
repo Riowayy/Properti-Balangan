@@ -57,5 +57,18 @@ Gunakan dropdown kecamatan dan desa/kelurahan bertingkat. Saat kecamatan berubah
 
 P02 memakai satu scope `visibleToPublic` sesuai [ERD](ERD.md) pada katalog, detail, foto privat, dan pengalihan WhatsApp. Foto dan halaman publik memakai `Cache-Control: private, no-store` agar pembaruan visibilitas berlaku saat permintaan berikutnya. Form GET membawa filter melalui URL, memvalidasi pasangan wilayah, dan membatasi filter serta pengurutan harga ke periode yang dipilih. Katalog memuat sembilan properti per halaman dengan foto utama, lokasi, kategori, dan fasilitas. Rekam persetujuan dan perubahan status melalui transaksi sesuai A04–A05 saat pengelolaan penawaran diterapkan.
 
+## Aset Vite untuk preview lokal
+
+Untuk memeriksa tampilan di port 8000, jalankan `npm run build` dan buka aplikasi Laravel dengan `VITE_HMR=false` (default). Laravel membaca manifest build sekalipun `public/hot` masih ada. HMR hanya aktif di lingkungan `local` jika `VITE_HMR=true` dan Vite sedang berjalan. Bila konfigurasi Laravel pernah di-cache, jalankan `php artisan config:clear` setelah mengganti mode.
+
+`resources/js/app.js` mengimpor `resources/css/app.css`, termasuk CSS P06 melalui rantai import Tailwind. Blade memanggil entri JS agar Vite memuat CSS melalui modul saat HMR dan mengeluarkan tautan CSS hasil build saat preview. `property-map.js` tetap entri khusus P06. Untuk diagnosis, cek URL aset di browser, status HTTP dan tipe konten CSS, lalu pastikan computed style hero dan posisi peta pada server yang dipakai pengguna.
+
+## Fondasi geospasial P06 (M5.7.7A)
+
+- `Property::setLocationCoordinates()` memvalidasi pasangan WGS84 dengan maksimum enam desimal dan mengosongkan persetujuan ketika titik berubah. Alur admin yang diotorisasi akan memanggil `recordLocationConsent()`. Pemanggilan `publicCoordinates()` didahului scope `visibleToPublic` di P03 dan `PublicPropertyMap`. Serialisasi model bawaan menyembunyikan koordinat dan metadata izin.
+- `PublicPropertyMap::get()` menghasilkan daftar, marker berizin, total, jumlah bertitik, dan hitungan per wilayah/kategori dari hasil publik yang sama. Livewire `PropertyExplorer` memvalidasi pasangan kode wilayah aktif, kategori, periode, dan rentang rupiah bulat. Harga hanya dibandingkan dalam periode terpilih. Event hasil memperbarui Leaflet di dalam `wire:ignore`. Foto dan detail memakai rute P02/P03 dengan pemeriksaan visibilitas yang sama.
+- Entri Vite `resources/js/property-map.js` memakai Leaflet 1.9.4 dan markercluster 1.5.3. Basemap jalan memakai tile OSM, atribusi terlihat, Referer browser, dan cache HTTP bawaan. Jangan melakukan prefetch atau unduh tile massal. [Kebijakan tile OSM](https://operations.osmfoundation.org/policies/tiles/).
+- GeoJSON memakai urutan `[longitude, latitude]` dan Leaflet menerima marker dalam urutan `[latitude, longitude]`. [Data batas P06](GEO_P06.md)
+
 ## Deployment dan verifikasi
 Hosting belum dipilih. Verifikasi PHP, ekstensi, MariaDB, document root, HTTPS, izin file, env dan backup sebelum deployment. Feature tests dan browser Playwright wajib untuk UI terdampak. Black Box manual tetap menjadi hasil penelitian. Lihat [audit final fondasi M5.6](IMPLEMENTATION_PLAN.md#audit-final-fondasi-m56) dan [rencana tes bisnis](TEST_PLAN.md).

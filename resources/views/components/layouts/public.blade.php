@@ -8,9 +8,15 @@
         'Katalog' => route('catalog.index'),
         'Tentang Kami' => route('about'),
         'Panduan' => route('guide'),
-        'Wilayah' => $homeSection('wilayah'),
+        'Wilayah' => route('region'),
     ];
-    $active = $isHome ? 'Beranda' : (request()->routeIs('about') ? 'Tentang Kami' : (request()->routeIs('guide') ? 'Panduan' : 'Katalog'));
+    $active = match (request()->route()?->getName()) {
+        'home' => 'Beranda',
+        'about' => 'Tentang Kami',
+        'guide' => 'Panduan',
+        'region' => 'Wilayah',
+        default => 'Katalog',
+    };
     $searchLink = request()->routeIs('home', 'catalog.index')
         ? '#cari'
         : route('catalog.index', request()->routeIs('catalog.show') ? request()->query() : []).'#cari';
@@ -29,7 +35,8 @@
             document.documentElement.dataset.theme = homeTheme;
         </script>
         @fonts('plus-jakarta-sans')
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @vite('resources/js/app.js')
+        {{ $head ?? '' }}
         @livewireStyles
     </head>
     <body class="home-page" id="beranda" x-data>

@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use App\Enums\AvailabilityStatus;
 use App\Enums\PublicationStatus;
-use App\Enums\RentalPeriod;
 use App\Enums\UserRole;
 use App\Models\Facility;
 use App\Models\ListingReview;
@@ -57,10 +56,9 @@ class TemporaryDemoSeeder extends Seeder
 
         DB::transaction(function () use ($admin): void {
             $now = now();
-            $districtId = DB::table('districts')->where('name', 'Paringin')->value('id');
-            $villageId = DB::table('villages')->where('district_id', $districtId)->where('is_active', true)->orderBy('name')->value('id');
-            if (! $districtId || ! $villageId) {
-                throw new RuntimeException('Data master kecamatan/desa aktif belum tersedia; jalankan DatabaseSeeder terlebih dahulu.');
+            $villageId = DB::table('villages')->where('code', '63.11.06.1019')->where('is_active', true)->value('id');
+            if (! $villageId) {
+                throw new RuntimeException('Data master Paringin Timur belum tersedia; jalankan DatabaseSeeder terlebih dahulu.');
             }
 
             $ownerNames = [self::MARKER.' Pemilik A', self::MARKER.' Pemilik B', self::MARKER.' Pemilik C'];
@@ -83,7 +81,7 @@ class TemporaryDemoSeeder extends Seeder
                 $property->property_category_id = $categories[$category];
                 $property->village_id = $villageId;
                 $property->title = $markedTitle;
-                $property->description = "Listing ilustrasi untuk review visual P01–P03. Data lokasi, harga, dan kontak ini hanya contoh demo.";
+                $property->description = 'Listing ilustrasi untuk review lokal. Data lokasi, harga, dan kontak ini hanya contoh demo.';
                 $property->address = 'Alamat ilustrasi demo, '.$owners[intdiv($index, 4)]->name;
                 $property->rental_price = $price;
                 $property->rental_period = $period;
@@ -99,6 +97,12 @@ class TemporaryDemoSeeder extends Seeder
                 $property->whatsapp_consent_note = 'Nomor dummy non-routable; persetujuan ilustratif demo lokal.';
                 $property->whatsapp_consent_revoked_at = null;
                 $property->whatsapp_consented_number = $owners[intdiv($index, 4)]->whatsapp_number;
+                $property->setLocationCoordinates(
+                    sprintf('%.6F', -2.33706 + (intdiv($index, 4) - 1) * 0.0003),
+                    sprintf('%.6F', 115.47755 + ($index % 4 - 1.5) * 0.0003),
+                );
+                $property->location_is_demo = true;
+                $property->recordLocationConsent('Persetujuan ilustratif untuk koordinat demo lokal.');
                 $property->created_by = $admin->id;
                 $property->updated_by = $admin->id;
                 $property->published_at = $now;

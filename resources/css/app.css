@@ -3,6 +3,7 @@
 @import './catalog.css';
 @import './about.css';
 @import './guide.css';
+@import './region.css';
 
 @plugin 'daisyui';
 

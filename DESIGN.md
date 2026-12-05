@@ -39,6 +39,12 @@ Token tema gelap V1.2 menjadi acuan halaman publik. Tema terang, susunan respons
 
 Playwright mengonfirmasi warna dan tata letak tema terang cocok dengan V1.1 pada 1536 dan 390 px. Pada tema gelap, kontras minimum di area teks hero adalah 9,18:1 pada ukuran yang diuji (1536/768/390/320 px). Kontras teks tombol primer 6,55:1 saat diam, 5,30:1 saat hover, dan 8,42:1 saat ditekan. Label dropdown saat ditekan mencapai 4,68:1, border dropdown 4,24:1, dan penanda pilihan 5,28:1 terhadap permukaannya.
 
+### Refinement P01 V1.3
+
+- Choices kecamatan, kategori, dan periode menutup saat pemicu ditekan ulang, saat klik di luar, saat Escape, setelah opsi dipilih, atau saat Choices lain dibuka. Tab memindahkan fokus, panah menyorot opsi, dan Enter atau Spasi memilih opsi yang disorot.
+- Kolom kata kunci memakai ring fokus pada wadah sesuai tema. Tombol hapus muncul saat kolom terisi, lalu mengembalikan fokus ke kolom setelah kata kunci dihapus.
+- **Semua Kategori** muncul hanya ketika kategori aktif. Reset ini menyinkronkan kartu kategori dan Choices tanpa menghapus kata kunci, kecamatan, atau periode. **Cari** dan **Lihat Semua Properti** mengirim kata kunci dan filter yang sama ke `/katalog`.
+
 ## P02 — Katalog properti
 
 Baseline M5.7.3 memakai [mockup P02](docs/design/P02-Katalog.png), navbar, footer, Plus Jakarta Sans, Heroicons, dan token terang/Neutral Dark P01 V1.2.
@@ -64,7 +70,7 @@ Baseline M5.7.4 memakai [referensi P03](docs/design/P03-%20Detail-Properti.png),
 | Breadcrumb | Beranda, katalog dengan filter asal, kategori, dan judul properti. Breadcrumb maryUI menyederhanakan jalur pada layar sempit. |
 | Galeri | Foto pertama tampil besar, foto lainnya menjadi thumbnail, dan maksimal lima foto dapat dipilih. Tombol navigasi dan modal pembesar menyinkronkan foto aktif; modal mendukung Escape dan tombol panah. |
 | Informasi | Harga dan periode sewa serta WhatsApp pemilik ditempatkan pada panel ringkas. Tombol kontak memakai logo WhatsApp SVG lokal dan mempertahankan rute kontak yang ada. Deskripsi, ketentuan pembayaran bila ada, fasilitas, alamat, dan nama pemilik memakai data penawaran. |
-| Lokasi V1.1 | Kartu Lokasi Properti berada di bawah Informasi Pemilik. Jika atribut koordinat valid tersedia, tampilkan preview Google Maps satelit dan tautan peta pada koordinat tersebut. Tanpa koordinat, tampilkan fallback tanpa pin/peta berpenanda, alamat dan lokasi administratif, serta tautan pencarian Google Maps berbasis alamat. |
+| Lokasi V1.1 | Kartu Lokasi Properti berada di bawah Informasi Pemilik. Koordinat asli yang memiliki persetujuan berlaku menampilkan preview Google Maps satelit dan tautan peta pada koordinat tersebut. Jika titik publik tidak tersedia, tampilkan alamat, lokasi administratif, dan tautan pencarian Google Maps berbasis alamat. |
 | Batas tampilan | Tidak menampilkan wishlist, status verifikasi, atau atribut yang tidak tersimpan pada skema. Foto, kontak, dan detail lokasi tetap berada pada halaman detail yang hanya dapat diakses melalui scope publik yang sama dengan katalog. |
 | Seluler | Galeri dan thumbnail dapat dipakai dengan sentuhan. Ringkasan harga dan kontak mengikuti galeri; kartu pemilik dan lokasi mengikuti informasi alamat. Semua panel tersusun satu kolom tanpa overflow. |
 
@@ -96,3 +102,13 @@ P05 mengikuti [referensi Panduan](docs/design/p05-panduan.png) dengan hierarki y
 | Seluler | Hero tersusun vertikal, langkah penyewa dua kolom, kartu jalur pemilik dan FAQ satu kolom, serta tombol promosi dan CTA melebar penuh. |
 
 Playwright CLI memverifikasi V1.1 pada lebar 1280 dan 390 px dalam tema terang dan Neutral Dark tanpa overflow horizontal. Pemeriksaan mencakup kartu informatif, langkah vertikal, ketentuan, menu seluler, FAQ, fokus keyboard dan navigasi CTA katalog, serta login langsung. WhatsApp diuji dalam keadaan nonaktif dan dengan nomor uji yang membuka tab baru melalui intersepsi lokal.
+
+## P06 — Wilayah
+
+Referensi [P06-wilayah.png](docs/design/P06-wilayah.png) menempatkan filter dan daftar di samping peta, dengan ringkasan dan legenda di area peta. Tahap M5.7.7A menyiapkan GeoJSON kabupaten/kecamatan/desa, basemap jalan OSM, cluster, ringkasan, dan pembacaan titik berizin.
+
+P06 tersedia di `/wilayah`. Hero memakai Tugu Paringin, tipografi Plus Jakarta Sans, dan palet Warm Minimalist atau Neutral Dark yang sama dengan halaman publik. Peta jalan dominan di kanan pada desktop, dengan filter dan daftar di kiri. Pada ponsel peta tampil lebih dulu dan tombol **Filter & hasil** membuka drawer yang sama.
+
+Hero desktop diringkas agar peta terlihat pada viewport awal. Ilustrasi Tugu mengisi bidang kanan tanpa mengubah rasio gambar. Ringkasan dan legenda diletakkan di bawah peta agar tidak menutup wilayah dan kontrol. Di ponsel, ilustrasi disembunyikan dan skala peta dipisahkan dari atribusi.
+
+Pilihan kecamatan dan desa menggunakan Choices bertingkat. Filter kategori, periode, serta rentang harga memperbarui daftar, marker, dan ringkasan secara bersamaan. Peta menyorot dan memusatkan batas terpilih. Marker kategori dan cluster membuka popup berisi foto, harga, dan tautan detail. Tombol **Lihat di peta** pada kartu membuka popup penawaran. Penawaran tanpa izin titik tetap dihitung dan dapat dibuka dari daftar. Titik demo lokal diberi label ilustrasi. Mode satelit dijadwalkan tahap C. [Data batas P06](docs/GEO_P06.md)

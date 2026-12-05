@@ -106,3 +106,17 @@ Katalog, detail dasar, foto, dan pengalihan WhatsApp memakai scope publik yang s
 P03 menyajikan galeri responsif hingga lima foto, modal pembesar, breadcrumb yang membawa filter asal, harga/periode, detail penawaran, fasilitas, alamat, identitas pemilik dan WhatsApp. Tidak ada data baru atau aturan visibilitas baru: detail, foto, dan kontak tetap memakai `visibleToPublic`. [Baseline P03](../DESIGN.md#p03--detail-properti) · [Cakupan tes](TEST_PLAN.md).
 
 Build Vite dan Pint lulus; seluruh PHPUnit lulus 25 tes/608 asersi, termasuk `PublicCatalogTest` 3 tes/100 asersi di MariaDB uji. Playwright memverifikasi 1536 px dan 390 px, tema terang/Neutral Dark, galeri lima foto, modal Escape/panah, navigasi breadcrumb dengan filter, tujuan WhatsApp, dan tidak ada overflow. Asset CSS/font dimuat dari manifest build; tidak ada `public/hot`. Fixture dan berkas sementara dibersihkan. Browser eksternal WhatsApp berakhir di nomor pemilik uji; pesan console hanya berasal dari web app WhatsApp yang tidak mendukung manifest/handler browser uji.
+
+## P06 fondasi geospasial M5.7.7A
+
+Migrasi diterapkan, di-rollback, dan diterapkan ulang di `properti_balangan_test` sebelum diterapkan ke `properti_balangan`. Hash kolom lama atas 12 penawaran, 8 kecamatan, dan 157 desa/kelurahan lokal identik sebelum dan sesudah migrasi. Titik dan persetujuan lama tetap kosong. Dua eksekusi seeder demo pada fixture uji menghasilkan 12 titik berlabel tanpa duplikasi.
+
+Pint, build Vite, kompilasi Blade, dan PHPUnit (27 tes, 644 asersi) lulus. Playwright memeriksa pin berizin, fallback alamat setelah pencabutan pada ponsel, pemuatan tiga layer BIG lokal, cluster, ikon, zoom, dan atribusi dari bundle di browser. Tile eksternal diintersepsi selama pengujian. Tahap B menyiapkan halaman dan alur P06. [Data batas](GEO_P06.md) · [Baseline P06](../DESIGN.md#p06--wilayah)
+
+## P06 Interactive Property Explorer M5.7.7B
+
+Perbaikan asset loading di port 8000 menemukan `public/hot` memintas manifest build. Saat CSS diminta langsung dari server dev, aturan P06 tidak terpasang pada browser: hero menjadi blok, judul 16 px, dan peta mulai sekitar 1.239 px dari atas. Preview kini memakai build secara default. HMR perlu opt-in, dan CSS dimuat dari entri JS Vite. [Panduan aset](TRD.md#aset-vite-untuk-preview-lokal)
+
+Enam tangkapan aktual di port 8000 dibandingkan dengan mockup pada 1440×900, 1280×800, dan 390×844 dalam dua tema. Tile OSM dimuat langsung. Peta desktop terlihat utuh dari koordinat vertikal 371–830 px dan 360–768 px. Drawer dan popup diperiksa di browser, dengan titik ilustratif khusus verifikasi popup karena data lokal belum memiliki titik publik. Pemeriksaan aset P01–P05 dan PHPUnit (29 tes, 671 asersi) lulus.
+
+`/wilayah` menghubungkan pilihan wilayah bertingkat, kategori, periode dan rentang harga ke satu query publik untuk daftar, ringkasan dan marker. Peta jalan menampilkan batas BIG, cluster, dan popup, dengan drawer untuk filter dan hasil pada ponsel. Playwright memuat tile OSM nyata dan memverifikasi kedua tema pada 1440 dan 390 px, filter hingga tingkat desa, hasil kosong, reset, zoom, fullscreen, popup foto melalui rute publik, serta navigasi P01–P05. Mode satelit masuk tahap C. [Desain P06](../DESIGN.md#p06--wilayah) · [Cakupan tes](TEST_PLAN.md)

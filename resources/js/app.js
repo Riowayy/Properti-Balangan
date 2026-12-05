@@ -1,4 +1,4 @@
-//
+import '../css/app.css';
 document.addEventListener('alpine:init', () => {
     window.Alpine.data('homePreview', wire => ({
         keyword: '',
@@ -12,11 +12,13 @@ document.addEventListener('alpine:init', () => {
         },
 
         setupChoice(choice) {
+            const trigger = choice.querySelector('.home-choice-trigger');
             const input = choice.querySelector('[x-ref="searchInput"]');
             const list = choice.querySelector('[x-anchor\\.bottom-start]');
-            const menu = list.parentElement;
-            const options = list.querySelectorAll('[tabindex="0"]');
-            const selection = choice.querySelector('.home-choice-trigger > div > span');
+            const options = [...list.querySelectorAll('[tabindex="0"]')];
+            const selection = trigger.querySelector('div > span');
+            const state = window.Alpine.$data(input);
+            let highlighted = -1;
 
             list.id = 'home-choice-' + choice.dataset.field;
             selection.id = list.id + '-selection';
@@ -27,33 +29,80 @@ document.addEventListener('alpine:init', () => {
             input.setAttribute('aria-label', choice.dataset.label);
             input.setAttribute('aria-controls', list.id);
             input.setAttribute('aria-describedby', selection.id);
-            options.forEach(option => option.setAttribute('role', 'option'));
+            options.forEach((option, index) => {
+                option.id = list.id + '-' + index;
+                option.tabIndex = -1;
+                option.setAttribute('role', 'option');
+            });
 
-            const update = () => {
-                input.setAttribute('aria-expanded', String(menu.style.display !== 'none'));
-                options.forEach(option => {
-                    option.setAttribute('aria-selected', String(option.classList.contains('border-s-base-content')));
+            const highlight = (index, scroll = false) => {
+                highlighted = index;
+                options.forEach((option, position) => {
+                    option.classList.toggle('is-highlighted', position === index);
                 });
-            };
-            new MutationObserver(update).observe(menu, { subtree: true, attributeFilter: ['class', 'style'] });
-            update();
-
-            choice.addEventListener('keydown', event => {
-                if (event.target === input && ['Enter', ' '].includes(event.key)) {
-                    event.preventDefault();
-                    input.click();
-                } else if (event.target.matches('[role="option"]') && ['ArrowUp', 'ArrowDown', 'Enter', ' '].includes(event.key)) {
-                    event.preventDefault();
-
-                    if (event.key === ' ') {
-                        event.target.click();
+                const option = options[index];
+                if (option) {
+                    input.setAttribute('aria-activedescendant', option.id);
+                    if (scroll) {
+                        this.$nextTick(() => {
+                            if (state.focused && highlighted === index) option.scrollIntoView({ block: 'nearest' });
+                        });
                     }
-                } else if (event.key === 'Escape' && menu.style.display !== 'none') {
-                    input.focus();
+                } else {
+                    input.removeAttribute('aria-activedescendant');
+                }
+            };
+
+            window.Alpine.effect(() => {
+                input.setAttribute('aria-expanded', String(state.focused));
+                options.forEach((option, index) => {
+                    option.setAttribute('aria-selected', String(state.isActive(state.options[index].id)));
+                });
+                if (!state.focused) highlight(-1);
+            });
+
+            // Keep touch and mouse presses from closing the menu via focusout before click can toggle it.
+            trigger.addEventListener('pointerdown', event => {
+                if (event.button === 0) event.preventDefault();
+            });
+
+            // Handle the trigger before maryUI's label click opens it again.
+            trigger.addEventListener('click', event => {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                input.focus({ preventScroll: true });
+                state.focused = !state.focused;
+            }, true);
+
+            choice.addEventListener('focusout', event => {
+                if (!choice.contains(event.relatedTarget)) state.focused = false;
+            });
+
+            input.addEventListener('keydown', event => {
+                const { key } = event;
+                if (!['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(key) && !(key === 'Escape' && state.focused)) {
+                    return;
+                }
+                event.preventDefault();
+                event.stopPropagation();
+
+                if (key === 'Escape') {
+                    state.focused = false;
+                } else if (key === 'ArrowDown' || key === 'ArrowUp') {
+                    const end = options.length - 1;
+                    const next = highlighted < 0 ? (key === 'ArrowDown' ? 0 : end)
+                        : Math.min(end, Math.max(0, highlighted + (key === 'ArrowDown' ? 1 : -1)));
+                    state.focused = true;
+                    highlight(next, true);
+                } else if (state.focused && highlighted >= 0) {
+                    options[highlighted].click();
+                } else {
+                    state.focused = !state.focused;
                 }
             });
             choice.addEventListener('change-selection', () => {
-                requestAnimationFrame(() => input.focus({ preventScroll: true }));
+                input.focus({ preventScroll: true });
+                this.applyFilters();
             });
         },
 
@@ -87,13 +136,26 @@ document.addEventListener('alpine:init', () => {
 
         chooseCategory(category) {
             if (this.filters.category === category) {
-                this.reset();
+                this.resetCategory();
 
                 return;
             }
 
             this.filters.category = category;
             this.search();
+        },
+
+        resetCategory() {
+            const selected = this.$refs.categories.querySelector('[aria-pressed="true"]');
+            this.filters.category = 'semua';
+            this.applyFilters();
+            selected?.focus({ preventScroll: true });
+        },
+
+        clearKeyword() {
+            this.keyword = '';
+            this.applyFilters();
+            this.$refs.keyword.focus();
         },
 
         reset() {

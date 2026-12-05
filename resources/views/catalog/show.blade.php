@@ -7,10 +7,10 @@
         ])->all();
         $catalogUrl = route('catalog.index', request()->query());
         $location = $property->village->name.', '.$property->village->district->name.', Balangan';
-        $latitude = $property->getAttribute('latitude');
-        $longitude = $property->getAttribute('longitude');
-        $hasCoordinates = is_numeric($latitude) && is_numeric($longitude)
-            && $latitude >= -90 && $latitude <= 90 && $longitude >= -180 && $longitude <= 180;
+        $coordinates = $property->location_is_demo ? null : $property->publicCoordinates();
+        $latitude = $coordinates['latitude'] ?? null;
+        $longitude = $coordinates['longitude'] ?? null;
+        $hasCoordinates = $coordinates !== null;
         $mapsQuery = $hasCoordinates ? $latitude.','.$longitude : $property->address.', '.$location;
         $mapsUrl = 'https://www.google.com/maps/search/?api=1&query='.rawurlencode($mapsQuery);
         $mapEmbedUrl = $hasCoordinates

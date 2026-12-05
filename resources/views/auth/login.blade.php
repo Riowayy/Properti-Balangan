@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Masuk | Properti Sewaan Balangan</title>
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @vite('resources/js/app.js')
     </head>
     <body class="bg-base-200 text-base-content">
         <main class="mx-auto grid min-h-dvh max-w-md content-center px-5 py-8">

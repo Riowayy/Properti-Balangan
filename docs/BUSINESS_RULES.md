@@ -11,6 +11,7 @@ BR07. Calon penyewa menghubungi langsung WhatsApp pemilik, termasuk penawaran ba
 BR08. Katalog, URL detail, foto, dan tautan WhatsApp hanya menampilkan penawaran terbit, tersedia, belum dihapus, dan memiliki kedua persetujuan yang berlaku. Properti disewa tetap di dashboard pihak yang berwenang.
 BR09. Admin/pemilik punya hak berbeda; pemilik hanya mengelola miliknya. Pengunjung tidak membutuhkan akun.
 BR10. maryUI dan MariaDB disetujui. Black Box Testing tetap; Waterfall sementara.
+BR11. P06 menghitung penawaran yang lolos BR08, termasuk yang belum memiliki pin. P03 dan P06 hanya menampilkan titik asli yang diberikan secara eksplisit dan diizinkan pemilik untuk pasangan tersebut. Admin mencatat waktu dan sumber persetujuan lokasi secara terpisah dari persetujuan A04. Pencabutan menyembunyikan titik dan perubahan koordinat memerlukan persetujuan baru. Alamat administratif tetap mengikuti aturan penawaran. Jangan membuat pin dari alamat, titik tengah wilayah, atau perkiraan. Titik ilustratif dari `TemporaryDemoSeeder` hanya untuk review P06 di lingkungan lokal dan diberi penanda demo.
 
 ## Keputusan A01–A06
 

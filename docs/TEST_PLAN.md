@@ -30,6 +30,8 @@ Black Box Testing adalah pengujian fungsional penelitian. Feature tests dan Play
 | BB24 | F02/F07 | Owner mencoba membuat akun atau reset akun lain. Admin membuat akun dan membantu reset kata sandi. Uji lima karakter, enam huruf kecil, dan konfirmasi yang berbeda | Tindakan owner ditolak. Pembuatan akun dan reset menerima enam huruf kecil dengan konfirmasi cocok, serta menolak lima karakter atau konfirmasi berbeda. Kata sandi lama dan sesi lama tidak dapat dipakai setelah reset |
 
 ## Pelaksanaan teknis
+
+- M5.7.7A memeriksa pasangan koordinat, perubahan/pencabutan izin, pengecualian titik demo di luar lokal, scope publik P02/P03, fallback P03, dan validitas GeoJSON. M5.7.7B menambah regresi filter Livewire, pasangan wilayah aktif, harga per periode, serta penolakan penawaran privat. Pemeriksaan Playwright mencakup tile OSM, drawer, hasil kosong, sinkronisasi kartu dan popup, cluster, zoom, fullscreen, dan tampilan kedua tema.
 - Gunakan database testing terpisah dan data dummy; cek target DB sebelum seeding/reset. Jangan menggunakan data nyata/production. Feature tests untuk policy, workflow, public scope, validation; lint hanya file terkait.
 - `DomainSchemaTest` memeriksa 10 tabel, FK dan indeks pendukung, serta penolakan data yang melanggar CHECK atau UNIQUE. Uji skema bersifat teknis dan tidak mengisi hasil kasus Black Box penelitian.
 - `AccountAccessTest` memeriksa login dua role, akses silang, penolakan kredensial akun nonaktif, serta pemeriksaan ulang role dan status pada endpoint update Livewire. Cakupan ini mendukung BB01, BB02, dan sebagian BB18. Eksekusi BB18 dari tindakan admin menunggu implementasi pengelolaan akun.

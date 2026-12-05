@@ -22,7 +22,9 @@
         <div class="home-keyword">
             <x-icon name="o-magnifying-glass" class="size-5" aria-hidden="true" />
             <label class="sr-only" for="kata-kunci">Kata kunci properti</label>
-            <input id="kata-kunci" name="q" type="search" placeholder="Cari properti..." x-model="keyword">
+            <input id="kata-kunci" name="q" type="search" placeholder="Cari properti..." x-model="keyword" x-ref="keyword">
+            <x-button type="button" icon="o-x-mark" class="btn-ghost btn-circle home-keyword-clear"
+                aria-label="Hapus kata kunci" x-cloak x-show="keyword.length > 0" x-on:click="clearKeyword()" />
         </div>
 
         @foreach ($filters as [$field, $label, $icon, $options])
@@ -52,10 +54,10 @@
                 <p class="home-section-label">Kategori Properti</p>
                 <h2 id="judul-kategori">Pilih Kategori yang Anda Butuhkan</h2>
             </div>
-            <a href="#properti" class="home-text-link" x-on:click="reset()">Lihat Semua <x-icon name="o-arrow-right" class="size-4" aria-hidden="true" /></a>
+            <button type="button" class="home-text-link" x-cloak x-show="filters.category !== 'semua'" x-on:click="resetCategory()">Semua Kategori</button>
         </div>
 
-        <div class="home-categories">
+        <div class="home-categories" x-ref="categories">
             @foreach ($categories as $category => $icon)
                 <button class="home-category" type="button" data-category="{{ $category }}" x-on:click="chooseCategory($el.dataset.category)" x-bind:aria-pressed="filters.category === $el.dataset.category">
                     <span><x-icon :name="$icon" class="size-8" aria-hidden="true" /></span>
@@ -71,7 +73,7 @@
                 <p class="home-section-label">Contoh Tampilan</p>
                 <h2 id="judul-properti" x-ref="catalogHeading" tabindex="-1">Pilihan Properti untuk Anda</h2>
             </div>
-            <button type="button" class="home-text-link" x-on:click="reset()">Lihat Semua <x-icon name="o-arrow-right" class="size-4" aria-hidden="true" /></button>
+            <button type="submit" form="cari" class="home-text-link">Lihat Semua Properti <x-icon name="o-arrow-right" class="size-4" aria-hidden="true" /></button>
         </div>
 
         <p class="sr-only" role="status" x-text="announcement"></p>
