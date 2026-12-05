@@ -2,7 +2,7 @@
 
 ## Status per 5 Desember 2026
 
-Fondasi Laravel dan login Fortify lulus [audit M4.6](IMPLEMENTATION_PLAN.md#audit-m46). Skema A01–A06 dan data master sudah diterapkan di `properti_balangan`. Login pengembangan menunggu penyediaan akun aplikasi. Penegakan akses admin/pemilik, akun nonaktif, dan Policies masih terbuka.
+Fondasi Laravel dan login Fortify lulus [audit M4.6](IMPLEMENTATION_PLAN.md#audit-m46). Skema A01–A06 dan data master sudah diterapkan di `properti_balangan`. Gate admin/pemilik dan penegakan akun aktif terverifikasi di MariaDB pengujian. Login pengembangan menunggu penyediaan akun aplikasi. Policies per objek dan pengelolaan akun masih terbuka.
 
 ### Pekerjaan hari ini
 
@@ -20,6 +20,7 @@ Fondasi Laravel dan login Fortify lulus [audit M4.6](IMPLEMENTATION_PLAN.md#audi
 | M5.4.1 | Migrasi memperluas `users` dan menambah sembilan tabel domain, termasuk `villages.is_active`. | `01aff23` |
 | M5.4.2 | Seeder idempotent mencakup 8 kecamatan, 157 desa/kelurahan, 4 kategori, serta 6 fasilitas. Wonorejo sementara nonaktif. | [Data master dan sumber](IMPLEMENTATION_PLAN.md#seeder-data-master-m542) |
 | M5.4.3 | Migrasi dan seeder pengembangan lulus. Koneksi Laravel mengonfirmasi 18 tabel, 13 FK, dan data master. | [Verifikasi pengembangan](IMPLEMENTATION_PLAN.md#penerapan-database-pengembangan-m543) |
+| M5.5.1 | Fortify menolak akun nonaktif. Gate membatasi akses admin/pemilik dan middleware mengakhiri sesi lama akun nonaktif pada permintaan berikutnya. | [Verifikasi autentikasi dan akses](IMPLEMENTATION_PLAN.md#fondasi-rbac-dan-akun-aktif-m551) |
 
 ### Lingkungan dan bukti verifikasi
 
@@ -35,7 +36,7 @@ Fondasi Laravel dan login Fortify lulus [audit M4.6](IMPLEMENTATION_PLAN.md#audi
 
 - Untuk mengulang verifikasi, jalankan `npm.cmd run build` dan `php vendor/phpunit/phpunit/phpunit --colors=never` dari root dengan MariaDB XAMPP aktif. Tes autentikasi dan skema menyegarkan `properti_balangan_test`. Simpan hanya data dummy di database uji.
 - Untuk migrasi pengembangan berikutnya yang disetujui, administrator database dapat merotasi kredensial akun migrasi, membuka akses sementara, lalu menguncinya setelah selesai. Saat dropdown diimplementasikan, tampilkan pilihan aktif dan pertahankan referensi historis Wonorejo.
-- Penegakan role admin/pemilik, pemeriksaan akun nonaktif, pengelolaan akun oleh admin, Policies, dan modul bisnis menunggu implementasi. BB01–BB02 baru terverifikasi sebagian melalui login umum dan penutupan registrasi. Baseline visual halaman bisnis menunggu gambar referensi dan persetujuan di [DESIGN.md](../DESIGN.md). [Roadmap](IMPLEMENTATION_PLAN.md).
+- Pengelolaan akun oleh admin, pencabutan seluruh sesi saat penonaktifan, Policies per objek, dan modul bisnis menunggu implementasi. BB01–BB02 dan sebagian BB18 punya bukti teknis melalui pengujian terisolasi. Baseline visual halaman bisnis menunggu gambar referensi dan persetujuan di [DESIGN.md](../DESIGN.md). [Roadmap](IMPLEMENTATION_PLAN.md).
 
 ## Konteks penelitian
 Judul: Rancang Bangun Sistem Informasi Promosi dan Pencarian Properti Sewaan Berbasis Web di Kabupaten Balangan. Skripsi S1 SI, satu pengembang. Objek rumah, kos, tanah dan ruko di Balangan. Studi pendahuluan tujuh pemilik dan observasi: promosi Facebook, WhatsApp dan kenalan; informasi harga/lokasi/fasilitas/ketersediaan kadang tidak lengkap atau mutakhir; calon penyewa sering bertanya ulang; beberapa pemilik membutuhkan bantuan promosi. Jangan generalisasi ke seluruh pemilik Balangan.

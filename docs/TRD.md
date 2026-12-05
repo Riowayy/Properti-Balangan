@@ -21,7 +21,9 @@ Migrasi M5.4.1 menambahkan kolom role wajib pada `users` dan sembilan tabel doma
 
 ## Keamanan
 
-Gunakan satu guard sesi `web` dan satu login Fortify. Cek `is_active` saat login dan pada setiap permintaan privat, termasuk action Livewire, agar sesi lama akun nonaktif tidak memberi akses. Role hanya `admin` dan `owner`. Middleware memeriksa autentikasi serta role, lalu Policies memeriksa objek dan tindakan berdasarkan data server.
+M5.5.1 memakai satu guard sesi `web` dan satu login Fortify. Akun nonaktif menerima pesan kredensial yang sama dengan login gagal. Middleware grup `web` memeriksa akun sebelum meneruskan permintaan, termasuk ke endpoint update Livewire. Jika akun nonaktif, middleware melakukan logout, menginvalidasi sesi yang sedang dipakai, dan memperbarui token CSRF. Respons JSON mendapat 401 dan navigasi browser diarahkan ke login.
+
+Lindungi rute privat dengan `auth:web` dan, sesuai kebutuhan, `can:access-admin` atau `can:access-owner`. Gate memeriksa role dan status dari akun tersimpan. Livewire menjalankan ulang middleware `auth` dan `can` milik rute asal. Policies per objek dan pencabutan serentak seluruh sesi saat admin menonaktifkan akun masuk tahap pengelolaan akun dan modul terkait.
 
 | Policy | Cakupan rancangan |
 |---|---|

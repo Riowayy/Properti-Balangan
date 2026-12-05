@@ -5,9 +5,9 @@
 | M1 | Pilih UI library dan database | maryUI dan MariaDB disetujui |
 | M2 | PRD, business rules, ERD | Keputusan A01–A06 dikunci pada M5.2 dan skema domain diterapkan di database uji pada M5.4.1. |
 | M3 | Siapkan repo dan dokumentasi | Audit M3.1 mengonfirmasi paket dokumen dan skill di workspace. M3.3 menyiapkan Git dan commit baseline dokumentasi serta skill. Bootstrap aplikasi masuk M4. |
-| M4 | Bootstrap Laravel tanpa starter kit, Livewire 4, maryUI, Fortify, MariaDB | Fondasi teknis lulus [audit M4.6](#audit-m46), termasuk koneksi DB, build, login/logout, penutupan registrasi, dan browser. Gerbang M4 masih terbuka untuk role admin/pemilik. |
+| M4 | Bootstrap Laravel tanpa starter kit, Livewire 4, maryUI, Fortify, MariaDB | Fondasi teknis lulus [audit M4.6](#audit-m46), termasuk koneksi DB, build, login/logout, penutupan registrasi, dan browser. Gate role terverifikasi pada [M5.5.1](#fondasi-rbac-dan-akun-aktif-m551). |
 | M5 | UI/UX dan finalisasi aturan | M5.2 menyelaraskan A01–A06, ERD, RBAC, dan rencana tes. Baseline visual per halaman masih menunggu gambar referensi dan persetujuan di DESIGN.md. |
-| M6a | Fondasi data dan akses | Skema dan seeder data master lulus di database uji pada [M5.4.1](#verifikasi-m541) dan [M5.4.2](#seeder-data-master-m542), lalu diterapkan di pengembangan pada [M5.4.3](#penerapan-database-pengembangan-m543). Akun admin awal, penegakan role dan akun nonaktif, serta Policies dan tes akses menunggu tahap berikutnya. |
+| M6a | Fondasi data dan akses | Skema dan data master diterapkan pada [M5.4.3](#penerapan-database-pengembangan-m543). Gate role dan penegakan status akun lulus pada [M5.5.1](#fondasi-rbac-dan-akun-aktif-m551). Akun admin awal, pengelolaan akun, dan Policies per objek menunggu tahap berikutnya. |
 | M6b | Pengajuan pemilik | Draf, submit, satu harga/periode, dropdown wilayah, kompresi foto dan fasilitas. Uji browser dan Feature tests. |
 | M6c | Review admin | Antrean, persetujuan/revisi, dua bukti persetujuan pemilik dan publikasi langsung. Uji transisi dan penolakan review kedaluwarsa. |
 | M6d | Katalog publik | Filter, pagination, detail, WA, akses media scope; tes kebocoran |
@@ -66,3 +66,9 @@ Kategori awal adalah Rumah, Kos, Tanah, dan Ruko. PRD F01/F04/F07 menetapkan pen
 Artisan `migrate` dan `db:seed` berhasil dijalankan pada `properti_balangan` dengan `properti_balangan_migration@127.0.0.1`. Haknya terbatas pada `ALTER`, `CREATE`, `INSERT`, `SELECT`, dan `UPDATE` di schema itu. Akses ke database uji ditolak (1044). Kredensial sementara hanya dipakai di proses migrasi. Akun migrasi dikunci kembali dan koneksi baru ditolak (4151). Aplikasi tetap memakai `properti_balangan_app`.
 
 Pada percobaan awal, facade Schema masih mengarah ke akun aplikasi, sehingga CREATE ditolak dan hanya tabel pencatat migrasi kosong yang terbentuk lewat akun migrasi. Setelah koneksi diselaraskan, `migrate` biasa melanjutkan dari tabel pencatat tersebut. Verifikasi baca-saja melalui koneksi aplikasi Laravel menemukan 13 migrasi tercatat, 18 tabel, dan 13 FK domain dengan `ON DELETE RESTRICT`. Seluruh 157 entri desa/kelurahan cocok dengan sumber lokal dan kecamatannya. Data master mencakup 8 kecamatan, 4 kategori, dan 6 fasilitas. Wonorejo satu-satunya entri nonaktif. Tabel akun pengguna dan data bisnis kosong.
+
+## Fondasi RBAC dan akun aktif M5.5.1
+
+Role akun memakai enum `admin` dan `owner`. Login tunggal Fortify menolak akun nonaktif dengan pesan kredensial umum. Gate `access-admin` dan `access-owner` mengotorisasi role aktif. Middleware grup `web` mengakhiri sesi akun nonaktif pada permintaan berikutnya, termasuk update Livewire. Pengelolaan akun dan Policies per objek tetap dijadwalkan pada tahap berikutnya.
+
+PHPUnit lulus 12 tes dan 268 asersi di database uji terisolasi. Cakupan mencakup login dua role, penolakan akses silang, rate limiting, pemeriksaan role ulang pada endpoint Livewire, dan invalidasi sesi serta token CSRF saat akun nonaktif. Playwright CLI memverifikasi login/logout admin di desktop, login pemilik di mobile, dan perpindahan sesi lama ke login setelah pemilik dinonaktifkan. Login ulang pemilik ditolak. Console bebas error dan fixture uji dibersihkan. [Detail teknis](TRD.md#keamanan).
