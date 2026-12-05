@@ -2,7 +2,7 @@
 
 ## Status per 5 Desember 2026
 
-Fondasi teknis M4 lulus audit. Gerbang M4 masih terbuka untuk role admin/pemilik dan Policies. Login Fortify dengan form maryUI sementara sudah teruji di MariaDB pengujian. Database pengembangan masih kosong, sehingga login dengan akun pengembangan menunggu migrasi dan penyediaan akun yang diizinkan. Versi aktual dan hasil terperinci tercatat di [audit M4.6](IMPLEMENTATION_PLAN.md#audit-m46). Keputusan A01–A06 telah diselaraskan pada [M5.2](IMPLEMENTATION_PLAN.md#finalisasi-m52).
+Fondasi Laravel dan login Fortify lulus [audit M4.6](IMPLEMENTATION_PLAN.md#audit-m46). [M5.4.1](IMPLEMENTATION_PLAN.md#verifikasi-m541) menerapkan skema A01–A06 pada MariaDB pengujian. Database pengembangan masih kosong. Login dengan akun pengembangan menunggu izin migrasi dan penyediaan akun. Penegakan akses admin/pemilik, akun nonaktif, dan Policies masih terbuka.
 
 ### Pekerjaan hari ini
 
@@ -15,21 +15,23 @@ Fondasi teknis M4 lulus audit. Gerbang M4 masih terbuka untuk role admin/pemilik
 | M4.4 | Build, regresi PHPUnit, penolakan akses silang, dan interaksi maryUI/Livewire di desktop serta mobile terverifikasi. | Verifikasi atas `150838c` |
 | M4.5 | Fortify menangani login dan logout sesi, CSRF, serta pembatasan lima percobaan per menit per email dan IP. Registrasi publik tertutup di UI dan backend. | `03950f4` |
 | M4.6 | Audit fondasi diulang dan hasilnya dicatat di roadmap. | `6439df4` |
-| M5.2 | Keputusan A01–A06, ERD, rancangan akses, rencana tes, dan skill proyek diselaraskan. | [Finalisasi dokumentasi](IMPLEMENTATION_PLAN.md#finalisasi-m52) |
-| M5.4.1 | Sepuluh migrasi domain lulus uji skema, rollback, dan penerapan ulang di MariaDB pengujian. Database pengembangan masih kosong dan data wilayah menunggu seed yang disetujui. | [Verifikasi M5.4.1](IMPLEMENTATION_PLAN.md#verifikasi-m541) |
+| M5.2 | Keputusan A01–A06, ERD, rancangan akses, rencana tes, dan skill proyek diselaraskan. | `58c6d96` |
+| M5.3 | Review ERD dan sumber resmi wilayah. Status Wonorejo dan Sumber Rejeki perlu dipastikan sebelum seed. | Audit baca-saja |
+| M5.4.1 | Migrasi memperluas `users` dan menambah sembilan tabel domain, termasuk `villages.is_active`. | `01aff23` |
 
 ### Lingkungan dan bukti verifikasi
 
 - Workspace `D:/Projects/Properti_Balangan`, branch `master`. Stack terverifikasi memakai PHP 8.5.12, Laravel 13.45.0, Livewire 4.4.11, maryUI 2.9.11, Fortify 1.44.0, Tailwind CSS 4.3.5, daisyUI 5.8.3, Vite 8.4.1, dan MariaDB 10.11.16.
 - MariaDB XAMPP di `127.0.0.1:3306`. Akun aplikasi hanya punya hak baca/tulis data di `properti_balangan`. Akun uji punya hak baca/tulis dan DDL yang diperlukan di `properti_balangan_test`. Akses silang ditolak. Kredensial lokal ada di `.env` dan `.env.testing` dengan ACL Windows, dan keduanya diabaikan Git. Contoh konfigurasi ada di [template aplikasi](../.env.example) dan [template uji](../.env.testing.example).
-- Audit terakhir meluluskan validasi Composer, audit dependensi Composer/npm, build Vite, lint, Pint, lima tes PHPUnit (50 asersi), dan satu uji isolasi tambahan (5 asersi). Build menampilkan peringatan fallback font `fontaine` opsional.
-- Playwright CLI 0.1.22 di Chrome desktop dan mobile memverifikasi login/logout, CSRF (419), rate limiting (429), registrasi (404), dan pembaruan Livewire (200). Console bersih, Alpine diinisialisasi sekali pada halaman smoke test, dan fixture serta sesi browser telah dibersihkan. Migrasi hanya dijalankan oleh PHPUnit di database uji. Akun dummy sudah dihapus.
+- M4.6 meluluskan validasi Composer, audit dependensi Composer/npm, build Vite, lint, Pint, lima tes PHPUnit (50 asersi), dan satu uji isolasi tambahan (5 asersi). Build menampilkan peringatan fallback font `fontaine` opsional.
+- Pada M4.6, Playwright CLI 0.1.22 di Chrome desktop dan mobile memverifikasi login/logout, CSRF (419), rate limiting (429), registrasi (404), dan pembaruan Livewire (200). Console bersih, Alpine diinisialisasi sekali pada halaman smoke test, serta fixture dan sesi browser dibersihkan.
+- Pada M5.4.1, PHPUnit lulus 8 tes dan 179 asersi, termasuk CHECK, UNIQUE, 13 FK dan indeks pendukung. Rollback dan penerapan ulang seluruh sepuluh migrasi terverifikasi hanya di `properti_balangan_test`. Lint PHP dan Pint lulus. [Bukti verifikasi skema](IMPLEMENTATION_PLAN.md#verifikasi-m541).
 
 ### Lanjutan yang masih terbuka
 
-- Untuk mengulang verifikasi, jalankan `npm.cmd run build` dan `php vendor/phpunit/phpunit/phpunit --colors=never` dari root dengan MariaDB XAMPP aktif. PHPUnit memakai database uji lokal dan pengujian autentikasi menyegarkan skema uji. Simpan hanya data dummy di database uji.
-- Role admin/pemilik, akun nonaktif, pembuatan akun pemilik oleh admin, Policies, dan modul bisnis belum diimplementasikan. BB01–BB02 baru terverifikasi sebagian melalui autentikasi umum dan penutupan registrasi. Kasus Black Box penelitian lengkap menunggu fitur dan pembatasan akses terkait.
-- A01–A06 sudah ditetapkan pada M5.2. Validasi sumber resmi wilayah Balangan sebelum seed. Baseline visual halaman bisnis menunggu gambar referensi dan persetujuan di [DESIGN.md](../DESIGN.md). Lanjutkan sesuai gerbang dan izin di [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
+- Untuk mengulang verifikasi, jalankan `npm.cmd run build` dan `php vendor/phpunit/phpunit/phpunit --colors=never` dari root dengan MariaDB XAMPP aktif. Tes autentikasi dan skema menyegarkan `properti_balangan_test`. Simpan hanya data dummy di database uji.
+- Migrasi role berhenti jika `users` sudah berisi akun. Database yang sudah berisi akun memerlukan pemetaan role yang disetujui sebelum penerapan. Seeder wilayah menunggu verifikasi resmi Wonorejo dan Sumber Rejeki serta izin pelaksanaan.
+- Penegakan role admin/pemilik, pemeriksaan akun nonaktif, pengelolaan akun oleh admin, Policies, dan modul bisnis menunggu implementasi. BB01–BB02 baru terverifikasi sebagian melalui login umum dan penutupan registrasi. Baseline visual halaman bisnis menunggu gambar referensi dan persetujuan di [DESIGN.md](../DESIGN.md). [Roadmap](IMPLEMENTATION_PLAN.md).
 
 ## Konteks penelitian
 Judul: Rancang Bangun Sistem Informasi Promosi dan Pencarian Properti Sewaan Berbasis Web di Kabupaten Balangan. Skripsi S1 SI, satu pengembang. Objek rumah, kos, tanah dan ruko di Balangan. Studi pendahuluan tujuh pemilik dan observasi: promosi Facebook, WhatsApp dan kenalan; informasi harga/lokasi/fasilitas/ketersediaan kadang tidak lengkap atau mutakhir; calon penyewa sering bertanya ulang; beberapa pemilik membutuhkan bantuan promosi. Jangan generalisasi ke seluruh pemilik Balangan.
