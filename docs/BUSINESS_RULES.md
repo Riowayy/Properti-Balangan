@@ -21,7 +21,7 @@ BR10. maryUI dan MariaDB disetujui. Black Box Testing tetap; Waterfall sementara
 | A03 | Pengajuan dan publikasi memerlukan 1–5 foto JPG/JPEG/PNG/WebP. Maksimal 2 MB per foto saat unggah, urutan pertama menjadi foto utama, dan server mengompresi gambar secara otomatis. Draf baru boleh disimpan sebelum memiliki foto. |
 | A04 | Admin mencatat persetujuan publikasi penawaran dan persetujuan penggunaan kontak WhatsApp sebelum publikasi. Keduanya dicatat per penawaran dengan waktu dan catatan sumber. Persetujuan WhatsApp mengikuti nomor yang disetujui. Jika salah satu persetujuan dicabut atau nomor berubah, penawaran disembunyikan sampai persetujuan yang berlaku tersedia. Perubahan nomor publik dilakukan melalui admin setelah konfirmasi pemilik. |
 | A05 | Status publikasi adalah `draft`, `pending`, `revision_required`, dan `published`. Status ketersediaan adalah `available` dan `rented`. Semua perubahan penawaran yang diajukan pemilik memerlukan review admin. Penawaran tersembunyi sejak diajukan dan sepanjang pemeriksaan atau revisi. |
-| A06 | Admin dan pemilik memakai satu halaman login. Admin membuat akun, membantu reset kata sandi, dan menonaktifkan akun. Admin dapat melakukan soft delete penawaran. Hard delete penawaran melalui UI ditiadakan. |
+| A06 | Admin dan pemilik memakai satu halaman login. Admin membuat akun, membantu reset kata sandi, dan menonaktifkan akun. Kata sandi baru minimal 6 karakter tanpa syarat huruf kapital, huruf kecil, angka, atau simbol, serta wajib dikonfirmasi. Admin dapat melakukan soft delete penawaran. Hard delete penawaran melalui UI ditiadakan. |
 
 ## Transisi status
 

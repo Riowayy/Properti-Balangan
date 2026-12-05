@@ -54,20 +54,15 @@ class CreateAdmin extends Command
 
         $password = $this->askPassword('Kata sandi admin');
 
-        if (strlen($password) > 72 || str_contains($password, "\0")) {
-            $this->error('Kata sandi maksimal 72 byte dan tidak boleh memuat karakter NUL.');
-
-            return self::FAILURE;
-        }
-
         $passwordInput = Validator::make([
             'password' => $password,
             'password_confirmation' => $this->askPassword('Ulangi kata sandi admin'),
         ], [
-            'password' => ['bail', 'required', 'confirmed', Password::min(12)->mixedCase()->numbers()->symbols()],
+            'password' => ['bail', 'required', 'confirmed', Password::defaults()],
         ], [
             'password.required' => 'Kata sandi wajib diisi.',
             'password.confirmed' => 'Konfirmasi kata sandi tidak cocok.',
+            'password.min' => 'Kata sandi minimal :min karakter.',
         ], ['password' => 'kata sandi']);
 
         if ($passwordInput->fails()) {

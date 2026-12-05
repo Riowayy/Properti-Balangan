@@ -43,7 +43,9 @@ Setelah migrasi pengguna diterapkan, pastikan koneksi Artisan mengarah ke databa
 php artisan admin:create
 ```
 
-Masukkan nama (maksimal 150 karakter) dan email unik. Spasi di tepi nama dan email dibuang, lalu email disimpan dalam huruf kecil. Masukkan dan ulangi kata sandi pada prompt tersembunyi. Kata sandi minimal 12 karakter dan maksimal 72 byte, dengan huruf besar, huruf kecil, angka, serta simbol. Perintah menyimpan hash dan menetapkan role `admin` serta status aktif. Jika input ditolak, perbaiki input lalu jalankan ulang perintah.
+Masukkan nama (maksimal 150 karakter) dan email unik. Spasi di tepi nama dan email dibuang, lalu email disimpan dalam huruf kecil. Masukkan dan ulangi kata sandi pada prompt tersembunyi. Kata sandi minimal 6 karakter tanpa syarat huruf kapital, huruf kecil, angka, atau simbol. Batas bcrypt adalah 72 byte dan karakter NUL ditolak. Perintah menyimpan hash dan menetapkan role `admin` serta status aktif. Jika input ditolak, perbaiki input lalu jalankan ulang perintah.
+
+Pembuatan akun admin dan modul pengelolaan akun berikutnya menggunakan aturan bersama `Password::defaults()` dari `AppServiceProvider` untuk kata sandi baru. Sertakan validasi `required` dan `confirmed` saat membuat atau mereset kata sandi, lalu simpan hash. Fortify membatasi login hingga lima percobaan per menit per kombinasi email dan IP.
 
 ## Media
 Validasi unggahan sebelum kompresi dan penyimpanan. Batasnya 1–5 foto saat pengajuan/publikasi dan maksimal 2 MB (2048 KiB) per foto. Verifikasi isi dan ekstensi JPG/JPEG/PNG/WebP. Usulan teknis memakai GD untuk kompresi server otomatis sambil menjaga rasio gambar dan urutan awal. Foto pertama menjadi utama. Jika kompresi gagal, batalkan perubahan berkas dan transisi status.

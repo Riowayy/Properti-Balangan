@@ -5,7 +5,6 @@ namespace Tests\Feature;
 use App\Enums\UserRole;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
 use Tests\Concerns\RefreshesIsolatedMariaDb;
 use Tests\TestCase;
 
@@ -15,7 +14,7 @@ class CreateAdminCommandTest extends TestCase
 
     public function test_it_creates_an_active_admin_with_a_normalized_email_and_hashed_password(): void
     {
-        $password = ' '.Str::random(20).'Aa9! ';
+        $password = str_repeat('a', 6);
 
         $this->artisan('admin:create')
             ->expectsQuestion('Nama admin', '  Admin uji  ')
@@ -33,7 +32,7 @@ class CreateAdminCommandTest extends TestCase
         $this->assertTrue($admin->is_active);
         $this->assertNotSame($password, $admin->password);
         $this->assertTrue(Hash::check($password, $admin->password));
-        $this->assertFalse(Hash::check(trim($password), $admin->password));
+        $this->assertFalse(Hash::check($password.'a', $admin->password));
         $this->assertTrue($admin->can('access-admin'));
 
         $this->post('/login', ['email' => $admin->email, 'password' => $password])
@@ -73,20 +72,18 @@ class CreateAdminCommandTest extends TestCase
         $this->assertSame($owner->getAttributes(), $owner->fresh()->getAttributes());
     }
 
-    public function test_it_rejects_weak_passwords_and_mismatched_confirmation(): void
+    public function test_it_rejects_passwords_shorter_than_six_characters_and_mismatched_confirmation(): void
     {
-        $strong = Str::random(20).'Aa9!';
-
         foreach ([
-            ['short', 'short'],
-            [str_repeat('a', 20), str_repeat('a', 20)],
-            [$strong, $strong.'x'],
-        ] as [$password, $confirmation]) {
+            ['abcde', 'abcde', 'Kata sandi minimal 6 karakter.'],
+            ['abcdef', 'abcdefg', 'Konfirmasi kata sandi tidak cocok.'],
+        ] as [$password, $confirmation, $message]) {
             $this->artisan('admin:create')
                 ->expectsQuestion('Nama admin', 'Admin uji')
                 ->expectsQuestion('Email admin', 'admin@example.test')
                 ->expectsQuestion('Kata sandi admin', $password)
                 ->expectsQuestion('Ulangi kata sandi admin', $confirmation)
+                ->expectsOutput($message)
                 ->assertFailed();
         }
 
@@ -95,12 +92,13 @@ class CreateAdminCommandTest extends TestCase
 
     public function test_it_rejects_passwords_over_the_bcrypt_byte_limit(): void
     {
-        $password = str_repeat('é', 35).'Aa9!';
+        $password = str_repeat('é', 37);
 
         $this->artisan('admin:create')
             ->expectsQuestion('Nama admin', 'Admin uji')
             ->expectsQuestion('Email admin', 'admin@example.test')
             ->expectsQuestion('Kata sandi admin', $password)
+            ->expectsQuestion('Ulangi kata sandi admin', $password)
             ->expectsOutput('Kata sandi maksimal 72 byte dan tidak boleh memuat karakter NUL.')
             ->assertFailed();
 
