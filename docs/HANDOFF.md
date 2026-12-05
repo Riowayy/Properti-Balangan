@@ -2,7 +2,7 @@
 
 ## Status per 5 Desember 2026
 
-Baseline aplikasi mencakup P01, P02, dan P03. [P01 beranda](../DESIGN.md#p01--beranda) ada di `/`, [P02 katalog publik](../DESIGN.md#p02--katalog-properti) di `/katalog`, dan [P03 detail properti](../DESIGN.md#p03--detail-properti) di `/katalog/{id}`. Ketiganya berbagi navbar, footer, dan preferensi tema terang atau Neutral Dark. Form P01 meneruskan kata kunci, kategori, kecamatan, dan periode ke P02. Enam kartu P01 tetap berupa contoh tampilan; P02 dan P03 membaca penawaran dari database.
+Baseline kode aplikasi pada awal handoff adalah `8721a23` di `main`. Cakupan UI kini mencakup P01, P02, P03, dan P04. [P01 beranda](../DESIGN.md#p01--beranda) ada di `/`, [P02 katalog publik](../DESIGN.md#p02--katalog-properti) di `/katalog`, [P03 detail properti](../DESIGN.md#p03--detail-properti) di `/katalog/{id}`, dan [P04 Tentang Kami](../DESIGN.md#p04--tentang-kami) di `/tentang-kami`. Halaman berbagi navbar, footer, serta tema terang atau Neutral Dark. Form P01 meneruskan kata kunci, kategori, kecamatan, dan periode ke P02. Enam kartu P01 tetap berupa contoh tampilan; P02 dan P03 membaca penawaran dari database.
 
 [Audit M5.6](IMPLEMENTATION_PLAN.md#audit-final-fondasi-m56) mengonfirmasi gerbang M4, isolasi database, RBAC, model, relasi, Policies, dan `admin:create`. Pengguna sudah memverifikasi login admin pengembangan.
 
@@ -29,7 +29,8 @@ Baseline aplikasi mencakup P01, P02, dan P03. [P01 beranda](../DESIGN.md#p01--be
 | M5.7.2 | Beranda P01 berbasis referensi dengan enam kartu ilustrasi dan komposisi responsif. | `adb0c79` |
 | P01 V1.1–V1.2 | Choices satu pilihan, toggle kategori, preferensi tema persisten, dan Neutral Dark dengan Brown Accent. | `18a9c35`, `99b9fe9` |
 | M5.7.3 | P02 dengan lokasi bertingkat, filter fasilitas dan harga, pengurutan per periode, pagination sembilan penawaran, detail dasar, foto privat, dan pengalihan WhatsApp. | `48b6a12` |
-| M5.7.4 | P03 detail properti responsif dengan breadcrumb/filter kembali, galeri hingga lima foto, modal, detail penawaran, pemilik, dan WhatsApp. | Verifikasi fitur dan browser tercatat di bawah. |
+| M5.7.4 | P03 detail properti responsif dengan breadcrumb/filter kembali, galeri hingga lima foto, modal, detail penawaran, pemilik, dan WhatsApp. | `8721a23` |
+| M5.7.5 | P04 Tentang Kami berdasarkan referensi; kategori dan delapan kecamatan menuju filter katalog. | Implementasi lokal |
 
 ### Lingkungan dan bukti verifikasi
 
@@ -50,6 +51,7 @@ Baseline aplikasi mencakup P01, P02, dan P03. [P01 beranda](../DESIGN.md#p01--be
 - Untuk mengulang verifikasi, jalankan `npm.cmd run build` dan `php vendor/phpunit/phpunit/phpunit --colors=never` dari root dengan MariaDB XAMPP aktif. Gunakan `properti_balangan_test` untuk percobaan dengan penawaran uji.
 - Rute privat memakai `auth:web` dan Gate role yang sesuai. Pekerjaan yang masih terbuka mencakup pengelolaan akun oleh admin, pencabutan serentak sesi saat penonaktifan, serta pengajuan, review, dan pembaruan penawaran. Saat membuat form privat, gunakan desa/kelurahan aktif sebagai pilihan baru dan pertahankan referensi historis Wonorejo. [Roadmap](IMPLEMENTATION_PLAN.md).
 - P01, P02, dan P03 memiliki baseline visual. Alur pengajuan, review, pembaruan penawaran, dan pengelolaan akun tetap terbuka sesuai roadmap. Catat Black Box penelitian dari eksekusi aktual setelah alur terkait tersedia. [Baseline visual](../DESIGN.md) · [Rencana tes](TEST_PLAN.md).
+- P04 Tentang Kami tersedia pada `/tentang-kami`; halaman memakai aset lokal Tugu Paringin dan tautan filter kategori/wilayah. [Baseline P04](../DESIGN.md#p04--tentang-kami).
 
 ## Konteks penelitian
 Judul: Rancang Bangun Sistem Informasi Promosi dan Pencarian Properti Sewaan Berbasis Web di Kabupaten Balangan. Skripsi S1 SI, satu pengembang. Objek rumah, kos, tanah dan ruko di Balangan. Studi pendahuluan tujuh pemilik dan observasi: promosi Facebook, WhatsApp dan kenalan; informasi harga/lokasi/fasilitas/ketersediaan kadang tidak lengkap atau mutakhir; calon penyewa sering bertanya ulang; beberapa pemilik membutuhkan bantuan promosi. Jangan generalisasi ke seluruh pemilik Balangan.

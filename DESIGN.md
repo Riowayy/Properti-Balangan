@@ -63,6 +63,20 @@ Baseline M5.7.4 memakai [referensi P03](docs/design/P03-%20Detail-Properti.png),
 |---|---|
 | Breadcrumb | Beranda, katalog dengan filter asal, kategori, dan judul properti. Breadcrumb maryUI menyederhanakan jalur pada layar sempit. |
 | Galeri | Foto pertama tampil besar, foto lainnya menjadi thumbnail, dan maksimal lima foto dapat dipilih. Tombol navigasi dan modal pembesar menyinkronkan foto aktif; modal mendukung Escape dan tombol panah. |
-| Informasi | Harga dan periode sewa serta WhatsApp pemilik ditempatkan pada panel ringkas. Deskripsi, ketentuan pembayaran bila ada, fasilitas, alamat, dan nama pemilik memakai data penawaran. |
-| Batas tampilan | Tidak menampilkan wishlist, status verifikasi, peta, atau atribut yang tidak tersimpan pada skema. Foto dan kontak mengikuti scope publik yang sama dengan katalog. |
-| Seluler | Galeri dan thumbnail dapat dipakai dengan sentuhan. Ringkasan harga dan kontak mengikuti galeri; semua panel tersusun satu kolom tanpa overflow. |
+| Informasi | Harga dan periode sewa serta WhatsApp pemilik ditempatkan pada panel ringkas. Tombol kontak memakai logo WhatsApp SVG lokal dan mempertahankan rute kontak yang ada. Deskripsi, ketentuan pembayaran bila ada, fasilitas, alamat, dan nama pemilik memakai data penawaran. |
+| Lokasi V1.1 | Kartu Lokasi Properti berada di bawah Informasi Pemilik. Jika atribut koordinat valid tersedia, tampilkan preview Google Maps satelit dan tautan peta pada koordinat tersebut. Tanpa koordinat, tampilkan fallback tanpa pin/peta berpenanda, alamat dan lokasi administratif, serta tautan pencarian Google Maps berbasis alamat. |
+| Batas tampilan | Tidak menampilkan wishlist, status verifikasi, atau atribut yang tidak tersimpan pada skema. Foto, kontak, dan detail lokasi tetap berada pada halaman detail yang hanya dapat diakses melalui scope publik yang sama dengan katalog. |
+| Seluler | Galeri dan thumbnail dapat dipakai dengan sentuhan. Ringkasan harga dan kontak mengikuti galeri; kartu pemilik dan lokasi mengikuti informasi alamat. Semua panel tersusun satu kolom tanpa overflow. |
+
+## P04 — Tentang Kami
+
+P04 mengikuti [referensi Tentang Kami](docs/design/p04-tentang-kami.png), berbagi navbar, footer, Plus Jakarta Sans, Heroicons, dan token tema P01 V1.2.
+
+| Area | Baseline P04 |
+|---|---|
+| Navigasi | Breadcrumb Beranda › Tentang Kami. Item navbar Tentang Kami membuka `/tentang-kami` dan ditandai aktif; navbar, toggle tema, aksi pencarian, dan footer tetap dari layout publik bersama. |
+| Hero | Foto arsitektur lokal sebagai bidang lebar, overlay terang/gelap, label Tentang Kami, judul Properti Balangan, dan deskripsi faktual platform. |
+| Tujuan dan manfaat | Dua panel menjelaskan fungsi promosi/pencarian, manfaat bagi calon penyewa dan pemilik, serta informasi yang terstruktur. Tidak memuat klaim statistik, legalitas, atau verifikasi. |
+| Layanan | Empat tautan kartu Rumah, Kos, Tanah, dan Ruko menuju filter kategori katalog. |
+| Cakupan wilayah | Cutout transparan lokal yang dibersihkan dari pola latar `public/images/tugu-paringin.png`, serta delapan kecamatan; setiap nama membuka katalog dengan filter kecamatan terkait. Sumber asli tetap dipertahankan. |
+| Seluler | Panel tujuan/manfaat menjadi satu kolom, kategori dua kolom, foto cakupan berada di atas daftar wilayah, dan tautan dapat digunakan dengan sentuhan tanpa overflow. |

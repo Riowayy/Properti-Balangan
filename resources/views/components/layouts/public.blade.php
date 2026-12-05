@@ -6,12 +6,14 @@
     $navigation = [
         'Beranda' => $homeSection('beranda'),
         'Katalog' => route('catalog.index'),
-        'Tentang Kami' => $homeSection('tentang'),
+        'Tentang Kami' => route('about'),
         'Panduan' => $homeSection('panduan'),
         'Wilayah' => $homeSection('wilayah'),
     ];
-    $active = $isHome ? 'Beranda' : 'Katalog';
-    $searchLink = request()->routeIs('catalog.show') ? route('catalog.index').'#cari' : '#cari';
+    $active = $isHome ? 'Beranda' : (request()->routeIs('about') ? 'Tentang Kami' : 'Katalog');
+    $searchLink = request()->routeIs('home', 'catalog.index')
+        ? '#cari'
+        : route('catalog.index', request()->routeIs('catalog.show') ? request()->query() : []).'#cari';
 @endphp
 
 <!doctype html>
@@ -84,7 +86,7 @@
                     <h2 id="footer-navigasi">Navigasi</h2>
                     <a href="{{ $homeSection('beranda') }}">Beranda</a>
                     <a href="{{ route('catalog.index') }}">Katalog</a>
-                    <a href="{{ $homeSection('tentang') }}">Tentang Kami</a>
+                    <a href="{{ route('about') }}">Tentang Kami</a>
                 </section>
                 <section id="panduan" aria-labelledby="footer-panduan">
                     <h2 id="footer-panduan">Panduan</h2>

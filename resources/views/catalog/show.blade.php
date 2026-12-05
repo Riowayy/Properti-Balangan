@@ -7,6 +7,15 @@
         ])->all();
         $catalogUrl = route('catalog.index', request()->query());
         $location = $property->village->name.', '.$property->village->district->name.', Balangan';
+        $latitude = $property->getAttribute('latitude');
+        $longitude = $property->getAttribute('longitude');
+        $hasCoordinates = is_numeric($latitude) && is_numeric($longitude)
+            && $latitude >= -90 && $latitude <= 90 && $longitude >= -180 && $longitude <= 180;
+        $mapsQuery = $hasCoordinates ? $latitude.','.$longitude : $property->address.', '.$location;
+        $mapsUrl = 'https://www.google.com/maps/search/?api=1&query='.rawurlencode($mapsQuery);
+        $mapEmbedUrl = $hasCoordinates
+            ? 'https://maps.google.com/maps?ll='.rawurlencode($latitude.','.$longitude).'&z=16&t=k&output=embed'
+            : null;
         $period = $property->rental_period === \App\Enums\RentalPeriod::Monthly ? 'bulan' : 'tahun';
         $facilityIcons = [
             'Garasi' => 'o-home-modern', 'Wi-Fi' => 'o-wifi', 'Dapur' => 'o-fire',
@@ -109,7 +118,10 @@
                     <p class="catalog-detail-location"><x-icon name="o-map-pin" aria-hidden="true" /> {{ $location }}</p>
                     <p class="catalog-detail-price">Rp{{ number_format($property->rental_price, 0, ',', '.') }} <span>/ {{ $period }}</span></p>
                     <div class="catalog-detail-period"><x-icon name="o-calendar-days" aria-hidden="true" /><span>Periode sewa</span><strong>{{ $property->rental_period === \App\Enums\RentalPeriod::Monthly ? 'Bulanan' : 'Tahunan' }}</strong></div>
-                    <x-button label="Hubungi via WhatsApp" :link="route('catalog.contact', $property)" no-wire-navigate class="home-primary catalog-detail-contact" icon="o-chat-bubble-oval-left" />
+                    <x-button :link="route('catalog.contact', $property)" no-wire-navigate class="home-primary catalog-detail-contact">
+                        <img src="{{ asset('images/whatsapp.svg') }}" alt="" width="22" height="22" aria-hidden="true">
+                        <span>Hubungi via WhatsApp</span>
+                    </x-button>
                     <p class="catalog-detail-contact-note">Hubungi pemilik untuk menanyakan ketersediaan dan kesepakatan sewa.</p>
                 </section>
 
@@ -120,6 +132,21 @@
                         <div><strong>{{ $property->owner->name }}</strong><p>Pemilik properti</p></div>
                     </div>
                     <p class="catalog-owner-note">Gunakan WhatsApp untuk bertanya langsung kepada pemilik mengenai penawaran ini.</p>
+                </section>
+
+                <section class="catalog-detail-card catalog-detail-map">
+                    <h2><x-icon name="o-map-pin" aria-hidden="true" /> Lokasi Properti</h2>
+                    @if ($mapEmbedUrl)
+                        <iframe src="{{ $mapEmbedUrl }}" title="Peta satelit lokasi properti" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                    @else
+                        <div class="catalog-map-fallback" role="img" aria-label="Preview peta belum tersedia karena koordinat properti belum dicatat">
+                            <x-icon name="o-map" aria-hidden="true" />
+                            <span>Preview satelit belum tersedia</span>
+                        </div>
+                    @endif
+                    <p>{{ $property->address }}</p>
+                    <p class="catalog-detail-muted">{{ $location }}</p>
+                    <x-button label="Buka di Google Maps" :link="$mapsUrl" target="_blank" rel="noopener noreferrer" class="catalog-map-link" icon-right="o-arrow-top-right-on-square" />
                 </section>
             </aside>
         </div>
