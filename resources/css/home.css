@@ -20,21 +20,33 @@
 }
 
 html[data-theme='dark'] .home-page {
-    --home-paper: #221a16;
-    --home-surface: #2e231e;
-    --home-ink: #faede1;
-    --home-brown: #8a543e;
-    --home-brown-hover: #a1684e;
-    --home-header: #2a201b;
-    --home-brand: #493126;
-    --home-tint: #463128;
-    --home-hover: #51382c;
-    --home-line: #534036;
-    --home-control-line: #ad8873;
-    --home-link: #f4b794;
-    --home-muted: #dec6b6;
-    --home-icon: #ebba9a;
+    --home-paper: #18181b;
+    --home-header: #202023;
+    --home-surface: #27272a;
+    --home-line: #3f3f46;
+    --home-ink: #e4e4e7;
+    --home-muted: #a1a1aa;
+    --home-brown: #795548;
+    --home-accent: #c9a58b;
+    --home-brown-hover: #886355;
+    --home-brown-pressed: #65463c;
+    --home-brand: var(--home-surface);
+    --home-tint: var(--home-header);
+    --home-hover: #303035;
+    --home-pressed: #36363c;
+    --home-control-line: #888891;
+    --home-link: var(--home-accent);
+    --home-icon: var(--home-accent);
+    --color-base-100: var(--home-surface);
+    --color-base-200: var(--home-hover);
+    --color-base-300: var(--home-line);
+    --color-base-content: var(--home-ink);
+    --color-primary: var(--home-brown);
+    --color-primary-content: #fff;
 }
+
+html[data-theme='dark'] .home-page :focus-visible { outline-color: var(--home-accent); }
+html[data-theme='dark'] .home-skip { background: var(--home-accent); color: var(--home-paper); }
 
 .home-page [x-cloak] { display: none !important; }
 .home-page :is(button, summary) { cursor: pointer; }
@@ -119,6 +131,12 @@ html[data-theme='dark'] .home-page {
 
 .home-page .home-primary:hover { --btn-bg: var(--home-brown-hover); --btn-border: var(--home-brown-hover); }
 .home-page .home-primary:focus-visible { outline-color: var(--home-icon); }
+html[data-theme='dark'] .home-page .home-primary { --btn-border: var(--home-accent); }
+html[data-theme='dark'] .home-primary:active { --btn-bg: var(--home-brown-pressed); }
+html[data-theme='dark'] :is(.home-desktop-nav, .home-mobile-nav) a[aria-current] { text-decoration: underline var(--home-accent); text-underline-offset: .22em; }
+html[data-theme='dark'] :is(.home-desktop-nav, .home-mobile-nav) a[aria-current]:hover { background: var(--home-brown-hover); }
+html[data-theme='dark'] :is(.home-desktop-nav, .home-mobile-nav) a[aria-current]:active { background: var(--home-brown-pressed); }
+
 .home-page :is(.home-account, .home-theme) {
     height: auto;
     min-height: 2.75rem;
@@ -132,6 +150,8 @@ html[data-theme='dark'] .home-page {
 }
 
 .home-page :is(.home-account, .home-theme):hover { background: var(--home-hover); }
+html[data-theme='dark'] .home-mobile-nav summary:hover { background: var(--home-hover); }
+html[data-theme='dark'] .home-page :is(.home-account, .home-theme, .home-mobile-nav summary):active { background: var(--home-pressed); }
 .home-theme:has(input:focus-visible) { outline: 2px solid var(--home-icon); outline-offset: 2px; }
 .home-theme svg { width: 1.25rem; height: 1.25rem; }
 .home-mobile-nav { display: none; }
@@ -166,9 +186,16 @@ html[data-theme='dark'] .home-page {
         linear-gradient(90deg, #f3d7ba 0%, #fbf1e7 18%, #fbf1e7f5 29%, #fbf1e7cf 36%, #faf1e76b 47%, transparent 65%);
 }
 
-html[data-theme='dark'] .home-hero { background: #281d18; }
+html[data-theme='dark'] .home-hero { background: var(--home-paper); }
 html[data-theme='dark'] .home-hero::after {
-    background: linear-gradient(90deg, #211812 0%, #2b1e16 22%, #2b1e16ef 34%, #2b1e167d 51%, #2b1e1626 70%, transparent);
+    --hero-gutter: max(1.25rem, calc((100% - 75rem) / 2));
+    background: linear-gradient(
+        90deg,
+        #18181b,
+        #18181bf2 calc(var(--hero-gutter) + 18rem),
+        #18181bc9 calc(var(--hero-gutter) + 28rem),
+        transparent calc(var(--hero-gutter) + 43rem)
+    );
 }
 
 .home-hero-content { padding-block: 1.7rem 2.1rem; }
@@ -184,8 +211,8 @@ html[data-theme='dark'] .home-hero::after {
 }
 
 html[data-theme='dark'] .home-hero-label {
-    --home-hero-label-ink: #f7d1b8;
-    --home-hero-label-bg: #4c3225;
+    --home-hero-label-ink: var(--home-accent);
+    --home-hero-label-bg: var(--home-surface);
 }
 
 .home-hero h1 {
@@ -295,6 +322,13 @@ html[data-theme='dark'] .home-hero-label {
 .home-choice-options > [aria-selected='true'] { font-weight: 800; }
 .home-page .home-search-submit { justify-self: stretch; border-radius: .45rem; }
 
+html[data-theme='dark'] .home-search { box-shadow: 0 2px 8px #0004; }
+html[data-theme='dark'] .home-choice-trigger { box-shadow: 0 1px 4px #0004; }
+html[data-theme='dark'] .home-choice-options { box-shadow: 0 5px 14px #0008; }
+html[data-theme='dark'] .home-choice-trigger:hover { background: var(--home-hover); }
+html[data-theme='dark'] .home-choice-trigger:active,
+html[data-theme='dark'] .home-choice-options > [role='option']:is(:active, [aria-selected='true']) { background: var(--home-pressed); }
+
 .home-section { margin-top: 1.75rem; }
 .home-listings { margin-top: 1.05rem; }
 .home-section-heading {
@@ -376,6 +410,9 @@ html[data-theme='dark'] .home-hero-label {
 
 .home-category:hover { border-color: var(--home-control-line); background: var(--home-hover); }
 .home-category[aria-pressed='true'] { border-color: var(--home-icon); background: var(--home-hover); box-shadow: inset 0 0 0 1px var(--home-icon); }
+html[data-theme='dark'] .home-category { box-shadow: none; }
+html[data-theme='dark'] .home-category:is(:active, [aria-pressed='true']) { background: var(--home-pressed); }
+html[data-theme='dark'] .home-card { box-shadow: 0 1px 4px #0004; }
 .home-preview-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .9rem; }
 .home-card { display: flex; flex-direction: column; overflow: hidden; }
 .home-card-media { position: relative; flex: none; aspect-ratio: 1.77; }
@@ -391,6 +428,8 @@ html[data-theme='dark'] .home-hero-label {
     font-size: .65rem;
     font-weight: 700;
 }
+
+html[data-theme='dark'] .home-card-media span { background: var(--home-paper); color: var(--home-accent); }
 
 .home-card-content { display: flex; flex: 1; flex-direction: column; padding: .42rem; }
 .home-card h3 { font-size: .71rem; font-weight: 800; }
@@ -422,6 +461,13 @@ html[data-theme='dark'] .home-hero-label {
 
 .home-page .home-detail svg { width: .8rem; height: .8rem; }
 .home-page .home-detail:hover { --btn-bg: #deb08a; --btn-border: #deb08a; }
+html[data-theme='dark'] .home-detail {
+    --btn-bg: var(--home-surface);
+    --btn-fg: var(--home-accent);
+    --btn-border: var(--home-control-line);
+}
+html[data-theme='dark'] .home-detail:hover { --btn-bg: var(--home-hover); --btn-border: var(--home-accent); }
+html[data-theme='dark'] .home-detail:active { --btn-bg: var(--home-pressed); }
 
 .home-empty {
     display: grid;
@@ -460,6 +506,10 @@ html[data-theme='dark'] .home-hero-label {
     height: auto;
     color: #b986665c;
 }
+
+html[data-theme='dark'] .home-footer { background: var(--home-header); color: var(--home-ink); }
+html[data-theme='dark'] .home-footer p { color: var(--home-muted); }
+html[data-theme='dark'] .home-footer-decoration { color: #3f3f465c; }
 
 .home-preview-dialog .modal-box { border-radius: .9rem; background: var(--home-surface); }
 .home-preview-dialog h2 { margin-bottom: .8rem; padding-right: 2rem; font-size: 1.42rem; font-weight: 800; }
@@ -505,6 +555,7 @@ html[data-theme='dark'] .home-hero-label {
         background: var(--home-surface);
         box-shadow: 0 3px 12px #422a1924;
     }
+    html[data-theme='dark'] .home-mobile-nav nav { box-shadow: 0 3px 12px #0007; }
     .home-mobile-nav nav a { min-height: 2.75rem; }
 }
 
@@ -518,8 +569,8 @@ html[data-theme='dark'] .home-hero-label {
             linear-gradient(180deg, #fbf1e7 0%, transparent 75%);
     }
     html[data-theme='dark'] .home-hero::after {
-        background: linear-gradient(90deg, #251a14fc, #251a14ed 61%, #251a1480),
-            linear-gradient(180deg, #251a14 0%, transparent 75%);
+        background: linear-gradient(180deg, #18181bf5 0%, #18181bd1 58%, #18181b40 88%, transparent),
+            linear-gradient(90deg, #18181bf2 0%, #18181bd9 46%, #18181b50 85%, transparent);
     }
     .home-hero h1 { max-width: 23rem; }
     .home-hero-content > p:not(.home-hero-label) { max-width: 20rem; }

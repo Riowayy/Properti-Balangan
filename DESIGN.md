@@ -22,3 +22,19 @@ Playwright memverifikasi desktop 1536 px, tablet 810 px, dan seluler 390/320 px.
 - Klik kategori menerapkan pencarian dengan pilihan itu. Klik ulang kategori aktif atau pilih Lihat Semua untuk menghapus filter dan menampilkan keenam contoh. Layout, foto, dan kategori P01 mengikuti baseline awal.
 
 Acuan komponen dan gaya tersedia pada [Choices](https://mary-ui.com/docs/components/choices), [Theme Toggle](https://mary-ui.com/docs/components/theme-toggle), [Customizing](https://mary-ui.com/docs/customizing), dan [demo Orange](https://orange.mary-ui.com/).
+
+### Refinement P01 V1.2 — Neutral Dark dengan Brown Accent
+
+| Peran | Warna |
+|---|---|
+| Latar halaman, navbar dan footer | `#18181B`, `#202023` |
+| Permukaan dropdown, kartu, pencarian dan dialog | `#27272A` |
+| Border struktural | `#3F3F46` |
+| Teks utama dan sekunder | `#E4E4E7`, `#A1A1AA` |
+| Tombol primer dan aksen identitas | `#795548`, `#C9A58B` |
+
+Overlay hero memakai abu-abu netral yang memudar dari area teks ke foto. Foto kartu dan hero memakai aset asli dengan warna alami. Hover dan pressed memakai tingkat abu-abu yang konsisten. Aksen dipakai pada tautan, ikon, fokus, dan penanda pilihan. Border kontrol memakai `#888891` agar terbaca pada permukaan netral.
+
+Token hanya diterapkan pada P01 dalam tema gelap. Tema terang, susunan responsif, aset, dan perilaku V1.1 menjadi baseline pembanding. [Tema daisyUI](https://daisyui.com/docs/themes/) · [Theme Toggle maryUI](https://mary-ui.com/docs/components/theme-toggle) · [WCAG 2.2 — kontras teks](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · [WCAG 2.2 — kontras kontrol](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
+
+Playwright mengonfirmasi warna dan tata letak tema terang cocok dengan V1.1 pada 1536 dan 390 px. Pada tema gelap, kontras minimum di area teks hero adalah 9,18:1 pada ukuran yang diuji (1536/768/390/320 px). Kontras teks tombol primer 6,55:1 saat diam, 5,30:1 saat hover, dan 8,42:1 saat ditekan. Label dropdown saat ditekan mencapai 4,68:1, border dropdown 4,24:1, dan penanda pilihan 5,28:1 terhadap permukaannya.
