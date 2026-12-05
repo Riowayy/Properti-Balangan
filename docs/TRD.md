@@ -13,6 +13,10 @@ Acuan paket [Fortify](https://laravel.com/docs/13.x/fortify), [Livewire 4](https
 ## Database dan lingkungan
 Gunakan `DB_CONNECTION=mariadb` dengan ekstensi `pdo_mysql`. Jalankan MariaDB via XAMPP dan uji koneksi pada host/port yang dikonfigurasi, charset `utf8mb4`, serta DB proyek dengan akun khusus berhak minimum. Simpan kredensial di `.env` dan gunakan `.env.example` tanpa rahasia. Gunakan DB uji terpisah sebelum reset/migrasi/seed untuk melindungi DB yang sudah ada. Jalankan server lokal Laravel dan Vite bila diperlukan. Tutup proses sementara setelah verifikasi.
 
+Konfigurasi lokal memakai `127.0.0.1:3306` dan kolasi `utf8mb4_unicode_ci`. Akun `properti_balangan_app` hanya memiliki hak baca/tulis data pada `properti_balangan`. Akun `properti_balangan_test` memiliki hak baca/tulis data dan DDL yang diperlukan pengujian pada `properti_balangan_test`. Jalankan migrasi aplikasi dengan akun administratif yang berwenang ketika fase migrasi disetujui.
+
+Isi `.env.testing` dari `.env.testing.example` dengan kredensial dan APP_KEY khusus pengujian. PHPUnit menetapkan target MariaDB lokal, nama database dan akun uji, serta path cache konfigurasi yang terpisah. Untuk perintah Artisan dengan `--env=testing`, pastikan `.env.testing` tersedia dan cache konfigurasi aplikasi telah dibersihkan agar Laravel memuat konfigurasi uji.
+
 ## Keamanan
 Policies memeriksa role aktif dan kepemilikan dari server pada setiap akses privat/action Livewire. Middleware login/role; validasi server; CSRF framework; escaped Blade; query bound; hindari raw HTML dari pengguna; jangan expose ID sensitif atau kontak tanpa izin. Rate-limit login dan endpoint yang relevan. Hash password; session regen saat login. Nonaktifkan debug produksi; public document root. Tidak ada route registrasi admin/owner publik. Role admin tidak boleh dimanipulasi melalui form.
 
