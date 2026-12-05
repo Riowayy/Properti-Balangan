@@ -15,17 +15,17 @@
             ['title' => 'Hubungi pemilik', 'description' => 'Gunakan tombol WhatsApp pada detail untuk bertanya langsung kepada pemilik.', 'icon' => 'o-chat-bubble-left-right'],
         ];
         $ownerSteps = [
-            ['title' => 'Pilih jalur pengajuan', 'description' => 'Gunakan akun pemilik yang dibuat admin, atau hubungi admin untuk meminta bantuan.', 'icon' => 'o-arrow-path'],
-            ['title' => 'Siapkan informasi', 'description' => 'Lengkapi jenis properti, lokasi, alamat, harga, periode, fasilitas, dan foto.', 'icon' => 'o-clipboard-document-list'],
-            ['title' => 'Tinjauan admin', 'description' => 'Admin meninjau kelengkapan dan kesesuaian informasi yang disampaikan.', 'icon' => 'o-clipboard-document-check'],
-            ['title' => 'Terbit dan perbarui', 'description' => 'Setelah disetujui, penawaran dapat ditampilkan. Perubahan yang diajukan pemilik ditinjau kembali.', 'icon' => 'o-arrow-path-rounded-square'],
+            ['title' => 'Pilih jalur pengajuan', 'description' => 'Ajukan dengan akun pemilik atau minta bantuan admin.'],
+            ['title' => 'Siapkan informasi', 'description' => 'Lengkapi jenis properti, lokasi, alamat, harga, periode, fasilitas, dan foto.'],
+            ['title' => 'Tinjauan admin', 'description' => 'Admin meninjau kelengkapan dan kesesuaian informasi yang disampaikan.'],
+            ['title' => 'Terbit dan perbarui', 'description' => 'Penawaran dapat terbit setelah disetujui. Setiap perubahan yang diajukan pemilik ditinjau kembali.'],
         ];
         $requirements = [
-            ['icon' => 'o-check-circle', 'text' => 'Informasi properti jelas, akurat, dan sesuai kondisi yang disampaikan.'],
-            ['icon' => 'o-photo', 'text' => 'Sertakan 1–5 foto JPG, JPEG, PNG, atau WebP; maksimal 2 MB per foto saat diunggah.'],
-            ['icon' => 'o-banknotes', 'text' => 'Cantumkan satu harga rupiah bulat dengan periode bulanan atau tahunan.'],
-            ['icon' => 'o-map-pin', 'text' => 'Pilih kecamatan dan desa/kelurahan di Balangan serta cantumkan alamat lengkap.'],
-            ['icon' => 'o-hand-thumb-up', 'text' => 'Persetujuan publikasi dan penggunaan kontak WhatsApp diperlukan sebelum penayangan.'],
+            ['icon' => 'o-document-text', 'title' => 'Informasi properti', 'text' => 'Cantumkan informasi yang jelas, akurat, dan sesuai dengan kondisi yang disampaikan.'],
+            ['icon' => 'o-photo', 'title' => 'Foto properti', 'text' => 'Sertakan 1–5 foto JPG, JPEG, PNG, atau WebP dengan ukuran maksimal 2 MB per foto saat diunggah.'],
+            ['icon' => 'o-banknotes', 'title' => 'Harga dan periode sewa', 'text' => 'Cantumkan satu harga rupiah bulat dengan periode bulanan atau tahunan.'],
+            ['icon' => 'o-map-pin', 'title' => 'Lokasi dan alamat', 'text' => 'Pilih kecamatan dan desa/kelurahan di Balangan, lalu cantumkan alamat lengkap.'],
+            ['icon' => 'o-clipboard-document-check', 'title' => 'Persetujuan pemilik', 'text' => 'Berikan persetujuan publikasi penawaran dan penggunaan kontak WhatsApp sebelum penayangan.'],
         ];
         $faqs = [
             ['question' => 'Bagaimana cara mencari properti?', 'answer' => 'Buka katalog, lalu gunakan kategori, lokasi, periode, fasilitas, atau rentang harga untuk menyaring penawaran. Buka detail untuk melihat informasi lengkap dan menghubungi pemilik.'],
@@ -74,29 +74,35 @@
                 </ol>
             </section>
 
-            <section class="guide-owner-grid" aria-label="Panduan pengajuan pemilik">
+            <section class="guide-owner-grid" aria-labelledby="guide-owner-title">
                 <div class="guide-owner-panel">
                     <div class="guide-section-heading guide-owner-heading">
-                        <div><h2>Alur pengajuan pemilik</h2></div>
-                        <p>Pemilik dapat mengajukan melalui akun atau meminta bantuan admin.</p>
+                        <h2 id="guide-owner-title">Alur pengajuan pemilik</h2>
                     </div>
                     <div class="guide-paths">
-                        <a class="guide-path" href="{{ route('login') }}">
+                        <x-card class="guide-path" body-class="guide-icon-copy">
                             <x-icon name="o-user-circle" aria-hidden="true" />
-                            <span><strong>Lewat akun pemilik</strong><small>Akun dibuat oleh admin. Masuk dengan akun yang sudah diberikan admin.</small></span>
-                            <x-icon name="o-arrow-up-right" aria-hidden="true" />
-                        </a>
-                        <div class="guide-path guide-path-assistance">
+                            <div>
+                                <h3>Lewat akun pemilik</h3>
+                                <p>Pemilik mengajukan penawaran melalui akun yang dibuat oleh admin.</p>
+                            </div>
+                        </x-card>
+                        <x-card class="guide-path" body-class="guide-icon-copy">
                             <x-icon name="o-chat-bubble-left-right" aria-hidden="true" />
-                            <span><strong>Minta bantuan admin</strong><small>Admin membantu menyampaikan informasi penawaran.</small></span>
-                        </div>
+                            <div>
+                                <h3>Minta bantuan admin</h3>
+                                <p>Admin membantu mengajukan penawaran tanpa perlu membuat akun pemilik.</p>
+                            </div>
+                        </x-card>
                     </div>
-                    <ol class="guide-owner-steps">
+                    <ol class="guide-owner-steps" role="list">
                         @foreach ($ownerSteps as $index => $step)
                             <li>
-                                <span class="guide-owner-step-mark">{{ $index + 1 }}</span>
-                                <x-icon :name="$step['icon']" aria-hidden="true" />
-                                <span><strong>{{ $step['title'] }}</strong><small>{{ $step['description'] }}</small></span>
+                                <span class="guide-owner-step-mark" aria-hidden="true">{{ $index + 1 }}</span>
+                                <div>
+                                    <h3>{{ $step['title'] }}</h3>
+                                    <p>{{ $step['description'] }}</p>
+                                </div>
                             </li>
                         @endforeach
                     </ol>
@@ -109,7 +115,6 @@
                         <x-icon name="o-megaphone" aria-hidden="true" />
                         <h2 id="guide-promo-title">Ingin mempromosikan properti?</h2>
                         <p>Mulai melalui akun pemilik atau minta bantuan admin untuk menyiapkan pengajuan.</p>
-                        <x-button link="{{ route('login') }}" label="Masuk sebagai pemilik" class="guide-login-button" icon-right="o-arrow-right" />
                         @if ($adminWhatsappUrl)
                             <a class="guide-whatsapp-button" href="{{ $adminWhatsappUrl }}" target="_blank" rel="noopener noreferrer">
                                 <img src="{{ asset('images/whatsapp.svg') }}" alt="" width="22" height="22" aria-hidden="true">
@@ -121,7 +126,7 @@
                                 <img src="{{ asset('images/whatsapp.svg') }}" alt="" width="22" height="22" aria-hidden="true">
                                 <span>Hubungi Admin via WhatsApp</span>
                             </button>
-                            <p id="guide-contact-fallback" class="guide-contact-fallback">Nomor WhatsApp admin belum dikonfigurasi. Jika sudah memiliki akun pemilik, pilih Masuk sebagai pemilik.</p>
+                            <p id="guide-contact-fallback" class="guide-contact-fallback">Kontak WhatsApp admin belum tersedia.</p>
                         @endif
                     </div>
                 </aside>
@@ -134,7 +139,13 @@
                 </div>
                 <ul>
                     @foreach ($requirements as $requirement)
-                        <li><x-icon :name="$requirement['icon']" aria-hidden="true" /><span>{{ $requirement['text'] }}</span></li>
+                        <li class="guide-icon-copy">
+                            <x-icon :name="$requirement['icon']" aria-hidden="true" />
+                            <div>
+                                <h3>{{ $requirement['title'] }}</h3>
+                                <p>{{ $requirement['text'] }}</p>
+                            </div>
+                        </li>
                     @endforeach
                 </ul>
                 <p class="guide-review-note">Admin meninjau kelengkapan dan kesesuaian informasi, bukan legalitas atau kondisi fisik properti.</p>
@@ -155,9 +166,14 @@
                 </div>
             </section>
 
-            <section class="guide-cta" aria-label="Mulai mencari properti">
-                <div><x-icon name="o-magnifying-glass" aria-hidden="true" /><h2>Siap mencari properti?</h2></div>
-                <p>Jelajahi rumah, kos, tanah, dan ruko di Kabupaten Balangan.</p>
+            <section class="guide-cta" aria-labelledby="guide-cta-title">
+                <div class="guide-cta-copy">
+                    <x-icon name="o-magnifying-glass" aria-hidden="true" />
+                    <div>
+                        <h2 id="guide-cta-title">Siap mencari properti?</h2>
+                        <p>Jelajahi rumah, kos, tanah, dan ruko di Kabupaten Balangan.</p>
+                    </div>
+                </div>
                 <x-button label="Mulai Cari Properti" icon-right="o-arrow-right" :link="route('catalog.index')" class="guide-cta-button" />
             </section>
         </div>

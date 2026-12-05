@@ -52,9 +52,6 @@
                     <x-theme-toggle class="btn btn-ghost btn-circle home-theme"
                         x-init="$refs.sun.classList.replace('swap-off', 'swap-on'); $refs.moon.classList.replace('swap-on', 'swap-off'); $el.querySelector('input').setAttribute('aria-label', 'Tema gelap')"
                         x-effect="$el.querySelector('input').checked = theme === 'dark'" />
-                    @guest('web')
-                        <x-button icon="o-user-circle" link="{{ route('login') }}" aria-label="Masuk" title="Masuk" class="home-account home-login" />
-                    @endguest
                     <x-button label="Mulai Cari" link="{{ $searchLink }}" class="home-primary home-start" />
                     <details class="home-mobile-nav">
                         <summary aria-label="Menu navigasi"><x-icon name="o-bars-3" class="size-6" aria-hidden="true" /></summary>
@@ -62,9 +59,6 @@
                             @foreach ($navigation as $label => $target)
                                 <a href="{{ $target }}" x-on:click="$el.closest('details').open = false" @if ($label === $active) aria-current="page" @endif>{{ $label }}</a>
                             @endforeach
-                            @guest('web')
-                                <a href="{{ route('login') }}">Masuk</a>
-                            @endguest
                         </nav>
                     </details>
                 </div>

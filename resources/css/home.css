@@ -137,7 +137,7 @@ html[data-theme='dark'] :is(.home-desktop-nav, .home-mobile-nav) a[aria-current]
 html[data-theme='dark'] :is(.home-desktop-nav, .home-mobile-nav) a[aria-current]:hover { background: var(--home-brown-hover); }
 html[data-theme='dark'] :is(.home-desktop-nav, .home-mobile-nav) a[aria-current]:active { background: var(--home-brown-pressed); }
 
-.home-page :is(.home-account, .home-theme) {
+.home-page .home-theme {
     height: auto;
     min-height: 2.75rem;
     min-width: 2.75rem;
@@ -149,9 +149,9 @@ html[data-theme='dark'] :is(.home-desktop-nav, .home-mobile-nav) a[aria-current]
     box-shadow: none;
 }
 
-.home-page :is(.home-account, .home-theme):hover { background: var(--home-hover); }
+.home-page .home-theme:hover { background: var(--home-hover); }
 html[data-theme='dark'] .home-mobile-nav summary:hover { background: var(--home-hover); }
-html[data-theme='dark'] .home-page :is(.home-account, .home-theme, .home-mobile-nav summary):active { background: var(--home-pressed); }
+html[data-theme='dark'] .home-page :is(.home-theme, .home-mobile-nav summary):active { background: var(--home-pressed); }
 .home-theme:has(input:focus-visible) { outline: 2px solid var(--home-icon); outline-offset: 2px; }
 .home-theme svg { width: 1.25rem; height: 1.25rem; }
 .home-mobile-nav { display: none; }
@@ -530,7 +530,6 @@ html[data-theme='dark'] .home-footer-decoration { color: #3f3f465c; }
     .home-brand-mark { width: 2.3rem; }
     .home-brand-mark svg { width: 1.35rem; height: 1.35rem; }
     .home-desktop-nav { display: none; }
-    .home-page .home-login { display: none; }
     .home-header-actions { gap: .2rem; }
     .home-page .home-start { min-height: 2.75rem; padding-inline: .7rem; }
     .home-mobile-nav { display: block; }
