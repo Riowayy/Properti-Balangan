@@ -85,12 +85,6 @@
                     <a href="{{ $homeSection('beranda') }}">Beranda</a>
                     <a href="{{ route('catalog.index') }}">Katalog</a>
                     <a href="{{ $homeSection('tentang') }}">Tentang Kami</a>
-                    @auth('web')
-                        <form method="POST" action="{{ route('logout') }}" class="home-footer-logout">
-                            @csrf
-                            <button type="submit">Keluar</button>
-                        </form>
-                    @endauth
                 </section>
                 <section id="panduan" aria-labelledby="footer-panduan">
                     <h2 id="footer-panduan">Panduan</h2>
