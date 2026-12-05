@@ -80,3 +80,17 @@ P04 mengikuti [referensi Tentang Kami](docs/design/p04-tentang-kami.png), berbag
 | Layanan | Empat tautan kartu Rumah, Kos, Tanah, dan Ruko menuju filter kategori katalog. |
 | Cakupan wilayah | Cutout transparan lokal yang dibersihkan dari pola latar `public/images/tugu-paringin.png`, serta delapan kecamatan; setiap nama membuka katalog dengan filter kecamatan terkait. Sumber asli tetap dipertahankan. |
 | Seluler | Panel tujuan/manfaat menjadi satu kolom, kategori dua kolom, foto cakupan berada di atas daftar wilayah, dan tautan dapat digunakan dengan sentuhan tanpa overflow. |
+
+## P05 — Panduan
+
+P05 mengikuti [referensi Panduan](docs/design/p05-panduan.png) dengan hierarki yang dirapikan untuk alur baca panjang. Halaman memakai layout publik, Plus Jakarta Sans, Heroicons, warna dan tema P01 V1.2.
+
+| Area | Baseline P05 |
+|---|---|
+| Navigasi dan hero | Breadcrumb Beranda › Panduan, navbar Panduan aktif, judul/deskripsi ringkas, foto hero lokal, dan aksi katalog. |
+| Calon penyewa | Empat langkah berurutan: cari, gunakan filter, tinjau detail, hubungi pemilik lewat WhatsApp. Kartu responsif berpindah dari empat kolom menjadi dua kolom. |
+| Pemilik | Menjelaskan dua jalur: akun pemilik yang dibuat admin atau meminta bantuan admin. Alur merangkum persiapan informasi, tinjauan kelengkapan/kesesuaian, publikasi setelah persetujuan, dan review perubahan. Tidak menyatakan alur privat yang belum tersedia sebagai tombol aktif selain login. |
+| Promosi dan kontak | Kartu foto lokal menjelaskan kedua jalur. Tombol WhatsApp memakai SVG lokal dan konfigurasi `ADMIN_WHATSAPP_NUMBER`; nomor kosong/tidak valid menonaktifkan tombol dan menjelaskan fallback jalur akun. Tidak ada nomor bawaan. |
+| Ketentuan | Memakai kebutuhan A01–A04: satu harga dan periode, wilayah/alamat, foto 1–5 format JPG/JPEG/PNG/WebP dengan batas 2 MB per foto saat unggah, serta persetujuan publikasi dan kontak. Tinjauan admin bukan pemeriksaan legalitas/fisik. |
+| FAQ dan CTA | FAQ maryUI satu kolom; tiap jawaban berada tepat di bawah pertanyaannya saat dibuka. Pertanyaan mencakup pencarian, pengajuan, biaya, pembaruan, dan batas tinjauan. CTA katalog tersedia di bagian bawah. |
+| Seluler | Hero tersusun vertikal, langkah penyewa dua kolom, alur pemilik dan FAQ satu kolom, tombol promosi serta CTA melebar penuh; tidak ada overflow horizontal. |

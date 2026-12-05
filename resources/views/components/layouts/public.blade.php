@@ -7,10 +7,10 @@
         'Beranda' => $homeSection('beranda'),
         'Katalog' => route('catalog.index'),
         'Tentang Kami' => route('about'),
-        'Panduan' => $homeSection('panduan'),
+        'Panduan' => route('guide'),
         'Wilayah' => $homeSection('wilayah'),
     ];
-    $active = $isHome ? 'Beranda' : (request()->routeIs('about') ? 'Tentang Kami' : 'Katalog');
+    $active = $isHome ? 'Beranda' : (request()->routeIs('about') ? 'Tentang Kami' : (request()->routeIs('guide') ? 'Panduan' : 'Katalog'));
     $searchLink = request()->routeIs('home', 'catalog.index')
         ? '#cari'
         : route('catalog.index', request()->routeIs('catalog.show') ? request()->query() : []).'#cari';

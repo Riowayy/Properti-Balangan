@@ -35,4 +35,6 @@ return [
         ],
     ],
 
+    'admin_whatsapp_number' => env('ADMIN_WHATSAPP_NUMBER'),
+
 ];

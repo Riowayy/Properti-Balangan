@@ -2,6 +2,7 @@
 @import './home.css';
 @import './catalog.css';
 @import './about.css';
+@import './guide.css';
 
 @plugin 'daisyui';
 
