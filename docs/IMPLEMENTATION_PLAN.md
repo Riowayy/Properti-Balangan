@@ -3,11 +3,11 @@
 |---|---|---|
 | M0 | Audit Windows, DB, CLI | Selesai audit dasar berdasarkan terminal; bukan tes aplikasi |
 | M1 | Pilih UI library dan database | maryUI dan MariaDB disetujui |
-| M2 | PRD, business rules, ERD | Keputusan A01–A06 dikunci pada M5.2. Skema bisnis menunggu otorisasi implementasi. |
+| M2 | PRD, business rules, ERD | Keputusan A01–A06 dikunci pada M5.2 dan skema domain diterapkan di database uji pada M5.4.1. |
 | M3 | Siapkan repo dan dokumentasi | Audit M3.1 mengonfirmasi paket dokumen dan skill di workspace. M3.3 menyiapkan Git dan commit baseline dokumentasi serta skill. Bootstrap aplikasi masuk M4. |
 | M4 | Bootstrap Laravel tanpa starter kit, Livewire 4, maryUI, Fortify, MariaDB | Fondasi teknis lulus [audit M4.6](#audit-m46), termasuk koneksi DB, build, login/logout, penutupan registrasi, dan browser. Gerbang M4 masih terbuka untuk role admin/pemilik. |
 | M5 | UI/UX dan finalisasi aturan | M5.2 menyelaraskan A01–A06, ERD, RBAC, dan rencana tes. Baseline visual per halaman masih menunggu gambar referensi dan persetujuan di DESIGN.md. |
-| M6a | Fondasi data dan akses | Setelah izin, migrasi skema, seed referensi wilayah Balangan yang tervalidasi, siapkan akun admin awal, role, akun nonaktif, Policies, dan tes akses. |
+| M6a | Fondasi data dan akses | Migrasi skema lulus di database uji pada [M5.4.1](#verifikasi-m541). Penerapan pengembangan, seed referensi wilayah, akun admin awal, penegakan role dan akun nonaktif, serta Policies dan tes akses menunggu tahap berikutnya. |
 | M6b | Pengajuan pemilik | Draf, submit, satu harga/periode, dropdown wilayah, kompresi foto dan fasilitas. Uji browser dan Feature tests. |
 | M6c | Review admin | Antrean, persetujuan/revisi, dua bukti persetujuan pemilik dan publikasi langsung. Uji transisi dan penolakan review kedaluwarsa. |
 | M6d | Katalog publik | Filter, pagination, detail, WA, akses media scope; tes kebocoran |
@@ -44,3 +44,9 @@ Saat audit M4.6, migrasi hanya dijalankan oleh PHPUnit pada database uji terisol
 Pemeriksaan rancangan mencocokkan 10 tabel dan 13 relasi ERD dengan FK serta memeriksa tautan dokumentasi. Pemeriksaan baca-saja mengonfirmasi CHECK aktif pada MariaDB 10.11.16 dan dukungan JPEG, PNG, serta WebP pada GD lokal. Constraint skema bisnis dan Policies perlu diuji setelah implementasi.
 
 Sebelum implementasi, verifikasi sumber resmi daftar kecamatan dan desa/kelurahan untuk seed. Baseline visual masih membutuhkan referensi yang disetujui. Gerbang fondasi role M4 tetap terbuka. Pekerjaan M5.2 hanya mengubah dokumentasi dan skill proyek. Tidak ada fitur, migrasi, atau hasil Black Box baru.
+
+## Verifikasi M5.4.1
+
+Sepuluh migrasi [skema domain](ERD.md) memperluas `users` dan menambah sembilan tabel, termasuk `villages.is_active`. Pada MariaDB 10.11.16 di `properti_balangan_test`, PHPUnit lulus 8 tes dengan 179 asersi. Pemeriksaan mencakup CHECK, UNIQUE, indeks, dan 13 FK dengan pembatasan penghapusan.
+
+Rollback sepuluh migrasi memulihkan sembilan tabel scaffold dan definisi awal `users`. Satu akun uji lama membuktikan migrasi role berhenti sebelum mengubah skema. Setelah akun uji dibersihkan, sepuluh migrasi berhasil diterapkan ulang. Database pengembangan tetap memiliki nol tabel. Seeder wilayah menunggu verifikasi status resmi Wonorejo dan Sumber Rejeki. Tahap ini belum mencakup pengujian UI atau Black Box.

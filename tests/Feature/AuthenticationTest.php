@@ -3,25 +3,12 @@
 namespace Tests\Feature;
 
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\DB;
+use Tests\Concerns\RefreshesIsolatedMariaDb;
 use Tests\TestCase;
 
 class AuthenticationTest extends TestCase
 {
-    use RefreshDatabase;
-
-    protected function beforeRefreshingDatabase(): void
-    {
-        $this->assertTrue(app()->environment('testing'));
-        $this->assertSame('mariadb', config('database.default'));
-        $this->assertSame('properti_balangan_test', DB::connection()->getDatabaseName());
-
-        $target = DB::selectOne('SELECT DATABASE() AS db, CURRENT_USER() AS account');
-
-        $this->assertSame('properti_balangan_test', $target->db);
-        $this->assertSame('properti_balangan_test@127.0.0.1', $target->account);
-    }
+    use RefreshesIsolatedMariaDb;
 
     public function test_login_rotates_the_session_and_logout_invalidates_it(): void
     {

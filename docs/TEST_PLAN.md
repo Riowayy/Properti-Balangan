@@ -31,6 +31,7 @@ Black Box Testing adalah pengujian fungsional penelitian. Feature tests dan Play
 
 ## Pelaksanaan teknis
 - Gunakan database testing terpisah dan data dummy; cek target DB sebelum seeding/reset. Jangan menggunakan data nyata/production. Feature tests untuk policy, workflow, public scope, validation; lint hanya file terkait.
+- `DomainSchemaTest` memeriksa 10 tabel, FK dan indeks pendukung, serta penolakan data yang melanggar CHECK atau UNIQUE. Uji skema bersifat teknis dan tidak mengisi hasil kasus Black Box penelitian.
 - Untuk UI, jalankan aplikasi lokal dengan Vite bila diperlukan. Baca skill playwright-cli. Open localhost, snapshot, interaksi (click/fill/filter/submit), cek hasil nyata, error browser, viewport relevan. Uji role dengan sesi terpisah/bersih. Tutup sesi selesai. Jangan gunakan example.com lagi untuk tes aplikasi.
 - Tidak ada screenshot otomatis massal; screenshot hanya dengan kebutuhan akademik/desain/debug yang disepakati. Hindari menampilkan kredensial di bukti. Jangan mengklaim lulus tanpa eksekusi. Gunakan verification-before-completion.
 

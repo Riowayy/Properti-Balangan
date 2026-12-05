@@ -1,4 +1,4 @@
-# ERD — rancangan M5.2 berdasarkan A01–A06
+# ERD — skema M5.4.1 berdasarkan A01–A06
 
 ```mermaid
 erDiagram
@@ -25,7 +25,7 @@ Rancangan mencakup 10 tabel domain termasuk `users` yang sudah ada di scaffold L
 | property_owners | id PK; user_id FK users UNIQUE nullable; name VARCHAR(150); whatsapp_number VARCHAR(20) dinormalisasi; timestamps |
 | property_categories | id PK; name VARCHAR(100) UNIQUE; timestamps |
 | districts | id PK; code VARCHAR(20) UNIQUE dari data resmi Balangan; name VARCHAR(100); timestamps |
-| villages | id PK; district_id FK districts; code VARCHAR(20) UNIQUE dari data resmi; name VARCHAR(100); type VARCHAR(10) `desa`/`kelurahan`; timestamps |
+| villages | id PK; district_id FK districts; code VARCHAR(20) UNIQUE dari data resmi; name VARCHAR(100); type VARCHAR(10) `desa`/`kelurahan`; is_active BOOLEAN default true; timestamps |
 | properties | id PK; property_owner_id FK property_owners; property_category_id FK property_categories; village_id FK villages; title VARCHAR(150); description TEXT; address TEXT; rental_price DECIMAL(15,0); rental_period VARCHAR(10) `monthly`/`yearly`; payment_terms TEXT nullable (informasi saja); publication_status VARCHAR(24) default `draft`; availability_status dan requested_availability_status VARCHAR(20) nullable; submission_version BIGINT UNSIGNED default 0; created_by dan updated_by FK users; published_at TIMESTAMP nullable; deleted_at TIMESTAMP nullable; deleted_by FK users nullable; timestamps |
 | property_images | id PK; property_id FK properties; image_path VARCHAR(255) pada disk privat; sort_order TINYINT UNSIGNED; UNIQUE(property_id, sort_order); timestamps |
 | facilities | id PK; name VARCHAR(100) UNIQUE; timestamps |
@@ -36,7 +36,7 @@ Kolom persetujuan pada `properties` semuanya nullable sebelum dicatat. Persetuju
 
 ## Constraint dan relasi
 
-- **Identitas dan wilayah.** FK unik yang nullable membatasi satu akun ke paling banyak satu identitas dan membolehkan pemilik tanpa akun. Policy dan service memeriksa role `owner` saat pengaitan. Penawaran menyimpan `village_id` saja dan mengambil kecamatan dari `villages.district_id`. Server menolak ID kecamatan dan desa/kelurahan yang tidak berpasangan serta alamat kosong setelah trim. Pakai FK `ON DELETE RESTRICT` untuk mempertahankan relasi, termasuk data master yang dipakai penawaran terhapus.
+- **Identitas dan wilayah.** FK unik yang nullable membatasi satu akun ke paling banyak satu identitas dan membolehkan pemilik tanpa akun. Policy dan service memeriksa role `owner` saat pengaitan. CHECK membatasi `is_active` pada akun dan desa/kelurahan ke 0 atau 1. Kode wilayah bertitik dibatasi ke awalan Balangan `63.11`. Tipe desa/kelurahan mengikuti digit awal segmen terakhir. Penawaran menyimpan `village_id` saja dan mengambil kecamatan dari `villages.district_id`. Saat alur input diimplementasikan, server memvalidasi pasangan wilayah dan pilihan aktif. FK `ON DELETE RESTRICT` mempertahankan relasi dengan penawaran terhapus.
 - **Harga dan status.** Server menolak harga pecahan, nonpositif, atau melebihi kapasitas 15 digit sebelum penyimpanan. `DECIMAL(15,0)` menyimpan satu harga rupiah bulat per penawaran. CHECK memastikan `rental_price > 0`, periode `monthly` atau `yearly`, empat status publikasi dan dua nilai ketersediaan, termasuk di catatan review. Nilai NULL pada ketersediaan berarti belum ada nilai yang disetujui atau diusulkan. Status `published` memerlukan ketersediaan yang disetujui, `published_at`, waktu dan sumber kedua persetujuan, nomor yang disetujui, dan usulan ketersediaan yang kosong.
 - **Persetujuan.** Gunakan CHECK untuk kelengkapan waktu, sumber dan nomor pada masing-masing catatan sesuai jenisnya. Waktu pencabutan memerlukan catatan persetujuan yang sudah ada. Service admin memvalidasi sumber yang tidak kosong dan kesesuaian nomor milik pemilik sebelum publikasi.
 - **Foto.** CHECK membatasi `sort_order` dari 1 sampai 5 dan UNIQUE per penawaran mencegah urutan ganda. Pada submit dan publikasi, service memastikan 1–5 foto dengan urutan tanpa celah mulai 1. Foto urutan 1 adalah foto utama. Draf dapat memiliki nol foto dengan field inti dan alamat tetap valid.
@@ -49,4 +49,4 @@ Kolom persetujuan pada `properties` semuanya nullable sebelum dicatat. Persetuju
 - Gunakan satu scope publik untuk katalog, detail, foto, dan WhatsApp. Syaratnya `published`, `available`, `deleted_at` kosong, kedua persetujuan berlaku, dan nomor yang disetujui sama dengan WhatsApp pemilik saat ini. Saat nomor berubah, batalkan persetujuan kontak terkait secara atomik dengan perubahan nomor agar kembali ke nomor lama tetap membutuhkan persetujuan baru. Bukti pencabutan tetap tercatat. Waktu publikasi terakhir disimpan pada `published_at`.
 - Index awal meliputi `properties(publication_status, availability_status, deleted_at)`, `properties(rental_period, rental_price)`, FK kategori/pemilik/desa, `villages(district_id, name)`, `listing_reviews(property_id, created_at)` dan index balik pivot berdasarkan fasilitas. Hindari duplikasi index FK yang sudah tercakup.
 
-Rancangan ini memakai constraint MariaDB untuk integritas satu tabel, serta transaksi dan Policies untuk aturan lintas tabel. Belum ada migrasi bisnis yang dibuat atau dijalankan. [Keputusan bisnis](BUSINESS_RULES.md) · [Constraint MariaDB](https://mariadb.com/docs/server/reference/sql-statements/data-definition/constraint)
+Migrasi M5.4.1 menambahkan skema domain dan memakai DDL MariaDB untuk mendefinisikan constraint, indeks, serta FK dalam satu pernyataan per tabel baru. Migrasi role berhenti jika tabel `users` berisi akun, sehingga role lama memerlukan klasifikasi eksplisit. Aturan lintas tabel, pemrosesan foto, Policies, dan scope publik tetap menjadi pekerjaan implementasi berikutnya. Data wilayah belum di-seed. [Keputusan bisnis](BUSINESS_RULES.md) · [Constraint MariaDB](https://mariadb.com/docs/server/reference/sql-statements/data-definition/constraint)

@@ -17,6 +17,8 @@ Konfigurasi lokal memakai `127.0.0.1:3306` dan kolasi `utf8mb4_unicode_ci`. Akun
 
 Isi `.env.testing` dari `.env.testing.example` dengan kredensial dan APP_KEY khusus pengujian. PHPUnit menetapkan target MariaDB lokal, nama database dan akun uji, serta path cache konfigurasi yang terpisah. Untuk perintah Artisan dengan `--env=testing`, pastikan `.env.testing` tersedia dan cache konfigurasi aplikasi telah dibersihkan agar Laravel memuat konfigurasi uji.
 
+Migrasi M5.4.1 menambahkan kolom role wajib pada `users` dan sembilan tabel domain baru. Migrasi role memerlukan tabel `users` kosong agar akun lama tidak mendapat role secara otomatis. Untuk database yang sudah berisi akun, siapkan pemetaan role yang disetujui sebelum penerapan migrasi. Referensi desa/kelurahan memiliki `is_active` agar pilihan aktif dapat ditampilkan tanpa menghapus data historis. Seeder wilayah mengikuti verifikasi status resmi Wonorejo dan Sumber Rejeki sebelum diizinkan.
+
 ## Keamanan
 
 Gunakan satu guard sesi `web` dan satu login Fortify. Cek `is_active` saat login dan pada setiap permintaan privat, termasuk action Livewire, agar sesi lama akun nonaktif tidak memberi akses. Role hanya `admin` dan `owner`. Middleware memeriksa autentikasi serta role, lalu Policies memeriksa objek dan tindakan berdasarkan data server.

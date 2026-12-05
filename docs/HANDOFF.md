@@ -16,6 +16,7 @@ Fondasi teknis M4 lulus audit. Gerbang M4 masih terbuka untuk role admin/pemilik
 | M4.5 | Fortify menangani login dan logout sesi, CSRF, serta pembatasan lima percobaan per menit per email dan IP. Registrasi publik tertutup di UI dan backend. | `03950f4` |
 | M4.6 | Audit fondasi diulang dan hasilnya dicatat di roadmap. | `6439df4` |
 | M5.2 | Keputusan A01–A06, ERD, rancangan akses, rencana tes, dan skill proyek diselaraskan. | [Finalisasi dokumentasi](IMPLEMENTATION_PLAN.md#finalisasi-m52) |
+| M5.4.1 | Sepuluh migrasi domain lulus uji skema, rollback, dan penerapan ulang di MariaDB pengujian. Database pengembangan masih kosong dan data wilayah menunggu seed yang disetujui. | [Verifikasi M5.4.1](IMPLEMENTATION_PLAN.md#verifikasi-m541) |
 
 ### Lingkungan dan bukti verifikasi
 
