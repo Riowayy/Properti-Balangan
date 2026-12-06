@@ -530,7 +530,7 @@ html[data-theme='dark'] .home-detail:active { --btn-bg: var(--home-pressed); }
 .home-footer-decoration svg { width: clamp(2.25rem, 5vw, 3.75rem); height: auto; stroke-width: .65; }
 .home-footer-decoration svg + svg { margin-inline-start: -.25rem; width: clamp(2.65rem, 6vw, 4.5rem); }
 .home-footer-base { border-top: 1px solid var(--footer-rule); }
-.home-footer-copyright { padding-block: .9rem; color: var(--footer-copy); font-size: .78rem; line-height: 1.5; }
+.home-footer-copyright { padding-block: .9rem;  color: var(--footer-copy);  font-size: .78rem;  line-height: 1.5;text-align: center;}
 
 html[data-theme='dark'] .home-footer {
     --footer-copy: var(--home-muted);

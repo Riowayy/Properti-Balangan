@@ -2,7 +2,9 @@
 
 ## Status per 6 Desember 2026
 
-Commit baseline P03 terakhir yang tercatat adalah `8721a23` di `main`. Workspace kini mencakup P01, P02, P03, P04, dan P05. [P01 beranda](../DESIGN.md#p01--beranda) ada di `/`, [P02 katalog publik](../DESIGN.md#p02--katalog-properti) di `/katalog`, [P03 detail properti](../DESIGN.md#p03--detail-properti) di `/katalog/{id}`, [P04 Tentang Kami](../DESIGN.md#p04--tentang-kami) di `/tentang-kami`, dan [P05 Panduan](../DESIGN.md#p05--panduan) di `/panduan`. Halaman berbagi navbar, footer, serta tema terang atau Neutral Dark. Form P01 meneruskan kata kunci, kategori, kecamatan, dan periode ke P02. Enam kartu P01 tetap berupa contoh tampilan; P02 dan P03 membaca penawaran dari database.
+Commit aplikasi terakhir yang tercatat di `main` adalah `2c49525` (`style(footer): make public footer full width`). Halaman publik yang tersedia mencakup Beranda (`/`), Katalog (`/katalog`), Detail Properti (`/katalog/{id}`), Tentang Kami (`/tentang-kami`), Panduan (`/panduan`), dan Wilayah (`/wilayah`). P01 menampilkan enam kartu ilustrasi dan meneruskan kata kunci, kategori, kecamatan, dan periode ke P02. P02, P03, dan P06 membaca penawaran dari database dengan aturan visibilitas bersama. [Baseline P01–P06](../DESIGN.md)
+
+Layout publik berbagi komponen `x-public.header` dan `x-public.footer` dengan satu daftar navigasi. Footer membentang hingga dasar halaman, memakai branding dan container navbar, serta menyediakan tautan kategori ke katalog. Header mempertahankan menu aktif, preferensi tema, menu seluler, dan Mulai Cari. Slot head memuat aset peta P06. Admin dan pemilik membuka `/login` secara langsung.
 
 [Audit M5.6](IMPLEMENTATION_PLAN.md#audit-final-fondasi-m56) mengonfirmasi gerbang M4, isolasi database, RBAC, model, relasi, Policies, dan `admin:create`. Pengguna sudah memverifikasi login admin pengembangan.
 
@@ -32,7 +34,11 @@ Commit baseline P03 terakhir yang tercatat adalah `8721a23` di `main`. Workspace
 | M5.7.4 | P03 detail properti responsif dengan breadcrumb/filter kembali, galeri hingga lima foto, modal, detail penawaran, pemilik, dan WhatsApp. | `8721a23` |
 | M5.7.5 | P04 Tentang Kami berdasarkan referensi; kategori dan delapan kecamatan menuju filter katalog. | Implementasi lokal |
 | M5.7.6 | P05 Panduan pencarian/pengajuan, ketentuan, FAQ satu kolom, dan CTA katalog. Kontak admin dari `ADMIN_WHATSAPP_NUMBER`; tanpa nomor valid, tombol menampilkan fallback. | Implementasi lokal |
-| P05 V1.1 | Dua kartu jalur pengajuan informatif, empat langkah vertikal, lima ketentuan dengan judul dan ikon, serta tombol pil Mulai Cari Properti. CTA login dihapus dari Panduan, navbar publik, dan menu seluler. Rute Fortify `GET /login` dan `POST /login` tetap aktif. | Implementasi lokal |
+| P05 V1.1 | Dua kartu jalur pengajuan informatif, empat langkah vertikal, lima ketentuan dengan judul dan ikon, serta tombol pil Mulai Cari Properti. CTA login dihapus dari Panduan, navbar publik, dan menu seluler. Rute Fortify `GET /login` dan `POST /login` tetap aktif. | `29b1cfe` |
+| M5.7.7A–B dan P01 V1.3 | Peta Leaflet dengan GeoJSON BIG, marker berizin, filter, ringkasan, dan drawer. Preview port 8000 memakai aset build secara default. Choices Beranda mendukung ketukan ulang, dan Cari serta Lihat Semua Properti berbagi form katalog. | `c2f5a64` |
+| Refinement P02 | Hero ilustrasi kategori, pencarian dan dropdown lokasi, serta input rentang harga dengan petunjuk periode dan validasi di dekat field. | `8ab643f` |
+| P03 V1.2 dan pengurutan P02 | Breadcrumb Katalog › Detail Properti mempertahankan filter. Spesifikasi kamar opsional tampil di P01/P02/P03/P06. Dropdown Urutkan menawarkan Terbaru, Harga Terendah, dan Harga Tertinggi. Urutan harga memerlukan periode dan kembali ke halaman pertama. | `65a2c1c` |
+| Layout publik dan footer | Ekstraksi header/footer, lima tautan navigasi, empat filter kategori, tema terang/Neutral Dark, serta footer lebar penuh dengan copyright rata kiri. | `07bc292`, `2c49525` |
 
 ### Lingkungan dan bukti verifikasi
 
@@ -50,14 +56,15 @@ Commit baseline P03 terakhir yang tercatat adalah `8721a23` di `main`. Workspace
 - Pada M5.7.6, build Vite, kompilasi Blade, dan rute `/panduan` berhasil. Playwright memeriksa desktop 1280 px dan seluler 390 px pada kedua tema, aset lokal, FAQ satu kolom dengan jawaban tepat setelah pertanyaan, CTA katalog, fallback WhatsApp admin, menu seluler, serta P01–P04. Tidak ada overflow atau error console. `ADMIN_WHATSAPP_NUMBER` belum dikonfigurasi di lingkungan lokal, sehingga tombol admin tampil nonaktif; jalur akun pemilik tetap tersedia.
 - Pada P05 V1.1, build Vite dan kompilasi Blade lulus. PHPUnit lulus 25 tes dan 608 asersi di `properti_balangan_test`. Playwright CLI memeriksa desktop 1280 px dan seluler 390 px dalam tema terang dan Neutral Dark tanpa overflow horizontal. FAQ, menu seluler, fokus dan navigasi CTA katalog lewat keyboard, serta formulir login melalui URL langsung terverifikasi. Tombol WhatsApp diuji dalam keadaan nonaktif dan dengan nomor uji yang membuka tab baru melalui intersepsi lokal. Sesi browser dan server uji ditutup. [Baseline P05](../DESIGN.md#p05--panduan)
 - Seeder pengembangan menambah enam fasilitas sehingga delapan pilihan final tersedia. Empat entri historis dan relasinya tetap tersimpan. P02 memakai satu scope untuk katalog, detail, foto, dan WhatsApp yang memeriksa status terbit dan tersedia, soft delete, serta persetujuan publikasi dan kontak yang masih berlaku. [Rincian P02](IMPLEMENTATION_PLAN.md#p02-katalog-publik-m573) · [Aturan bisnis](BUSINESS_RULES.md).
+- Dua migrasi terbaru, untuk koordinat/izin lokasi dan jumlah kamar, berstatus **Ran** pada DB lokal. Keduanya diuji dengan rollback di DB uji sebelum penerapan lokal. Data lama dipertahankan. `TemporaryDemoSeeder` menyiapkan 12 penawaran ilustratif untuk review lokal; titik demo ditandai dan spesifikasi kamar membedakan nilai kosong dari nol. [Audit P03](IMPLEMENTATION_PLAN.md#p03-detail-properti-m574) · [Audit P06](IMPLEMENTATION_PLAN.md#p06-fondasi-geospasial-m577a)
+- Verifikasi terakhir mencatat **30 tes PHPUnit, 704 asersi**, build Vite, dan kompilasi Blade lulus. Playwright di port 8000 memeriksa P01–P06, status nav, tema tersimpan, dan aset P06 saat refactor layout. Refinement footer diverifikasi pada 1440 dan 390 px di kedua tema, termasuk empat filter kategori dan posisi di dasar viewport pada halaman pendek. Pengurutan P02 dicocokkan dengan fixture MariaDB; peta jalan P06 diuji dengan tile OSM nyata.
 
 ### Lanjutan yang masih terbuka
 
-- P06 M5.7.7B tersedia di `/wilayah` dengan filter, daftar, ringkasan, drawer seluler, dan peta jalan OSM. Titik tetap memerlukan izin yang berlaku. Mode satelit masuk tahap C. [Sumber dan selisih kode wilayah](GEO_P06.md)
-
-- Untuk mengulang verifikasi, jalankan `npm.cmd run build` dan `php vendor/phpunit/phpunit/phpunit --colors=never` dari root dengan MariaDB XAMPP aktif. Gunakan `properti_balangan_test` untuk percobaan dengan penawaran uji.
-- Rute privat memakai `auth:web` dan Gate role yang sesuai. Pekerjaan yang masih terbuka mencakup pengelolaan akun oleh admin, pencabutan serentak sesi saat penonaktifan, serta pengajuan, review, dan pembaruan penawaran. Saat membuat form privat, gunakan desa/kelurahan aktif sebagai pilihan baru dan pertahankan referensi historis Wonorejo. [Roadmap](IMPLEMENTATION_PLAN.md).
-- P01, P02, dan P03 memiliki baseline visual. Alur pengajuan, review, pembaruan penawaran, dan pengelolaan akun tetap terbuka sesuai roadmap. Catat Black Box penelitian dari eksekusi aktual setelah alur terkait tersedia. [Baseline visual](../DESIGN.md) · [Rencana tes](TEST_PLAN.md).
+- P06 memakai peta jalan OSM dan batas BIG lokal. Titik memerlukan izin yang berlaku. Mode satelit masuk tahap C. [Sumber dan selisih kode wilayah](GEO_P06.md)
+- Untuk preview, jalankan `npm.cmd run build` dan buka aplikasi di port 8000 dengan `VITE_HMR=false` (default). Untuk regresi, jalankan `php vendor/phpunit/phpunit/phpunit --colors=never` dari root dengan MariaDB XAMPP aktif. Gunakan `properti_balangan_test` untuk fixture dan uji rollback. [Panduan aset](TRD.md#aset-vite-untuk-preview-lokal)
+- Pekerjaan privat yang masih terbuka mencakup pengelolaan akun, pencabutan serentak sesi saat penonaktifan, pengajuan, review, dan pembaruan penawaran. Gunakan `auth:web`, Gate, dan Policies. Form A04/O02 harus memvalidasi spesifikasi kamar setelah kategori dipilih serta mengosongkan kedua field untuk Tanah. Tawarkan desa/kelurahan aktif dan pertahankan referensi historis Wonorejo. [Roadmap](IMPLEMENTATION_PLAN.md) · [Kebutuhan input](TRD.md#query-dan-ui)
+- Catat hasil Black Box penelitian dari eksekusi aktual setelah alur terkait tersedia. Regresi teknis di atas mendukung pengujian tersebut. [Rencana tes](TEST_PLAN.md)
 - P04 Tentang Kami tersedia pada `/tentang-kami`; halaman memakai aset lokal Tugu Paringin dan tautan filter kategori/wilayah. [Baseline P04](../DESIGN.md#p04--tentang-kami).
 - P05 Panduan tersedia pada `/panduan`. Kontak admin memakai `ADMIN_WHATSAPP_NUMBER` di `.env` dalam format digit internasional tanpa tanda `+`. Jika nomor kosong atau tidak valid, tombol nonaktif dan menampilkan keterangan bahwa kontak belum tersedia. Admin dan pemilik dapat membuka `/login` secara langsung. [Baseline P05](../DESIGN.md#p05--panduan)
 
@@ -69,7 +76,7 @@ As-Is: promosi melalui kanal tersebut, calon penyewa menghubungi penawar, pembar
 Dosen mengarahkan ke BAB III, belum menyetujui Waterfall secara eksplisit. Konfirmasi kebutuhan di awal dan Black Box Testing terdokumentasi setelah implementasi. Jangan mengarang hasil penelitian atau pengujian.
 
 ## Keputusan dan batasan
-Lihat BUSINESS_RULES.md. Admin membuat akun pemilik; pemilik boleh tanpa akun; calon penyewa tidak punya akun. Kontak langsung WhatsApp pemilik. Tidak ada role perantara, booking, pembayaran, kontrak, chat, AI, aplikasi native, peta kompleks atau verifikasi legal otomatis. Informasi ketentuan pembayaran sewa hanya teks jika relevan, bukan transaksi.
+Lihat BUSINESS_RULES.md. Admin membuat akun pemilik; pemilik boleh tanpa akun; calon penyewa tidak punya akun. Kontak langsung WhatsApp pemilik. Tidak ada role perantara, booking, pembayaran, kontrak, chat, AI, aplikasi native, atau verifikasi legal otomatis. Informasi ketentuan pembayaran sewa dicatat sebagai teks jika relevan.
 
 Keputusan setelah audit M3.1 mencakup Laravel 13 tanpa starter kit, Livewire 4, maryUI, Fortify tanpa registrasi publik dan MariaDB. Codex menggunakan gambar referensi serta DESIGN.md untuk UI. Semua perubahan penawaran yang diajukan pemilik wajib review admin. Aturan terkini tercatat di [A01–A06](BUSINESS_RULES.md).
 
