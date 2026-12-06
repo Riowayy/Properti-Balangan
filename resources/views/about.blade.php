@@ -11,7 +11,7 @@
 
     <div class="about-page">
         <section class="about-hero" aria-labelledby="about-title">
-            <img src="{{ asset('images/beranda/rumah-dua-lantai.webp') }}" alt="" width="550" height="463" fetchpriority="high">
+            <img src="{{ asset('images/hero/tentang-kami.webp') }}" alt="" width="1916" height="821" fetchpriority="high">
             <div class="about-container about-hero-copy">
                 <span class="about-kicker">Tentang Kami</span>
                 <h1 id="about-title">Properti Balangan</h1>

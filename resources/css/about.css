@@ -1,8 +1,8 @@
 .about-page { color: var(--home-ink); }
 .about-container { width: min(calc(100% - 2.5rem), 75rem); margin-inline: auto; }
-.about-hero { position: relative; display: grid; min-height: 17rem; align-items: center; overflow: hidden; isolation: isolate; background: var(--home-tint); }
-.about-hero > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
-.about-hero::after { position: absolute; inset: 0; z-index: -1; content: ''; background: linear-gradient(90deg, var(--home-paper) 0%, color-mix(in srgb, var(--home-paper) 97%, transparent) 37%, color-mix(in srgb, var(--home-paper) 78%, transparent) 51%, transparent 75%); }
+.about-hero { position: relative; display: grid; min-height: clamp(17rem, 26vw, 25rem); align-items: center; overflow: hidden; isolation: isolate; background: var(--home-tint); }
+.about-hero > img { position: absolute; inset: 0 0 0 auto; z-index: -2; width: 75%; height: 100%; object-fit: cover; object-position: right center; }
+.about-hero::after { position: absolute; inset: 0; z-index: -1; content: ''; background: linear-gradient(90deg, var(--home-paper) 30%, color-mix(in srgb, var(--home-paper) 97%, transparent) 37%, color-mix(in srgb, var(--home-paper) 78%, transparent) 51%, transparent 75%); }
 .about-hero-copy { padding-block: 2.5rem; }
 .about-kicker { display: inline-flex; padding: .3rem .75rem; border-radius: 2rem; background: var(--home-brand); color: var(--home-ink); font-size: .76rem; font-weight: 750; }
 .about-hero h1 { max-width: 38rem; margin-top: .6rem; font-size: clamp(2rem, 4vw, 3rem); font-weight: 850; letter-spacing: -.04em; line-height: 1.08; }
@@ -51,7 +51,7 @@
 @media (max-width: 48rem) {
     .about-container { width: calc(100% - 2rem); }
     .about-hero { min-height: 18rem; align-items: end; }
-    .about-hero > img { object-position: 63% center; }
+    .about-hero > img { width: 100%; height: 13rem; object-position: right center; }
     .about-hero::after { background: linear-gradient(0deg, var(--home-paper) 0%, color-mix(in srgb, var(--home-paper) 95%, transparent) 48%, color-mix(in srgb, var(--home-paper) 30%, transparent) 78%, transparent); }
     .about-hero-copy { padding-block: 1.5rem; }
     .about-hero-copy > p { max-width: 32rem; }

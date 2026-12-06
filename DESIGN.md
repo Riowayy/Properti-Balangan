@@ -57,7 +57,7 @@ Baseline M5.7.3 memakai [mockup P02](docs/design/P02-Katalog.png), navbar, foote
 
 | Area | Baseline P02 |
 |---|---|
-| Header | Hero foto lokal `images/beranda/rumah-modern.webp` dengan judul dan deskripsi di kiri. Gradasi mengikuti P04: horizontal di desktop dan vertikal di seluler, memakai token latar tema. |
+| Header | Hero foto lokal `images/hero/katalog.webp` dengan judul dan deskripsi di kiri. Gradasi mengikuti P04: horizontal di desktop dan vertikal di seluler, memakai token latar tema. |
 | Desktop | Sidebar filter di kiri. Pencarian, jumlah hasil, pengurutan, dan grid tiga kolom di kanan. Sembilan penawaran per halaman. |
 | Tablet dan seluler | Grid dua kolom di tablet dan satu kolom pada ponsel. Panel filter bisa dibuka di atas hasil saat layar sempit. |
 | Kartu | Foto utama, kategori, status tersedia, lokasi, sampai tiga fasilitas, harga per periode, dan tautan detail. |
@@ -102,7 +102,11 @@ P04 mengikuti [referensi Tentang Kami](docs/design/p04-tentang-kami.png), berbag
 
 ### Refinement P04 V1.1 + hero P02
 
-P04 memakai ilustrasi lokal `images/beranda/rumah-dua-lantai.webp`, P02 memakai `images/beranda/rumah-modern.webp`, sedangkan hero P01 tetap `images/beranda/hero.webp`. Ketiganya berbeda; aset P02/P04 dipilih dari ilustrasi yang tersedia. Gradasi mempertahankan komposisi teks dan mengikuti token Warm Minimalist/Neutral Dark.
+P04 memakai `images/hero/tentang-kami.webp` dan P02 memakai `images/hero/katalog.webp`. Kedua WebP dikonversi dari PNG panorama lokal 1916 x 821 dengan kualitas 90; sumber PNG dipertahankan. Gradasi mengikuti token Warm Minimalist/Neutral Dark, solid sampai 30% lebar desktop agar sambungan foto halus.
+
+Foto desktop mengisi 75% lebar di kanan dengan `object-fit: cover` dan `object-position: right center`. Tinggi P02 memakai clamp 14rem/23vw/22rem dan P04 17rem/26vw/25rem. Pada seluler, foto selebar hero dengan tinggi 11rem (P02) atau 13rem (P04); gradasi vertikal memisahkan foto dan area teks tanpa memperbesar gambar untuk mengisi seluruh tinggi konten. Tipografi dan komponen lain mengikuti baseline sebelumnya.
+
+Verifikasi aset baru menggunakan Playwright CLI di port 8000 dan CSS build pada desktop 1440 serta seluler 390 px dalam kedua tema: gambar berhasil dimuat, crop dan keterbacaan teks diperiksa langsung, tanpa overflow horizontal.
 
 Manfaat Platform menampilkan judul Pencarian terarah, Promosi pemilik, dan Informasi tertata, masing-masing dengan deskripsi dan Heroicons outline sejajar di awal baris. Kedua panel memakai alignment atas, ukuran judul, permukaan, serta jarak ikon yang sama. Daftar manfaat memakai jarak 1 rem dan deskripsi 0,87 rem dengan line-height 1,55.
 

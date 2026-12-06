@@ -17,7 +17,7 @@
 
 <x-layouts.public title="Katalog">
     <header class="catalog-heading">
-        <img class="catalog-heading-photo" src="{{ asset('images/beranda/rumah-modern.webp') }}" alt="" width="550" height="463" fetchpriority="high">
+        <img class="catalog-heading-photo" src="{{ asset('images/hero/katalog.webp') }}" alt="" width="1916" height="821" fetchpriority="high">
         <div class="catalog-container catalog-heading-layout">
             <div>
                 <h1>Katalog Properti Balangan</h1>
