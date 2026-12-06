@@ -48,10 +48,9 @@ class PublicCatalogController extends Controller
             'max_price.*' => 'Harga maksimum harus berupa bilangan rupiah bulat yang valid.',
         ]);
 
-        $filters = $validator->fails()
-            ? $defaults
-            : array_replace($defaults, array_filter($validator->validated(), fn ($value) => $value !== null));
         $errors = $validator->errors();
+        $accepted = array_intersect_key($validator->valid(), $defaults + ['page' => null]);
+        $filters = array_replace($defaults, array_filter($accepted, fn ($value) => $value !== null));
         $district = $districts->firstWhere('name', $filters['district']);
 
         if ($filters['village'] !== null && ! $district?->villages->contains('id', $filters['village'])) {
@@ -76,6 +75,10 @@ class PublicCatalogController extends Controller
             'categories' => self::CATEGORIES,
             'facilities' => Facility::CATALOG_NAMES,
             'filters' => $filters,
+            'priceInputs' => array_map(
+                fn ($value) => is_numeric($value) ? (string) $value : '',
+                $request->only(['min_price', 'max_price']),
+            ),
             'filterErrors' => $errors,
             'properties' => $properties,
         ], $errors->isEmpty() ? 200 : 422)->header('Cache-Control', 'private, no-store');

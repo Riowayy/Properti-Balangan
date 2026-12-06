@@ -6,6 +6,7 @@
     $hasFilters = collect($filters)->except(['sort', 'page'])
         ->contains(fn ($value) => $value !== null && $value !== '' && $value !== []);
     $returnFilters = array_filter($filters, fn ($value) => $value !== null && $value !== '' && $value !== []);
+    $priceError = $filterErrors->first('min_price') ?: $filterErrors->first('max_price') ?: $filterErrors->first('period');
     $facilityIcons = [
         'Garasi' => 'o-home-modern', 'Wi-Fi' => 'o-wifi', 'Dapur' => 'o-fire',
         'AC' => 'o-sun', 'Furniture' => 'o-archive-box', 'Akses Jalan' => 'o-map',
@@ -15,10 +16,16 @@
 
 <x-layouts.public title="Katalog">
     <header class="catalog-heading">
-        <img src="{{ asset('images/beranda/hero.webp') }}" alt="" width="1800" height="600" fetchpriority="high">
-        <div class="catalog-container">
-            <h1>Jelajahi Properti di Balangan</h1>
-            <p>Temukan tempat tinggal dan ruang usaha di Kabupaten Balangan.</p>
+        <div class="catalog-container catalog-heading-layout">
+            <div>
+                <h1>Katalog Properti Balangan</h1>
+                <p>Cari rumah, kos, tanah, dan ruko berdasarkan lokasi dan anggaran sewa.</p>
+            </div>
+            <div class="catalog-heading-art" aria-hidden="true">
+                @foreach (['rumah-tipe-45', 'kos', 'ruko'] as $illustration)
+                    <img src="{{ asset('images/beranda/'.$illustration.'.webp') }}" alt="" width="550" height="463">
+                @endforeach
+            </div>
         </div>
     </header>
 
@@ -52,21 +59,29 @@
                 <fieldset class="catalog-filter-group">
                     <legend>Lokasi</legend>
                     <label for="catalog-district">Kecamatan</label>
-                    <select id="catalog-district" name="district" class="catalog-input" x-model="district"
-                        x-on:change="$refs.village.replaceChildren(new Option('Semua Desa/Kelurahan', ''), ...(villages[district] || []).map(item => new Option(item.name, item.id)))">
-                        <option value="">Semua Kecamatan</option>
-                        @foreach ($districts as $district)
-                            <option value="{{ $district->name }}" @selected($filters['district'] === $district->name)>{{ $district->name }}</option>
-                        @endforeach
-                    </select>
+                    <div class="catalog-select">
+                        <x-icon name="o-map-pin" aria-hidden="true" />
+                        <select id="catalog-district" name="district" class="catalog-input" x-model="district"
+                            x-on:change="$refs.village.replaceChildren(new Option($el.value ? 'Semua desa/kelurahan' : 'Pilih kecamatan dahulu', ''), ...(villages[$el.value] || []).map(item => new Option(item.name, item.id)))">
+                            <option value="">Semua kecamatan</option>
+                            @foreach ($districts as $district)
+                                <option value="{{ $district->name }}" @selected($filters['district'] === $district->name)>{{ $district->name }}</option>
+                            @endforeach
+                        </select>
+                        <x-icon name="o-chevron-down" aria-hidden="true" />
+                    </div>
                     <label for="catalog-village">Desa/Kelurahan</label>
-                    <select id="catalog-village" name="village" class="catalog-input" x-ref="village" x-bind:disabled="!district"
-                        @disabled($filters['district'] === '')>
-                        <option value="">Semua Desa/Kelurahan</option>
-                        @foreach ($currentVillages as $village)
-                            <option value="{{ $village['id'] }}" @selected($filters['village'] == $village['id'])>{{ $village['name'] }}</option>
-                        @endforeach
-                    </select>
+                    <div class="catalog-select">
+                        <x-icon name="o-map" aria-hidden="true" />
+                        <select id="catalog-village" name="village" class="catalog-input" x-ref="village" x-bind:disabled="!district"
+                            @disabled($filters['district'] === '')>
+                            <option value="" x-text="district ? 'Semua desa/kelurahan' : 'Pilih kecamatan dahulu'">{{ $filters['district'] ? 'Semua desa/kelurahan' : 'Pilih kecamatan dahulu' }}</option>
+                            @foreach ($currentVillages as $village)
+                                <option value="{{ $village['id'] }}" @selected($filters['village'] == $village['id'])>{{ $village['name'] }}</option>
+                            @endforeach
+                        </select>
+                        <x-icon name="o-chevron-down" aria-hidden="true" />
+                    </div>
                 </fieldset>
 
                 <fieldset class="catalog-filter-group">
@@ -74,7 +89,7 @@
                     @foreach (['' => 'Semua Periode', 'bulan' => 'Bulanan', 'tahun' => 'Tahunan'] as $value => $label)
                         <label class="catalog-check">
                             <input type="radio" name="period" value="{{ $value }}" x-model="period"
-                                x-on:change="if (!period) { $refs.minPrice.value = ''; $refs.maxPrice.value = ''; $refs.sort.value = 'latest' }"
+                                x-on:change="if (!$el.value) $refs.sort.value = 'latest'"
                                 @checked($filters['period'] === $value)>
                             {{ $label }}
                         </label>
@@ -82,19 +97,25 @@
                 </fieldset>
 
                 <fieldset class="catalog-filter-group">
-                    <legend>Rentang Harga</legend>
+                    <legend>Rentang Harga (Rp)</legend>
                     <div class="catalog-price-fields">
-                        <label class="sr-only" for="min-price">Harga minimum</label>
-                        <input id="min-price" class="catalog-input" type="number" min="0" max="999999999999999" step="1"
-                            name="min_price" placeholder="Rp Minimum" value="{{ $filters['min_price'] }}" x-ref="minPrice"
-                            x-bind:disabled="!period" @disabled($filters['period'] === '') aria-describedby="hint-harga">
-                        <span aria-hidden="true">–</span>
-                        <label class="sr-only" for="max-price">Harga maksimum</label>
-                        <input id="max-price" class="catalog-input" type="number" min="0" max="999999999999999" step="1"
-                            name="max_price" placeholder="Rp Maksimum" value="{{ $filters['max_price'] }}" x-ref="maxPrice"
-                            x-bind:disabled="!period" @disabled($filters['period'] === '') aria-describedby="hint-harga">
+                        @foreach (['min_price' => ['Minimum', '0'], 'max_price' => ['Maksimum', 'Tanpa batas']] as $name => [$label, $placeholder])
+                            <label for="{{ $name }}">
+                                <span>{{ $label }}</span>
+                                <input id="{{ $name }}" name="{{ $name }}" class="catalog-input" type="number" inputmode="numeric"
+                                    min="0" max="999999999999999" step="1" placeholder="{{ $placeholder }}"
+                                    value="{{ $priceInputs[$name] ?? '' }}"
+                                    @if ($filterErrors->has($name)) aria-invalid="true" @endif
+                                    aria-describedby="hint-harga{{ $priceError ? ' harga-error' : '' }}">
+                            </label>
+                        @endforeach
                     </div>
-                    <p id="hint-harga" class="catalog-hint">Pilih periode untuk membandingkan harga.</p>
+                    <p id="hint-harga" class="catalog-hint" x-text="period === 'bulan' ? 'Harga per bulan. Satu batas boleh dikosongkan.' : period === 'tahun' ? 'Harga per tahun. Satu batas boleh dikosongkan.' : 'Pilih Bulanan atau Tahunan untuk menerapkan rentang.'">
+                        Pilih Bulanan atau Tahunan untuk menerapkan rentang.
+                    </p>
+                    @if ($priceError)
+                        <p id="harga-error" class="catalog-field-error" role="alert">{{ $priceError }}</p>
+                    @endif
                 </fieldset>
 
                 <fieldset class="catalog-filter-group">
@@ -119,9 +140,11 @@
 
         <section class="catalog-results" id="cari" aria-labelledby="judul-hasil">
             <div class="catalog-search" role="search">
-                <x-icon name="o-magnifying-glass" aria-hidden="true" />
-                <label class="sr-only" for="catalog-query">Cari properti atau lokasi</label>
-                <input id="catalog-query" type="search" name="q" value="{{ $filters['q'] }}" maxlength="100" placeholder="Cari properti atau lokasi…">
+                <div class="catalog-search-field">
+                    <x-icon name="o-magnifying-glass" aria-hidden="true" />
+                    <label class="sr-only" for="catalog-query">Cari properti atau lokasi</label>
+                    <input id="catalog-query" type="search" name="q" value="{{ $filters['q'] }}" maxlength="100" placeholder="Cari properti atau lokasi">
+                </div>
                 <x-button label="Cari" type="submit" class="home-primary" />
             </div>
 
@@ -147,7 +170,7 @@
                 <div class="catalog-empty" role="alert">
                     <x-icon name="o-exclamation-circle" class="h-9 w-9" aria-hidden="true" />
                     <h3>Periksa kembali filter</h3>
-                    <p>{{ $filterErrors->first() }}</p>
+                    <p>{{ $filterErrors->first() === $priceError ? 'Perbaiki rentang harga di panel filter, lalu coba lagi.' : $filterErrors->first() }}</p>
                     <a class="home-text-link" href="{{ route('catalog.index') }}">Reset Filter</a>
                 </div>
             @elseif ($properties->isEmpty())

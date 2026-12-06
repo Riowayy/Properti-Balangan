@@ -51,11 +51,12 @@ Baseline M5.7.3 memakai [mockup P02](docs/design/P02-Katalog.png), navbar, foote
 
 | Area | Baseline P02 |
 |---|---|
-| Header | Judul dan deskripsi dalam bidang ringkas dengan potongan foto arsitektur P01 di sisi kanan. |
+| Header | Judul katalog dan deskripsi singkat berdampingan dengan tiga potongan ilustrasi rumah, kos, dan ruko. Di seluler, ilustrasi menjadi strip rendah di bawah judul. |
 | Desktop | Sidebar filter di kiri. Pencarian, jumlah hasil, pengurutan, dan grid tiga kolom di kanan. Sembilan penawaran per halaman. |
 | Tablet dan seluler | Grid dua kolom di tablet dan satu kolom pada ponsel. Panel filter bisa dibuka di atas hasil saat layar sempit. |
 | Kartu | Foto utama, kategori, status tersedia, lokasi, sampai tiga fasilitas, harga per periode, dan tautan detail. |
-| Interaksi | Form GET menjaga filter di URL dan halaman pagination. Saat kecamatan berubah, pilihan desa/kelurahan direset. Filter dan pengurutan harga aktif setelah memilih periode. |
+| Interaksi | Form GET menjaga filter di URL, pagination, dan tautan P03. Kolom pencarian memakai ring fokus di wadah. Pilihan lokasi memakai select native dengan ikon, tinggi, border, dan panah yang seragam. Saat kecamatan berubah, desa/kelurahan direset. |
+| Rentang harga | Minimum dan maksimum rupiah dapat diisi langsung dan satu batas boleh kosong. Pilih periode bulanan atau tahunan untuk menerapkan rentang atau mengurutkan harga. Jika nilai tidak valid, panel menampilkan pesan di dekat input dan mempertahankan isian yang bisa diperbaiki. |
 
 Tampilan kosong dan kesalahan filter memakai permukaan netral dengan instruksi pemulihan. Tautan detail, foto, dan kontak menggunakan pemeriksaan visibilitas yang sama dengan katalog. [Referensi Orange maryUI](https://orange.mary-ui.com/) · [Kustomisasi maryUI](https://mary-ui.com/docs/customizing)
 

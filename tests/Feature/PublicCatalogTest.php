@@ -123,7 +123,12 @@ class PublicCatalogTest extends TestCase
         $this->get(route('catalog.index', ['district' => $other->name, 'village' => $this->village->id]))->assertUnprocessable();
         $this->get(route('catalog.index', ['min_price' => 100]))->assertUnprocessable()->assertSeeText('Pilih periode');
         $this->get(route('catalog.index', ['sort' => 'price_desc']))->assertUnprocessable();
-        $this->get(route('catalog.index', ['period' => 'bulan', 'min_price' => 20, 'max_price' => 10]))->assertUnprocessable();
+        $this->get(route('catalog.index', ['period' => 'bulan', 'min_price' => 20, 'max_price' => 10]))
+            ->assertUnprocessable()->assertSeeText('Harga maksimum harus sama dengan atau lebih besar dari harga minimum.');
+        $this->get(route('catalog.index', ['q' => 'Rumah uji', 'period' => 'bulan', 'min_price' => 1.5, 'max_price' => 3000000]))
+            ->assertUnprocessable()->assertSeeText('Harga minimum harus berupa bilangan rupiah bulat yang valid.')
+            ->assertViewHas('priceInputs', ['min_price' => '1.5', 'max_price' => '3000000'])
+            ->assertViewHas('filters', fn (array $values) => $values['q'] === 'Rumah uji' && $values['period'] === 'bulan');
         $this->get(route('catalog.index', ['facilities' => ['Parkir']]))->assertUnprocessable();
     }
 
