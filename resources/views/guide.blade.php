@@ -21,7 +21,7 @@
             ['title' => 'Terbit dan perbarui', 'description' => 'Penawaran dapat terbit setelah disetujui. Setiap perubahan yang diajukan pemilik ditinjau kembali.'],
         ];
         $requirements = [
-            ['icon' => 'o-document-text', 'title' => 'Informasi properti', 'text' => 'Cantumkan informasi yang jelas, akurat, dan sesuai dengan kondisi yang disampaikan.'],
+            ['icon' => 'o-document-text', 'title' => 'Informasi properti', 'text' => 'Untuk rumah, kos, dan ruko, cantumkan jumlah kamar tidur dan kamar mandi jika diketahui. Gunakan 0 jika memang tidak ada. Tanah tidak memerlukan spesifikasi kamar.'],
             ['icon' => 'o-photo', 'title' => 'Foto properti', 'text' => 'Sertakan 1–5 foto JPG, JPEG, PNG, atau WebP dengan ukuran maksimal 2 MB per foto saat diunggah.'],
             ['icon' => 'o-banknotes', 'title' => 'Harga dan periode sewa', 'text' => 'Cantumkan satu harga rupiah bulat dengan periode bulanan atau tahunan.'],
             ['icon' => 'o-map-pin', 'title' => 'Lokasi dan alamat', 'text' => 'Pilih kecamatan dan desa/kelurahan di Balangan, lalu cantumkan alamat lengkap.'],

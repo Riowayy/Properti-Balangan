@@ -16,6 +16,8 @@ Memusatkan informasi penawaran, membantu pemilik mengajukan/mengelola penawaran,
 | F07 | Pendukung empat proses | Satu login untuk admin/pemilik, logout dan profil sendiri. Admin membuat akun, membantu reset kata sandi, menonaktifkan akun, dan mengelola identitas pemilik serta kategori/fasilitas. Akun nonaktif kehilangan akses login dan sesi privat yang sudah ada. RBAC dan Policies berlaku di server. |
 
 ## Halaman
+
+P03 V1.2 menampilkan spesifikasi kamar yang tercatat sebelum deskripsi. Kartu P01/P02/P06 dan popup P06 menampilkan spesifikasi yang sama jika relevan. A04 dan O02 menyediakan field opsional jumlah kamar tidur dan kamar mandi untuk Rumah, Kos, dan Ruko sesuai F01. P02 menyediakan Terbaru, Harga Terendah, dan Harga Tertinggi. Urutan harga memerlukan satu periode, mempertahankan filter aktif, dan kembali ke halaman pertama.
 Publik: beranda/katalog (dapat digabung), detail, login. Pemilik: dashboard/daftar properti saya, form buat/edit, status dan catatan review (boleh menyatu), profil. Admin: dashboard/antrean, detail review, daftar/form properti, pemilik dan akun (boleh menyatu), kategori/fasilitas, profil.
 
 ## Matriks akses

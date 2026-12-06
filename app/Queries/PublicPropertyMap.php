@@ -25,7 +25,7 @@ class PublicPropertyMap
                 'id', 'title', 'property_category_id', 'village_id', 'latitude', 'longitude',
                 'location_is_demo', 'location_consent_at', 'location_consent_revoked_at',
                 'location_consented_latitude', 'location_consented_longitude',
-                'rental_price', 'rental_period',
+                'rental_price', 'rental_period', 'bedrooms', 'bathrooms',
             ]);
 
         $markers = [];
@@ -41,7 +41,7 @@ class PublicPropertyMap
                 'photo' => $property->primaryImage ? route('catalog.photo', [$property, $property->primaryImage]) : null,
                 'detail' => route('catalog.show', $property),
                 'mapped' => $coordinates !== null,
-            ];
+            ] + $property->roomCounts();
             $listings[] = $listing;
             if ($coordinates !== null) {
                 $markers[] = $coordinates + $listing + [

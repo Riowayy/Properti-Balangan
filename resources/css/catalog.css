@@ -130,7 +130,7 @@
 .catalog-input:focus { outline: 2px solid var(--home-icon); outline-offset: 2px; }
 .catalog-input::placeholder, .catalog-search input::placeholder { color: var(--home-muted); opacity: 1; }
 .catalog-input:disabled { border-color: var(--home-line); background: var(--home-tint); color: var(--home-muted); cursor: not-allowed; opacity: 1; }
-.catalog-input option, .catalog-sort option { background: var(--home-surface); color: var(--home-ink); }
+.catalog-input option { background: var(--home-surface); color: var(--home-ink); }
 .catalog-select { position: relative; }
 .catalog-select select { appearance: none; padding-inline: 2.15rem 1.95rem; cursor: pointer; text-overflow: ellipsis; }
 .catalog-select svg { position: absolute; top: 50%; translate: 0 -50%; width: 1rem; height: 1rem; color: var(--home-icon); pointer-events: none; }
@@ -178,9 +178,15 @@ html[data-theme='dark'] .catalog-price-fields [aria-invalid='true'] { --catalog-
 .catalog-results-heading { margin-block: .8rem 1.05rem; }
 .catalog-results-heading h2 { font-size: 1.32rem; line-height: 1.26; font-weight: 800; letter-spacing: -.025em; }
 .catalog-results-heading p { margin-top: .23rem; color: var(--home-muted); font-size: .76rem; }
-.catalog-sort { display: flex; align-items: center; gap: .28rem; padding: .38rem .55rem; font-size: .73rem; }
-.catalog-sort select { width: 100%; min-width: 0; cursor: pointer; font-weight: 750; }
+.catalog-sort { position: relative; font-size: .76rem; }
+.catalog-sort summary { display: flex; align-items: center; min-height: 2.5rem; list-style: none; gap: .45rem; padding: .35rem .65rem; border-radius: inherit; }
+.catalog-sort summary::-webkit-details-marker { display: none; }
+.catalog-sort summary > span { color: var(--home-muted); }
 .catalog-sort svg { flex: none; width: .92rem; height: .92rem; color: var(--home-icon); }
+.catalog-sort-options { position: absolute; top: calc(100% + .3rem); inset-inline-end: 0; z-index: 5; min-width: 100%; padding: .23rem; border: 1px solid var(--home-control-line); border-radius: .5rem; background: var(--home-surface); box-shadow: 0 5px 14px #35221926; }
+.catalog-sort-options button { display: block; width: 100%; padding: .5rem .6rem; text-align: start; border-radius: .3rem; white-space: nowrap; min-height: 2.5rem; }
+.catalog-sort-options button:is(:hover, [aria-pressed='true']) { background: var(--home-hover); }
+.catalog-sort-options button[aria-pressed='true'] { color: var(--home-link); font-weight: 800; }
 
 .catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .catalog-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
@@ -305,6 +311,7 @@ html[data-theme='dark'] .catalog-card-status { color: #a9e0ad; background: #243b
 .catalog-detail-card h2 { display: flex; align-items: center; gap: .6rem; margin-bottom: .75rem; font-size: 1.08rem; font-weight: 800; }
 .catalog-detail-card h2 svg { width: 1.2rem; height: 1.2rem; flex: none; color: var(--home-icon); }
 .catalog-detail-description > p, .catalog-payment-terms p, .catalog-detail-address > p { font-size: .86rem; line-height: 1.65; overflow-wrap: anywhere; }
+.catalog-detail-specifications .property-rooms { font-size: .86rem; gap: .5rem 1rem; }
 .catalog-payment-terms { margin-top: .9rem; padding-top: .75rem; border-top: 1px solid var(--home-line); }
 .catalog-payment-terms h3 { margin-bottom: .25rem; font-size: .8rem; font-weight: 800; }
 .catalog-detail-facilities ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; padding: 0; list-style: none; }
@@ -360,7 +367,8 @@ html[data-theme='dark'] .catalog-card-status { color: #a9e0ad; background: #243b
     .catalog-detail-main, .catalog-detail-aside { display: contents; }
     .catalog-gallery { order: 0; }
     .catalog-detail-offer { order: 1; }
-    .catalog-detail-description { order: 2; }
+    .catalog-detail-specifications, .catalog-detail-description { order: 2; }
+    .catalog-detail-specifications { align-self: stretch; }
     .catalog-detail-facilities { order: 3; }
     .catalog-detail-address { order: 4; }
     .catalog-detail-owner { order: 5; }

@@ -1,5 +1,34 @@
 import '../css/app.css';
 document.addEventListener('alpine:init', () => {
+    window.Alpine.data('catalogFilters', (district, period, villages, sort, expanded) => ({
+        district, period, villages, sort, expanded,
+        pendingSort: null,
+
+        changePeriod(value) {
+            this.period = value;
+            if (!value) {
+                this.sort = 'latest';
+            } else if (this.pendingSort) {
+                this.applySort(this.pendingSort);
+            }
+        },
+
+        applySort(value) {
+            this.$refs.sortMenu.open = false;
+            if (value !== 'latest' && !this.period) {
+                this.pendingSort = value;
+                this.expanded = true;
+                this.$nextTick(() => this.$refs.monthlyPeriod.focus());
+                return;
+            }
+
+            this.pendingSort = null;
+            this.sort = value;
+            this.$refs.sortTrigger.focus({ preventScroll: true });
+            this.$nextTick(() => this.$refs.sort.form.requestSubmit());
+        },
+    }));
+
     window.Alpine.data('homePreview', wire => ({
         keyword: '',
         applied: {},

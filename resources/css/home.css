@@ -54,6 +54,11 @@ html[data-theme='dark'] .home-skip { background: var(--home-accent); color: var(
 .home-page :is(section, form)[id] { scroll-margin-top: 1rem; }
 .home-page .btn { font-family: inherit; text-shadow: none; }
 
+.property-rooms { display: flex; flex-wrap: wrap; gap: .22rem .7rem; margin-top: .32rem; color: var(--home-muted); font-size: .71rem; }
+.property-rooms li { display: inline-flex; align-items: center; gap: .24rem; }
+.property-rooms svg { flex: none; width: 1rem; height: 1rem; color: var(--home-icon); }
+.property-rooms b { font-weight: 800; color: var(--home-ink); }
+
 .home-container {
     width: min(calc(100% - 2.5rem), 75rem);
     margin-inline: auto;

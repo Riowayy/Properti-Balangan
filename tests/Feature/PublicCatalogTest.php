@@ -113,6 +113,9 @@ class PublicCatalogTest extends TestCase
             'period' => 'bulan', 'min_price' => 1400000, 'max_price' => 3000000, 'facilities' => ['Garasi', 'Wi-Fi'],
         ];
 
+        $this->get(route('catalog.index', $filters + ['sort' => 'latest']))->assertOk()
+            ->assertViewHas('properties', fn ($items) => $items->getCollection()->modelKeys() === [$expensive->id, $cheap->id]);
+
         foreach (['price_asc' => [$cheap->id, $expensive->id], 'price_desc' => [$expensive->id, $cheap->id]] as $sort => $expected) {
             $response = $this->get(route('catalog.index', $filters + ['sort' => $sort]))->assertOk();
             $this->assertSame($expected, $response->viewData('properties')->getCollection()->modelKeys());
@@ -130,6 +133,39 @@ class PublicCatalogTest extends TestCase
             ->assertViewHas('priceInputs', ['min_price' => '1.5', 'max_price' => '3000000'])
             ->assertViewHas('filters', fn (array $values) => $values['q'] === 'Rumah uji' && $values['period'] === 'bulan');
         $this->get(route('catalog.index', ['facilities' => ['Parkir']]))->assertUnprocessable();
+    }
+
+    public function test_public_room_counts_keep_zero_omit_unknown_and_reject_land_specifications(): void
+    {
+        $home = $this->offer('Rumah spesifikasi uji');
+        $home->setRoomCounts('0', null);
+        $home->setLocationCoordinates(-2.33, 115.47);
+        $home->recordLocationConsent('Uji');
+        $home->save();
+        $land = $this->offer('Tanah spesifikasi uji', ['property_category_id' => PropertyCategory::where('name', 'Tanah')->sole()->id]);
+        $this->assertSame(['bedrooms' => 0, 'bathrooms' => null], $home->refresh()->roomCounts());
+        $this->assertSame(['bedrooms' => null, 'bathrooms' => null], $land->roomCounts());
+
+        foreach ([[$home, -1], [$home, 1.5], [$home, 65536], [$land, 0]] as [$property, $count]) {
+            try {
+                $property->setRoomCounts($count, null);
+                $this->fail('Spesifikasi kamar tidak valid diterima.');
+            } catch (ValidationException $exception) {
+                $this->assertArrayHasKey('bedrooms', $exception->errors());
+            }
+        }
+
+        $this->get(route('catalog.show', ['property' => $home, 'sort' => 'price_asc', 'period' => 'bulan']))
+            ->assertOk()->assertSeeText('Detail Properti')->assertSeeText('Spesifikasi Properti')
+            ->assertSeeInOrder(['Spesifikasi Properti', 'Deskripsi properti'])
+            ->assertSeeText('0 kamar tidur')->assertDontSeeText('kamar mandi')
+            ->assertSee('sort=price_asc&amp;period=bulan', false);
+        $this->get(route('catalog.show', $land))->assertOk()->assertDontSeeText('Spesifikasi Properti');
+        $this->get(route('catalog.index'))->assertOk()->assertSeeText('0 kamar tidur');
+        $this->get(route('region'))->assertOk()->assertSeeText('0 kamar tidur');
+        $marker = (new PublicPropertyMap)->get()['markers'][0];
+        $this->assertSame(0, $marker['bedrooms']);
+        $this->assertNull($marker['bathrooms']);
     }
 
     public function test_catalog_paginates_nine_items_and_preserves_search_and_home_filter_integration(): void

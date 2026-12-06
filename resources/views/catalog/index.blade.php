@@ -7,6 +7,7 @@
         ->contains(fn ($value) => $value !== null && $value !== '' && $value !== []);
     $returnFilters = array_filter($filters, fn ($value) => $value !== null && $value !== '' && $value !== []);
     $priceError = $filterErrors->first('min_price') ?: $filterErrors->first('max_price') ?: $filterErrors->first('period');
+    $sortOptions = ['latest' => 'Terbaru', 'price_asc' => 'Harga Terendah', 'price_desc' => 'Harga Tertinggi'];
     $facilityIcons = [
         'Garasi' => 'o-home-modern', 'Wi-Fi' => 'o-wifi', 'Dapur' => 'o-fire',
         'AC' => 'o-sun', 'Furniture' => 'o-archive-box', 'Akses Jalan' => 'o-map',
@@ -30,8 +31,9 @@
     </header>
 
     <form action="{{ route('catalog.index') }}" method="get" class="catalog-container catalog-layout"
-        x-data="{ district: @js($filters['district']), period: @js($filters['period']), villages: @js($villageOptions) }">
-        <aside class="catalog-sidebar" x-data="{ expanded: @js($filterErrors->any()) }" aria-labelledby="judul-filter">
+        x-data="catalogFilters(@js($filters['district']), @js($filters['period']), @js($villageOptions), @js($filters['sort']), @js($filterErrors->any()))">
+        <input type="hidden" name="sort" x-ref="sort" x-bind:value="sort" value="{{ $filters['sort'] }}">
+        <aside class="catalog-sidebar" aria-labelledby="judul-filter">
             <button class="catalog-filter-toggle" type="button" aria-controls="panel-filter"
                 x-bind:aria-expanded="expanded" x-on:click="expanded = !expanded">
                 <x-icon name="o-adjustments-horizontal" aria-hidden="true" /> Filter Pencarian
@@ -89,11 +91,13 @@
                     @foreach (['' => 'Semua Periode', 'bulan' => 'Bulanan', 'tahun' => 'Tahunan'] as $value => $label)
                         <label class="catalog-check">
                             <input type="radio" name="period" value="{{ $value }}" x-model="period"
-                                x-on:change="if (!$el.value) $refs.sort.value = 'latest'"
+                                x-on:change="changePeriod($el.value)"
+                                @if ($value === 'bulan') x-ref="monthlyPeriod" @endif
                                 @checked($filters['period'] === $value)>
                             {{ $label }}
                         </label>
                     @endforeach
+                    <p class="catalog-field-error" role="status" x-cloak x-show="pendingSort">Pilih Bulanan atau Tahunan untuk menerapkan urutan harga.</p>
                 </fieldset>
 
                 <fieldset class="catalog-filter-group">
@@ -155,15 +159,22 @@
                         <p>{{ $properties->firstItem() ? 'Menampilkan '.$properties->firstItem().'–'.$properties->lastItem().' dari '.$properties->total().' properti' : $properties->total().' properti ditemukan' }}</p>
                     @endif
                 </div>
-                <label class="catalog-sort">
-                    <x-icon name="o-bars-arrow-down" aria-hidden="true" />
-                    <span>Urutkan</span>
-                    <select name="sort" aria-label="Urutkan properti" x-ref="sort" x-on:change="$el.form.requestSubmit()">
-                        <option value="latest" @selected($filters['sort'] === 'latest')>Terbaru</option>
-                        <option value="price_asc" x-bind:disabled="!period" @disabled($filters['period'] === '') @selected($filters['sort'] === 'price_asc')>Harga terendah</option>
-                        <option value="price_desc" x-bind:disabled="!period" @disabled($filters['period'] === '') @selected($filters['sort'] === 'price_desc')>Harga tertinggi</option>
-                    </select>
-                </label>
+                <details class="catalog-sort" x-ref="sortMenu" x-on:click.outside="$el.open = false"
+                    x-on:keydown.escape.stop.prevent="$el.open = false; $refs.sortTrigger.focus()">
+                    <summary x-ref="sortTrigger">
+                        <x-icon name="o-bars-arrow-down" aria-hidden="true" />
+                        <span>Urutkan</span>
+                        <strong x-text="@js($sortOptions)[sort]">{{ $sortOptions[$filters['sort']] }}</strong>
+                        <x-icon name="o-chevron-down" aria-hidden="true" />
+                    </summary>
+                    <div class="catalog-sort-options">
+                        @foreach ($sortOptions as $value => $label)
+                            <button type="button" x-on:click="applySort(@js($value))" x-bind:aria-pressed="sort === @js($value)">
+                                {{ $label }}
+                            </button>
+                        @endforeach
+                    </div>
+                </details>
             </div>
 
             @if ($filterErrors->any())
@@ -205,6 +216,8 @@
                             <div class="catalog-card-body">
                                 <h3>{{ $property->title }}</h3>
                                 <p class="catalog-card-location"><x-icon name="o-map-pin" aria-hidden="true" /> {{ $property->village->name }}, {{ $property->village->district->name }}</p>
+                                @php($rooms = $property->roomCounts())
+                                <x-property-rooms :bedrooms="$rooms['bedrooms']" :bathrooms="$rooms['bathrooms']" />
                                 <ul class="catalog-card-facilities" aria-label="Fasilitas">
                                     @foreach ($property->facilities->sortBy(fn ($facility) => array_search($facility->name, $facilities, true))->take(3) as $facility)
                                         <li><x-icon :name="$facilityIcons[$facility->name] ?? 'o-check'" aria-hidden="true" /> {{ $facility->name }}</li>

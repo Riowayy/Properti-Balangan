@@ -103,6 +103,8 @@ Katalog, detail dasar, foto, dan pengalihan WhatsApp memakai scope publik yang s
 
 ## P03 detail properti M5.7.4
 
+P03 V1.2 menambahkan spesifikasi kamar opsional. Migrasi berhasil diterapkan, di-rollback, dan diterapkan ulang pada MariaDB uji sebelum diterapkan lokal. Data lama dipertahankan dan hanya fixture demo yang kemudian diisi lewat seeder. Playwright pada port 8000 membandingkan urutan tiga pilihan P02 dengan data MariaDB, lalu memeriksa reset pagination, breadcrumb, kartu dan popup P06, serta kedua tema pada 1440 dan 390 px. PHPUnit lulus 30 tes dengan 704 asersi.
+
 P03 menyajikan galeri responsif hingga lima foto, modal pembesar, breadcrumb yang membawa filter asal, harga/periode, detail penawaran, fasilitas, alamat, identitas pemilik dan WhatsApp. Tidak ada data baru atau aturan visibilitas baru: detail, foto, dan kontak tetap memakai `visibleToPublic`. [Baseline P03](../DESIGN.md#p03--detail-properti) · [Cakupan tes](TEST_PLAN.md).
 
 Build Vite dan Pint lulus; seluruh PHPUnit lulus 25 tes/608 asersi, termasuk `PublicCatalogTest` 3 tes/100 asersi di MariaDB uji. Playwright memverifikasi 1536 px dan 390 px, tema terang/Neutral Dark, galeri lima foto, modal Escape/panah, navigasi breadcrumb dengan filter, tujuan WhatsApp, dan tidak ada overflow. Asset CSS/font dimuat dari manifest build; tidak ada `public/hot`. Fixture dan berkas sementara dibersihkan. Browser eksternal WhatsApp berakhir di nomor pemilik uji; pesan console hanya berasal dari web app WhatsApp yang tidak mendukung manifest/handler browser uji.

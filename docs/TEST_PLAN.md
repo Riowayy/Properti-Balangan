@@ -31,6 +31,8 @@ Black Box Testing adalah pengujian fungsional penelitian. Feature tests dan Play
 
 ## Pelaksanaan teknis
 
+- P03 V1.2 memeriksa migrasi nullable dan rollback di DB uji, nilai 0 dan NULL, penolakan pecahan/negatif dan spesifikasi Tanah, serta filter yang tetap terbawa di breadcrumb. Verifikasi urutan P02 membandingkan hasil sebenarnya berdasarkan harga dan waktu terbit, memeriksa reset halaman, dan menguji penjagaan periode sebelum pengurutan harga diterapkan.
+
 - M5.7.7A memeriksa pasangan koordinat, perubahan/pencabutan izin, pengecualian titik demo di luar lokal, scope publik P02/P03, fallback P03, dan validitas GeoJSON. M5.7.7B menambah regresi filter Livewire, pasangan wilayah aktif, harga per periode, serta penolakan penawaran privat. Pemeriksaan Playwright mencakup tile OSM, drawer, hasil kosong, sinkronisasi kartu dan popup, cluster, zoom, fullscreen, dan tampilan kedua tema.
 - Gunakan database testing terpisah dan data dummy; cek target DB sebelum seeding/reset. Jangan menggunakan data nyata/production. Feature tests untuk policy, workflow, public scope, validation; lint hanya file terkait.
 - `DomainSchemaTest` memeriksa 10 tabel, FK dan indeks pendukung, serta penolakan data yang melanggar CHECK atau UNIQUE. Uji skema bersifat teknis dan tidak mengisi hasil kasus Black Box penelitian.

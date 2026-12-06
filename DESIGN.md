@@ -75,6 +75,12 @@ Baseline M5.7.4 memakai [referensi P03](docs/design/P03-%20Detail-Properti.png),
 | Batas tampilan | Tidak menampilkan wishlist, status verifikasi, atau atribut yang tidak tersimpan pada skema. Foto, kontak, dan detail lokasi tetap berada pada halaman detail yang hanya dapat diakses melalui scope publik yang sama dengan katalog. |
 | Seluler | Galeri dan thumbnail dapat dipakai dengan sentuhan. Ringkasan harga dan kontak mengikuti galeri; kartu pemilik dan lokasi mengikuti informasi alamat. Semua panel tersusun satu kolom tanpa overflow. |
 
+### P03 V1.2 dan refinement pengurutan katalog
+
+- Breadcrumb berisi **Katalog › Detail Properti**. Tautan Katalog membawa kembali filter, urutan, dan halaman asal.
+- Spesifikasi kamar muncul sebelum deskripsi. Kartu P01/P02/P06 dan popup P06 memakai ikon dan label kamar yang sama. Tampilkan 0 jika tercatat, sembunyikan nilai kosong dan kategori Tanah.
+- Dropdown **Urutkan** di P02 memakai panel pilihan dengan token terang dan Neutral Dark. Terapkan pilihan ke hasil saat periode sudah dipilih, atau buka panel periode dengan petunjuk jika pengguna memilih urutan harga tanpa periode.
+
 ## P04 — Tentang Kami
 
 P04 mengikuti [referensi Tentang Kami](docs/design/p04-tentang-kami.png), berbagi navbar, footer, Plus Jakarta Sans, Heroicons, dan token tema P01 V1.2.

@@ -79,6 +79,12 @@ class TemporaryDemoSeeder extends Seeder
                 $property = Property::query()->withTrashed()->firstOrNew(['title' => $markedTitle]);
                 $property->property_owner_id = $owners[intdiv($index, 4)]->id;
                 $property->property_category_id = $categories[$category];
+                $property->setRoomCounts(...match ($category) {
+                    'Rumah' => [$index + 2, $index === 0 ? 1 : 2],
+                    'Kos' => [1, $index === 5 ? null : 1],
+                    'Ruko' => [0, 1],
+                    default => [null, null],
+                });
                 $property->village_id = $villageId;
                 $property->title = $markedTitle;
                 $property->description = 'Listing ilustrasi untuk review lokal. Data lokasi, harga, dan kontak ini hanya contoh demo.';

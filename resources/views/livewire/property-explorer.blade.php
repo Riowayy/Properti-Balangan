@@ -52,6 +52,7 @@
                                 <span class="region-result-type">{{ $listing['category'] }}</span>
                                 <h3><a href="{{ $listing['detail'] }}">{{ $listing['title'] }}</a></h3>
                                 <p>{{ $listing['place'] }}</p>
+                                <x-property-rooms :bedrooms="$listing['bedrooms']" :bathrooms="$listing['bathrooms']" />
                                 <strong>{{ $listing['price'] }}</strong>
                                 @if ($listing['mapped'])
                                     <button type="button" data-focus-property="{{ $listing['id'] }}" class="region-text-action" @click="$wire.drawer = false">Lihat di peta</button>
@@ -76,6 +77,7 @@
         <div class="region-map-frame" data-map-frame wire:ignore>
             <div class="region-map" data-property-map role="region" aria-label="Peta properti interaktif"></div>
             <script type="application/json" data-initial-markers>@json($results['markers'])</script>
+            <template data-marker-room-counts><x-property-rooms :bedrooms="0" :bathrooms="0" /></template>
             <div class="region-map-tools" aria-label="Kontrol tampilan peta">
                 <x-button icon="o-arrows-pointing-out" class="btn-square" data-map-fullscreen aria-label="Layar penuh" title="Layar penuh" />
                 <x-button icon="o-arrow-path" class="btn-square" data-map-reset aria-label="Atur ulang tampilan peta" title="Atur ulang tampilan peta" />

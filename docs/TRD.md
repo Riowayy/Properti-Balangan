@@ -57,6 +57,10 @@ Gunakan dropdown kecamatan dan desa/kelurahan bertingkat. Saat kecamatan berubah
 
 P02 memakai satu scope `visibleToPublic` sesuai [ERD](ERD.md) pada katalog, detail, foto privat, dan pengalihan WhatsApp. Foto dan halaman publik memakai `Cache-Control: private, no-store` agar pembaruan visibilitas berlaku saat permintaan berikutnya. Form GET membawa filter melalui URL, memvalidasi pasangan wilayah, dan membatasi filter serta pengurutan harga ke periode yang dipilih. Katalog memuat sembilan properti per halaman dengan foto utama, lokasi, kategori, dan fasilitas. Rekam persetujuan dan perubahan status melalui transaksi sesuai A04–A05 saat pengelolaan penawaran diterapkan.
 
+P03 V1.2 menambah dua kolom nullable untuk jumlah kamar. Setelah kategori tervalidasi, form A04/O02 menggunakan `Property::setRoomCounts()` untuk menerima hanya bilangan bulat nonnegatif dalam batas skema dan menolak spesifikasi yang terisi pada kategori yang tidak relevan. `roomCounts()` membedakan NULL dan 0 serta menyaring berdasarkan kategori pada pembacaan publik. `PublicPropertyMap` mengambil kedua spesifikasi dari scope publik yang sama.
+
+Dropdown pengurutan katalog memakai disclosure `details` dengan tombol pilihan. Pilihan harga tanpa periode menampilkan petunjuk pada panel filter. Pilihan sah mengirim form GET yang sama tanpa parameter halaman. SQL membandingkan harga dalam periode yang sama, dengan `published_at` dan `id` sebagai pengurutan lanjutan yang stabil.
+
 ## Aset Vite untuk preview lokal
 
 Untuk memeriksa tampilan di port 8000, jalankan `npm run build` dan buka aplikasi Laravel dengan `VITE_HMR=false` (default). Laravel membaca manifest build sekalipun `public/hot` masih ada. HMR hanya aktif di lingkungan `local` jika `VITE_HMR=true` dan Vite sedang berjalan. Bila konfigurasi Laravel pernah di-cache, jalankan `php artisan config:clear` setelah mengganti mode.

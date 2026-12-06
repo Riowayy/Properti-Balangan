@@ -59,7 +59,7 @@ export async function createPropertyMap(container) {
 
 const symbols = { Rumah: 'R', Kos: 'K', Ruko: 'U', Tanah: 'T' };
 
-function popupContent(property) {
+function popupContent(property, roomTemplate) {
     const content = document.createElement('article');
     content.className = 'region-popup';
     if (property.photo) {
@@ -76,6 +76,14 @@ function popupContent(property) {
         element.textContent = value;
         content.append(element);
     }
+    const rooms = roomTemplate.content.firstElementChild.cloneNode(true);
+    for (const row of rooms.querySelectorAll('[data-room-count]')) {
+        const count = property[row.dataset.roomCount];
+        if (count == null) row.remove();
+        else row.querySelector('b').textContent = count;
+    }
+    if (rooms.childElementCount) content.append(rooms);
+
     const link = document.createElement('a');
     link.href = property.detail;
     link.textContent = 'Lihat detail';
@@ -86,6 +94,7 @@ function popupContent(property) {
 async function initExplorer(explorer) {
     const frame = explorer.querySelector('[data-map-frame]');
     const status = frame.querySelector('[data-map-status]');
+    const roomTemplate = frame.querySelector('[data-marker-room-counts]');
     const markerIndex = new Map();
     let selection = null;
     let villageLayer;
@@ -131,7 +140,11 @@ async function initExplorer(explorer) {
             }) : markerIcon;
             const marker = L.marker([property.latitude, property.longitude], {
                 icon, title: property.title, alt: property.title,
-            }).bindPopup(() => popupContent(property), { maxWidth: 220 });
+            }).bindPopup(() => popupContent(property, roomTemplate), {
+                maxWidth: 220,
+                autoPanPaddingTopLeft: [12, 60],
+                autoPanPaddingBottomRight: [12, 20],
+            });
             marker.on('popupopen popupclose', event => {
                 const card = explorer.querySelector('[data-property-card="' + property.id + '"]');
                 card?.classList.toggle('is-selected', event.type === 'popupopen');

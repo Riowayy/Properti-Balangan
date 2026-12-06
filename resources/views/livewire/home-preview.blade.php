@@ -8,12 +8,12 @@
         ['period', 'Periode', 'o-calendar-days', $periods],
     ];
     $previews = [
-        ['Rumah Minimalis Modern', 'Paringin', 'Rumah', '2.500.000', 'bulan', 'rumah-modern'],
-        ['Rumah 2 Lantai', 'Paringin Selatan', 'Rumah', '30.000.000', 'tahun', 'rumah-dua-lantai'],
-        ['Rumah Tipe 45', 'Batu Mandi', 'Rumah', '1.750.000', 'bulan', 'rumah-tipe-45'],
-        ['Kos dengan Teras', 'Lampihong', 'Kos', '750.000', 'bulan', 'kos'],
-        ['Tanah Tepi Jalan', 'Awayan', 'Tanah', '15.000.000', 'tahun', 'tanah'],
-        ['Ruko Satu Lantai', 'Halong', 'Ruko', '24.000.000', 'tahun', 'ruko'],
+        ['Rumah Minimalis Modern', 'Paringin', 'Rumah', '2.500.000', 'bulan', 'rumah-modern', 3, 2],
+        ['Rumah 2 Lantai', 'Paringin Selatan', 'Rumah', '30.000.000', 'tahun', 'rumah-dua-lantai', 4, 2],
+        ['Rumah Tipe 45', 'Batu Mandi', 'Rumah', '1.750.000', 'bulan', 'rumah-tipe-45', 2, 1],
+        ['Kos dengan Teras', 'Lampihong', 'Kos', '750.000', 'bulan', 'kos', 1, 1],
+        ['Tanah Tepi Jalan', 'Awayan', 'Tanah', '15.000.000', 'tahun', 'tanah', null, null],
+        ['Ruko Satu Lantai', 'Halong', 'Ruko', '24.000.000', 'tahun', 'ruko', 0, 1],
     ];
 @endphp
 
@@ -78,7 +78,7 @@
 
         <p class="sr-only" role="status" x-text="announcement"></p>
         <div class="home-preview-grid" x-ref="cards">
-            @foreach ($previews as [$name, $district, $category, $price, $period, $image])
+            @foreach ($previews as [$name, $district, $category, $price, $period, $image, $bedrooms, $bathrooms])
                 <article class="home-card"
                     data-name="{{ $name }}" data-district="{{ $district }}" data-category="{{ $category }}"
                     data-price="Rp {{ $price }}" data-period="{{ $period }}" data-image="{{ asset("images/beranda/$image.webp") }}"
@@ -90,6 +90,7 @@
                     <div class="home-card-content">
                         <h3>{{ $name }}</h3>
                         <p class="home-card-location"><x-icon name="o-map-pin" class="size-3.5" aria-hidden="true" /> {{ $district }}, Balangan</p>
+                        <x-property-rooms :$bedrooms :$bathrooms />
                         <p class="home-card-price"><strong>Rp {{ $price }}</strong> <span>/{{ $period }}</span></p>
                         <x-button label="Lihat Detail" icon-right="o-arrow-right" type="button" class="home-detail"
                             aria-label="Lihat detail {{ $name }}" x-on:click="openPreview($el.closest('article').dataset)" />

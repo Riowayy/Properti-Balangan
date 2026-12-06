@@ -36,6 +36,8 @@ Kolom persetujuan pada `properties` semuanya nullable sebelum dicatat. Persetuju
 
 ## Constraint dan relasi
 
+- **Spesifikasi kamar.** `properties.bedrooms` dan `properties.bathrooms` adalah `SMALLINT UNSIGNED NULL`. Data lama tetap NULL. Server memvalidasi bilangan bulat 0–65.535 untuk Rumah, Kos, dan Ruko. Pada Tanah, kedua kolom harus kosong lewat alur input dan pembacaan publik mengabaikannya.
+
 - **Koordinat M5.7.7A.** `latitude` dan `longitude` DECIMAL(9,6) nullable. CHECK mewajibkan pasangan lengkap atau keduanya kosong, lintang ±90 dan bujur ±180. Persetujuan lokasi mempunyai `location_consent_at`, `location_consent_revoked_at` (TIMESTAMP nullable) dan `location_consent_note` (TEXT nullable). Pasangan DECIMAL(9,6) nullable `location_consented_latitude` dan `location_consented_longitude` mengikat persetujuan pada titik dan wajib cocok bila persetujuan tercatat. `location_is_demo` BOOLEAN default false hanya ditetapkan oleh seeder demo. Migrasi tidak mengisi koordinat lama.
 
 - **Identitas dan wilayah.** FK unik yang nullable membatasi satu akun ke paling banyak satu identitas dan membolehkan pemilik tanpa akun. Policy dan service memeriksa role `owner` saat pengaitan. CHECK membatasi `is_active` pada akun dan desa/kelurahan ke 0 atau 1. Kode wilayah bertitik dibatasi ke awalan Balangan `63.11`. Tipe desa/kelurahan mengikuti digit awal segmen terakhir. Penawaran menyimpan `village_id` saja dan mengambil kecamatan dari `villages.district_id`. Saat alur input diimplementasikan, server memvalidasi pasangan wilayah dan pilihan aktif. FK `ON DELETE RESTRICT` mempertahankan relasi dengan penawaran terhapus.

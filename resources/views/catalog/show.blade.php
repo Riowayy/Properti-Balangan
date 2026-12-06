@@ -23,11 +23,10 @@
             'Security' => 'o-shield-check', 'Angkutan Sampah' => 'o-trash',
         ];
         $breadcrumbs = [
-            ['label' => 'Beranda', 'link' => route('home'), 'icon' => 'o-home'],
             ['label' => 'Katalog', 'link' => $catalogUrl],
-            ['label' => $property->category->name, 'link' => route('catalog.index', ['category' => $property->category->name])],
-            ['label' => $property->title],
+            ['label' => 'Detail Properti'],
         ];
+        $rooms = $property->roomCounts();
     @endphp
 
     <article class="catalog-container catalog-detail-page" x-data="{
@@ -79,6 +78,13 @@
                         </div>
                     @endif
                 </section>
+
+                @if ($rooms['bedrooms'] !== null || $rooms['bathrooms'] !== null)
+                    <section class="catalog-detail-card catalog-detail-specifications">
+                        <h2><x-icon name="o-clipboard-document-list" aria-hidden="true" /> Spesifikasi Properti</h2>
+                        <x-property-rooms :bedrooms="$rooms['bedrooms']" :bathrooms="$rooms['bathrooms']" />
+                    </section>
+                @endif
 
                 <section class="catalog-detail-card catalog-detail-description">
                     <h2><x-icon name="o-document-text" aria-hidden="true" /> Deskripsi properti</h2>

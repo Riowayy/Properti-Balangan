@@ -46,3 +46,7 @@ Saat pending, pemilik tidak dapat mengubah pengajuan. Admin mengembalikan revisi
 - Admin mengelola kategori dan fasilitas. Pilihan fasilitas P02 adalah Garasi, Wi-Fi, Dapur, AC, Furniture, Akses Jalan, Security, dan Angkutan Sampah. Filter gabungan mencocokkan semua fasilitas yang dipilih. Entri historis tetap tersimpan agar relasi penawaran lama terjaga.
 
 Keputusan A01–A06 menjadi acuan rancangan. Penerapan skema menunggu otorisasi fase implementasi.
+
+### Spesifikasi kamar P03 V1.2
+
+Rumah, Kos, dan Ruko dapat mencantumkan jumlah kamar tidur dan kamar mandi secara opsional. Nilai harus bilangan bulat nonnegatif. Nilai 0 menyatakan kamar memang tidak ada, sedangkan NULL menyatakan belum dicatat dan tidak ditampilkan. Tanah tidak menerima kedua spesifikasi. Form input admin A04 dan pemilik O02 harus menyembunyikan serta mengosongkan kedua field ketika kategori berubah menjadi Tanah. Input dan perubahan dari pemilik mengikuti aturan review A05.

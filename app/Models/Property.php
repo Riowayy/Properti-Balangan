@@ -32,6 +32,8 @@ class Property extends Model
     {
         return [
             'rental_price' => 'decimal:0',
+            'bedrooms' => 'integer',
+            'bathrooms' => 'integer',
             'rental_period' => RentalPeriod::class,
             'publication_status' => PublicationStatus::class,
             'availability_status' => AvailabilityStatus::class,
@@ -50,6 +52,43 @@ class Property extends Model
             'location_consent_revoked_at' => 'datetime',
             'location_is_demo' => 'boolean',
         ];
+    }
+
+    public function setRoomCounts(mixed $bedrooms, mixed $bathrooms): void
+    {
+        $rules = $this->categorySupportsRooms()
+            ? ['nullable', 'integer', 'min:0', 'max:65535']
+            : ['prohibited'];
+
+        $values = Validator::validate(compact('bedrooms', 'bathrooms'), [
+            'bedrooms' => $rules,
+            'bathrooms' => $rules,
+        ], [
+            '*.prohibited' => 'Spesifikasi kamar hanya berlaku untuk rumah, kos, dan ruko.',
+        ], ['bedrooms' => 'kamar tidur', 'bathrooms' => 'kamar mandi']);
+
+        $this->bedrooms = filled($values['bedrooms'] ?? null) ? (int) $values['bedrooms'] : null;
+        $this->bathrooms = filled($values['bathrooms'] ?? null) ? (int) $values['bathrooms'] : null;
+    }
+
+    /** @return array{bedrooms: ?int, bathrooms: ?int} */
+    public function roomCounts(): array
+    {
+        $eligible = $this->categorySupportsRooms();
+
+        return [
+            'bedrooms' => $eligible ? $this->bedrooms : null,
+            'bathrooms' => $eligible ? $this->bathrooms : null,
+        ];
+    }
+
+    private function categorySupportsRooms(): bool
+    {
+        if ($this->isDirty('property_category_id')) {
+            $this->unsetRelation('category');
+        }
+
+        return in_array($this->category?->name, ['Rumah', 'Kos', 'Ruko'], true);
     }
 
     public function setLocationCoordinates(mixed $latitude, mixed $longitude): void
