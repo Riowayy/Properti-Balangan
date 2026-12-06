@@ -19,6 +19,17 @@ const boundaryFiles = {
     village: '/geo/balangan/villages.geojson',
 };
 
+let pageLifecycle;
+const pageMaps = new Set();
+let previewObserver;
+let initializedPage;
+
+function createMap(container, options) {
+    const map = L.map(container, options);
+    pageMaps.add(map);
+    return map;
+}
+
 export async function loadBalanganBoundary(level) {
     if (!Object.hasOwn(boundaryFiles, level)) {
         throw new Error('Tingkat batas wilayah tidak valid.');
@@ -146,6 +157,7 @@ function setupUserLocation(map, frame, regency, fitRegency) {
         announce('Mencari lokasi Anda…');
         button.disabled = true;
         navigator.geolocation.getCurrentPosition(({ coords: { latitude, longitude, accuracy } }) => {
+            if (!frame.isConnected) return;
             if (!containsPoint(regency, longitude, latitude)) {
                 announce('Lokasi Anda berada di luar Kabupaten Balangan.');
                 return;
@@ -162,7 +174,7 @@ function setupUserLocation(map, frame, regency, fitRegency) {
             // Use the fixed regency view when the point is offscreen.
             if (!map.getBounds().contains(point)) fitRegency();
             announce('Lokasi Anda ditampilkan. Akurasi sekitar ' + Math.round(accuracy) + ' m.');
-        }, ({ code }) => announce({
+        }, ({ code }) => frame.isConnected && announce({
             1: 'Izin lokasi ditolak. Anda tetap dapat menelusuri peta.',
             3: 'Waktu pencarian lokasi habis. Coba lagi.',
         }[code] ?? 'Lokasi tidak dapat ditemukan. Coba lagi.'), { timeout: 10000 });
@@ -198,13 +210,20 @@ function popupContent(property, roomTemplate) {
 
     const link = document.createElement('a');
     link.href = property.detail;
+    link.addEventListener('click', event => {
+        if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        window.Livewire.navigate(property.detail);
+    });
     link.textContent = 'Lihat detail';
     content.append(link);
     return content;
 }
 
 async function initExplorer(explorer) {
+    const signal = pageLifecycle.signal;
     const frame = explorer.querySelector('[data-map-frame]');
+    frame.querySelector('[data-map-tools]').disabled = true;
     const status = frame.querySelector('[data-map-status]');
     const roomTemplate = frame.querySelector('[data-marker-room-counts]');
     const markerIndex = new Map();
@@ -213,19 +232,21 @@ async function initExplorer(explorer) {
     let latest = 0;
     let outline;
     let redraw = null;
-    let pending = { markers: JSON.parse(frame.querySelector('[data-initial-markers]').textContent) };
+    const initial = JSON.parse(frame.querySelector('[data-initial-markers]').textContent);
+    let pending = Array.isArray(initial) ? { markers: initial } : initial;
 
     explorer.addEventListener('p06-results', event => {
         pending = event.detail;
         redraw?.(pending);
-    });
+    }, { signal });
 
     // MarkerCluster 1.x reads Leaflet from the browser global.
     window.L = L;
     const [regency, districts] = await Promise.all([
         loadBalanganBoundary('regency'), loadBalanganBoundary('district'), import('leaflet.markercluster'),
     ]);
-    const map = L.map(frame.querySelector('[data-property-map]'), {
+    if (signal.aborted) return;
+    const map = createMap(frame.querySelector('[data-property-map]'), {
         scrollWheelZoom: false, minZoom: 2, maxZoom: 19, zoomSnap: .25,
     });
     const fitBounds = layer => map.fitBounds(layer.getBounds(), {
@@ -242,6 +263,8 @@ async function initExplorer(explorer) {
 
     const fit = () => fitBounds(selection ?? regency);
     redraw = async ({ markers, district, village }) => {
+        if (signal.aborted) return;
+        frame.querySelector('[data-initial-markers]').textContent = JSON.stringify({ markers, district, village });
         const current = ++latest;
         selection = districts.getLayers().find(layer => layer.feature.properties.code === district);
         outline?.remove();
@@ -279,7 +302,7 @@ async function initExplorer(explorer) {
                 throw error;
             });
             const villageLayer = await villageBoundary;
-            if (current !== latest) return;
+            if (signal.aborted || current !== latest) return;
             const feature = villageLayer.getLayers().find(layer => layer.feature.properties.code === village)?.feature;
             if (feature) {
                 outline = selection = L.geoJSON(feature, {
@@ -288,7 +311,7 @@ async function initExplorer(explorer) {
                 fit();
             }
         } catch {
-            if (current !== latest) return;
+            if (signal.aborted || current !== latest) return;
             status.textContent = 'Batas desa belum dapat dimuat. Peta menampilkan kecamatan.';
             status.hidden = false;
         }
@@ -333,20 +356,20 @@ async function initExplorer(explorer) {
                 syncFullscreen();
             }
         }
-    });
-    document.addEventListener('fullscreenchange', syncFullscreen);
+    }, { signal });
+    document.addEventListener('fullscreenchange', syncFullscreen, { signal });
     document.addEventListener('keydown', event => {
         if (event.key === 'Escape' && frame.classList.contains('region-map-expanded')) {
             frame.classList.remove('region-map-expanded');
             syncFullscreen();
         }
-    });
+    }, { signal });
 }
 
 function initPreview(frame) {
     const container = frame.querySelector('[data-property-map]');
     const point = [Number(container.dataset.latitude), Number(container.dataset.longitude)];
-    const map = L.map(container, {
+    const map = createMap(container, {
         zoomControl: false, keyboard: false, dragging: false, scrollWheelZoom: false,
         touchZoom: false, doubleClickZoom: false, boxZoom: false, tapHold: false,
     }).setView(point, 16);
@@ -354,19 +377,36 @@ function initPreview(frame) {
     setupBasemap(map, frame, true);
 }
 
-const preview = document.querySelector('[data-map-preview]');
-if (preview) {
-    const observer = new IntersectionObserver(([entry]) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
-        initPreview(preview);
-    }, { rootMargin: '160px' });
-    observer.observe(preview);
+function initializePageMaps() {
+    const root = document.querySelector('main');
+    if (root === initializedPage) return;
+    initializedPage = root;
+    pageLifecycle = new AbortController();
+    const preview = document.querySelector('[data-map-preview]');
+    if (preview) {
+        previewObserver = new IntersectionObserver(([entry]) => {
+            if (!entry.isIntersecting) return;
+            previewObserver.disconnect();
+            initPreview(preview);
+        }, { rootMargin: '160px' });
+        previewObserver.observe(preview);
+    }
+
+    const explorer = document.querySelector('[data-explorer]');
+    if (explorer) initExplorer(explorer).catch(() => {
+        if (!explorer.isConnected) return;
+        const status = explorer.querySelector('[data-map-status]');
+        status.textContent = 'Peta tidak dapat dimuat. Daftar properti masih dapat digunakan.';
+        status.hidden = false;
+    });
 }
 
-const explorer = document.querySelector('[data-explorer]');
-if (explorer) initExplorer(explorer).catch(() => {
-    const status = explorer.querySelector('[data-map-status]');
-    status.textContent = 'Peta tidak dapat dimuat. Daftar properti masih dapat digunakan.';
-    status.hidden = false;
+document.addEventListener('livewire:navigating', () => {
+    pageLifecycle?.abort();
+    previewObserver?.disconnect();
+    for (const map of pageMaps) map.remove();
+    pageMaps.clear();
+    initializedPage = null;
 });
+document.addEventListener('livewire:navigated', initializePageMaps);
+initializePageMaps();

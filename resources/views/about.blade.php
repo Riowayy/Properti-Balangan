@@ -66,7 +66,7 @@
                 </div>
                 <div class="about-category-grid">
                     @foreach ($categories as $category)
-                        <a class="about-category" href="{{ route('catalog.index', ['category' => $category['name']]) }}">
+                        <a wire:navigate class="about-category" href="{{ route('catalog.index', ['category' => $category['name']]) }}">
                             <x-icon :name="$category['icon']" aria-hidden="true" />
                             <h3>{{ $category['name'] }}</h3>
                             <p>{{ $category['description'] }}</p>
@@ -90,7 +90,7 @@
                     </div>
                     <ul class="about-district-list">
                         @foreach ($districts as $district)
-                            <li><a href="{{ route('catalog.index', ['district' => $district]) }}"><x-icon name="o-map-pin" aria-hidden="true" />{{ $district }}</a></li>
+                            <li><a wire:navigate href="{{ route('catalog.index', ['district' => $district]) }}"><x-icon name="o-map-pin" aria-hidden="true" />{{ $district }}</a></li>
                         @endforeach
                     </ul>
                 </div>

@@ -3,7 +3,7 @@
         @if ($paginator->onFirstPage())
             <span aria-disabled="true"><x-icon name="o-chevron-left" aria-hidden="true" /><span class="sr-only">Sebelumnya</span></span>
         @else
-            <a href="{{ $paginator->previousPageUrl() }}" rel="prev" aria-label="Sebelumnya"><x-icon name="o-chevron-left" aria-hidden="true" /></a>
+            <a wire:navigate href="{{ $paginator->previousPageUrl() }}" rel="prev" aria-label="Sebelumnya"><x-icon name="o-chevron-left" aria-hidden="true" /></a>
         @endif
 
         @foreach ($elements as $element)
@@ -14,14 +14,14 @@
                     @if ($page === $paginator->currentPage())
                         <span aria-current="page" aria-label="Halaman {{ $page }}">{{ $page }}</span>
                     @else
-                        <a href="{{ $url }}" aria-label="Halaman {{ $page }}">{{ $page }}</a>
+                        <a wire:navigate href="{{ $url }}" aria-label="Halaman {{ $page }}">{{ $page }}</a>
                     @endif
                 @endforeach
             @endif
         @endforeach
 
         @if ($paginator->hasMorePages())
-            <a href="{{ $paginator->nextPageUrl() }}" rel="next" aria-label="Berikutnya"><x-icon name="o-chevron-right" aria-hidden="true" /></a>
+            <a wire:navigate href="{{ $paginator->nextPageUrl() }}" rel="next" aria-label="Berikutnya"><x-icon name="o-chevron-right" aria-hidden="true" /></a>
         @else
             <span aria-disabled="true"><x-icon name="o-chevron-right" aria-hidden="true" /><span class="sr-only">Berikutnya</span></span>
         @endif

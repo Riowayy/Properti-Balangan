@@ -39,7 +39,7 @@
             <div id="panel-filter" class="catalog-filter-panel" x-bind:data-expanded="String(expanded)">
                 <div class="catalog-filter-heading">
                     <h2 id="judul-filter"><x-icon name="o-adjustments-horizontal" aria-hidden="true" /> Filter Pencarian</h2>
-                    <a href="{{ route('catalog.index') }}">Reset</a>
+                    <a wire:navigate href="{{ route('catalog.index') }}">Reset</a>
                 </div>
 
                 <fieldset class="catalog-filter-group">
@@ -133,7 +133,7 @@
 
                 <div class="catalog-filter-actions">
                     <x-button label="Terapkan Filter" icon="o-funnel" type="submit" class="home-primary" />
-                    <a href="{{ route('catalog.index') }}" class="catalog-reset"><x-icon name="o-arrow-path" aria-hidden="true" /> Reset Filter</a>
+                    <a wire:navigate href="{{ route('catalog.index') }}" class="catalog-reset"><x-icon name="o-arrow-path" aria-hidden="true" /> Reset Filter</a>
                 </div>
             </div>
         </aside>
@@ -178,7 +178,7 @@
                     <x-icon name="o-exclamation-circle" class="h-9 w-9" aria-hidden="true" />
                     <h3>Periksa kembali filter</h3>
                     <p>{{ $filterErrors->first() === $priceError ? 'Perbaiki rentang harga di panel filter, lalu coba lagi.' : $filterErrors->first() }}</p>
-                    <a class="home-text-link" href="{{ route('catalog.index') }}">Reset Filter</a>
+                    <a wire:navigate class="home-text-link" href="{{ route('catalog.index') }}">Reset Filter</a>
                 </div>
             @elseif ($properties->isEmpty())
                 <div class="catalog-empty">
@@ -190,7 +190,7 @@
                     @elseif ($hasFilters)
                         <h3>Belum ada properti yang cocok</h3>
                         <p>Hapus filter atau coba kata kunci dan wilayah lain.</p>
-                        <a class="home-text-link" href="{{ route('catalog.index') }}">Lihat semua properti</a>
+                        <a wire:navigate class="home-text-link" href="{{ route('catalog.index') }}">Lihat semua properti</a>
                     @else
                         <h3>Belum ada properti tersedia</h3>
                         <p>Penawaran yang masih tersedia akan tampil setelah dipublikasikan.</p>
@@ -223,7 +223,7 @@
                             <div class="catalog-card-bottom">
                                 <p>Rp{{ number_format($property->rental_price, 0, ',', '.') }} <span>/ {{ $property->rental_period === \App\Enums\RentalPeriod::Monthly ? 'bulan' : 'tahun' }}</span></p>
                                 <x-button label="Lihat Detail" icon-right="o-arrow-right" class="home-detail"
-                                    aria-label="Lihat detail {{ $property->title }}" :link="route('catalog.show', ['property' => $property->id] + $returnFilters)" />
+                                    aria-label="Lihat detail {{ $property->title }}" wire:navigate :link="route('catalog.show', ['property' => $property->id] + $returnFilters)" />
                             </div>
                         </article>
                     @endforeach

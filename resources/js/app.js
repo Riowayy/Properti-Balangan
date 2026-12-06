@@ -34,6 +34,11 @@ document.addEventListener('alpine:init', () => {
         applied: {},
         announcement: '',
         empty: false,
+        choiceEffects: [],
+
+        destroy() {
+            this.choiceEffects.forEach(effect => window.Alpine.release(effect));
+        },
 
         get filters() {
             return wire;
@@ -81,13 +86,14 @@ document.addEventListener('alpine:init', () => {
                 }
             };
 
-            window.Alpine.effect(() => {
+            const selectionEffect = window.Alpine.effect(() => {
                 input.setAttribute('aria-expanded', String(state.focused));
                 options.forEach((option, index) => {
                     option.setAttribute('aria-selected', String(state.isActive(state.options[index].id)));
                 });
                 if (!state.focused) highlight(-1);
             });
+            this.choiceEffects.push(selectionEffect);
 
             // Keep touch and mouse presses from closing the menu via focusout before click can toggle it.
             trigger.addEventListener('pointerdown', event => {
@@ -195,4 +201,9 @@ document.addEventListener('alpine:init', () => {
         },
 
     }));
+});
+
+
+document.addEventListener('livewire:navigated', () => {
+    document.documentElement.dataset.theme = localStorage.getItem('mary-theme') === '"dark"' ? 'dark' : 'light';
 });

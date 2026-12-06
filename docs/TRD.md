@@ -85,3 +85,5 @@ P06 mengaktifkan `scrollWheelZoom` ketika masuk fullscreen native atau mode laya
 
 ## Deployment dan verifikasi
 Hosting belum dipilih. Verifikasi PHP, ekstensi, MariaDB, document root, HTTPS, izin file, env dan backup sebelum deployment. Feature tests dan browser Playwright wajib untuk UI terdampak. Black Box manual tetap menjadi hasil penelitian. Lihat [audit final fondasi M5.6](IMPLEMENTATION_PLAN.md#audit-final-fondasi-m56) dan [rencana tes bisnis](TEST_PLAN.md).
+
+Navigasi publik M5.7.10 memakai `wire:navigate` pada tautan internal. Modul peta memakai lifecycle navigated/navigating dan membuang map serta observer sebelum pergantian halaman. Choices publik memakai komponen turunan dengan listener cleanup sekali jalan. Lihat [audit navigasi](AUDIT_PUBLIC.md).

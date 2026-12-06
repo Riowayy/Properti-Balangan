@@ -38,7 +38,7 @@
                 <div class="guide-hero-copy">
                     <h1 id="guide-title">Temukan sewa. Ajukan dengan jelas.</h1>
                     <p>Panduan singkat untuk mencari properti, menghubungi pemilik, atau mengajukan penawaran sewa di Balangan.</p>
-                    <x-button label="Jelajahi Katalog" icon-right="o-arrow-right" :link="route('catalog.index')" class="home-primary guide-hero-action" />
+                    <x-button label="Jelajahi Katalog" icon-right="o-arrow-right" wire:navigate :link="route('catalog.index')" class="home-primary guide-hero-action" />
                 </div>
                 <div class="guide-hero-image" aria-hidden="true">
                     <img src="{{ asset('images/beranda/kos.webp') }}" alt="" width="549" height="463" fetchpriority="high">
@@ -156,7 +156,7 @@
                         <p>Jelajahi rumah, kos, tanah, dan ruko di Kabupaten Balangan.</p>
                     </div>
                 </div>
-                <x-button label="Mulai Cari Properti" icon-right="o-arrow-right" :link="route('catalog.index')" class="guide-cta-button" />
+                <x-button label="Mulai Cari Properti" icon-right="o-arrow-right" wire:navigate :link="route('catalog.index')" class="guide-cta-button" />
             </section>
         </div>
     </div>

@@ -3,7 +3,7 @@
 <footer class="home-footer">
     <div class="home-container home-footer-grid">
         <section aria-label="Tentang Properti Balangan">
-            <a href="{{ $navigation['home'][1] }}" class="home-brand">
+            <a wire:navigate href="{{ $navigation['home'][1] }}" class="home-brand">
                 <span class="home-brand-mark"><x-icon name="s-home" class="size-7" aria-hidden="true" /></span>
                 <span>Properti<br>Balangan</span>
             </a>
@@ -14,7 +14,7 @@
             <h2 id="footer-navigasi">Navigasi</h2>
             <ul>
                 @foreach ($navigation as [$label, $target])
-                    <li><a href="{{ $target }}">{{ $label }}</a></li>
+                    <li><a wire:navigate href="{{ $target }}">{{ $label }}</a></li>
                 @endforeach
             </ul>
         </nav>
@@ -23,7 +23,7 @@
             <h2 id="footer-kategori">Kategori Properti</h2>
             <ul>
                 @foreach (array_keys(\App\Models\PropertyCategory::PUBLIC_ICONS) as $category)
-                    <li><a href="{{ route('catalog.index', ['category' => $category]) }}">{{ $category }}</a></li>
+                    <li><a wire:navigate href="{{ route('catalog.index', ['category' => $category]) }}">{{ $category }}</a></li>
                 @endforeach
             </ul>
         </nav>

@@ -62,3 +62,35 @@ JS/CSS ditelusuri melalui Resource Timing. Sampel sesudah memuat dua file GeoJSO
 - Playwright port 8000 memeriksa P01/P02/P04/P05/P06 pada desktop/mobile kedua tema, empty state, FAQ, filter Livewire, scroll halaman, layer satelit aktual dan keluar/masuk fullscreen. Halaman bekas listing P03 diuji 404. Regresi P03 berisi data, foto, consent dan kontak memakai fixture PHPUnit terisolasi karena listing lokal sudah dibersihkan.
 - Empat putaran ulang desktop/mobile menghasilkan heap setelah garbage collection 5.415.704, 5.328.200, 5.330.744 dan 5.330.624 byte. Jumlah node tetap 3.064 dan dokumen 5 pada titik ukur yang sama. Tidak ditemukan tren retensi pada sampel ini. Ini bukan jaminan bebas kebocoran untuk sesi produksi panjang.
 - Tidak ada exception halaman dalam putaran navigasi. Satelit nyata berhasil memuat tile. Sesi browser ditutup. Tidak ada fixture penawaran baru yang dibuat di database lokal untuk profiling.
+
+## M5.7.10 - Navigasi publik
+
+Quality gate lokal **PASS**. Pengukuran klik navbar sampai URL tujuan dan kontrol halaman siap memakai Playwright CLI di port 8000 dengan aset build. Kontrol siap didefinisikan sebagai provider Alpine P01/P02 sudah terpasang atau toolbar Leaflet P06 sudah aktif. Empat putaran identik mengunjungi Katalog, Tentang Kami, Panduan, Wilayah, dan Beranda pada lebar 1440 px, cache browser biasa. Putaran pertama dicatat sebagai pemanasan dan tiga putaran berikutnya dipakai untuk median.
+
+Baseline awal pada implementasi reload penuh memberi median hangat 648 ms. Untuk mengurangi pengaruh perubahan beban mesin, pembanding diulang pada kode final dengan link navbar biasa yang memicu reload penuh, lalu dibandingkan link `wire:navigate` pada urutan tujuan dan pemeriksaan siap yang sama. Tidak digunakan hover prefetch. Hasil median gabungan 332 menjadi 169 ms, turun sekitar 49,1%. Pengukuran memakai waktu nyata dari klik Playwright, sehingga mencakup overhead otomasi dan bukan benchmark produksi dengan throttling jaringan.
+
+| Tujuan | Reload penuh, ms | wire:navigate, ms |
+|---|---|---|
+| P02 Katalog | 332 | 169 |
+| P04 Tentang Kami | 276 | 117 |
+| P05 Panduan | 275 | 127 |
+| P06 Wilayah, toolbar siap | 367 | 230 |
+| P01 Beranda | 361 | 225 |
+
+Reload penuh membangun ulang DOM, Alpine, Livewire dan kontrol di setiap tujuan. Navigate mempertahankan runtime dan mengganti isi halaman dari respons server. Ini memperpendek bagian waktu setelah respons diterima. Tidak ada perubahan query atau skema. Form GET tetap mengirim filter sesuai kontrak URL, dan kontak eksternal memakai navigasi browser biasa. Navigasi header/footer, tautan kategori/wilayah, detail listing dan pagination memakai navigate.
+
+### Lifecycle dan retensi
+
+Leaflet diinisialisasi pada `livewire:navigated`, termasuk saat pertama dimuat. Setiap halaman hanya menginisialisasi root yang sama sekali. Sebelum perpindahan, instance map dihapus, IntersectionObserver preview diputus, dan AbortController melepas listener peta serta listener dokumen fullscreen/keyboard. Hasil async batas desa dan geolocation mengabaikan halaman yang sudah dilepas. Data hasil peta terakhir diperbarui pada payload DOM agar snapshot back/forward memakai pilihan yang cocok dengan daftar.
+
+Uji navigasi pertama menemukan node dan listener bertambah setiap kunjungan ke halaman Choices. maryUI Choices/ChoicesOffline memasang listener dokumen navigasi yang tidak dilepas. Komponen lokal turunan mempertahankan renderer maryUI dan membuat listener cleanup itu sekali jalan. Efek pilihan P01 juga dilepas saat komponen Alpine dihancurkan. Regresi template memeriksa kedua renderer karena perbaikan ini bergantung pada template maryUI saat ini dan perlu ditinjau saat upgrade.
+
+Sebelum perbaikan Choices, enam putaran menambah node dari 7.404 menjadi 36.178 dan listener dari 455 menjadi 1.360. Sesudah perbaikan, node stabil sekitar 7.380 dan listener 452. Heap setelah garbage collection pada enam putaran 6.186.064, 6.548.436, 6.774.236, 6.879.464, 7.102.584 dan 7.170.800 byte. Heap masih naik pada sampel pendek sementara node/listener stabil, dengan cache snapshot navigasi dan pemanasan runtime aktif. Ini belum membuktikan batas heap sesi produksi panjang.
+
+### Regresi aktual
+
+Playwright memeriksa pengulangan P01/P02/P04/P05/P06 pada 1440 dan 390 px, tema bertahan, navbar aktif, Choices P01, FAQ, empty state, tile satelit nyata, satu instance Leaflet, dan back/forward. Pilihan Paringin/Paringin Timur dipulihkan setelah kembali ke P06, lalu reset dan filter GET P02 diuji. P03 memakai HTML fixture berizin lokal melalui intersepsi browser dan foto uji karena database lokal sudah kosong setelah cleanup. Perpindahan preview P03 ke P06 dan kembali menghasilkan satu pane peta. Tidak ada penawaran ditambahkan ke DB lokal.
+
+Seluruh PHPUnit lulus 35 tes/759 asersi, Pint penuh dan lint kedua entri JS lulus, serta build berhasil. Regresi final desktop/mobile selesai tanpa exception halaman. Sesi browser ditutup. Pengukuran P03 berdata produksi dan sesi berdurasi panjang tetap menjadi batas pemeriksaan.
+
+Referensi lifecycle berasal dari [Livewire Navigate](https://livewire.laravel.com/docs/4.x/navigate) dan [JavaScript cleanup](https://livewire.laravel.com/docs/4.x/javascript).

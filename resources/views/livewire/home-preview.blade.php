@@ -26,7 +26,7 @@
             @endphp
             <input type="hidden" name="{{ $field }}" x-bind:value="filters.{{ $field }} === 'semua' ? '' : filters.{{ $field }}">
             <div class="home-choice" data-field="{{ $field }}" data-label="{{ $label }}" x-init="$nextTick(() => setupChoice($el))">
-                <x-choices
+                <x-navigation-choices
                     wire:model="{{ $field }}"
                     :options="$choices"
                     :prefix="$label"
@@ -93,7 +93,7 @@
                         <p class="home-card-location"><x-icon name="o-map-pin" class="size-3.5" aria-hidden="true" /> {{ $district }}, Balangan</p>
                         <x-property-rooms :bedrooms="$rooms['bedrooms']" :bathrooms="$rooms['bathrooms']" />
                         <p class="home-card-price"><strong>Rp {{ $price }}</strong> <span>/{{ $period }}</span></p>
-                        <x-button label="Lihat Detail" icon-right="o-arrow-right" :link="route('catalog.show', $property)" class="home-detail"
+                        <x-button label="Lihat Detail" icon-right="o-arrow-right" wire:navigate :link="route('catalog.show', $property)" class="home-detail"
                             aria-label="Lihat detail {{ $name }}" />
                     </div>
                 </article>

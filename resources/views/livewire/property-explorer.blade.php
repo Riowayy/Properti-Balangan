@@ -20,9 +20,9 @@
                     <h2 id="region-filter-title"><x-icon name="o-adjustments-horizontal" class="size-5" /> Filter wilayah</h2>
                     <button type="button" class="region-text-action" wire:click="clearFilters" wire:loading.attr="disabled">Reset</button>
                 </div>
-                <x-choices-offline label="Kecamatan" placeholder="Semua kecamatan" wire:model.live="district" :options="$this->districts->map->only(['code', 'name'])" option-value="code" icon-right="o-chevron-down" single searchable clearable />
+                <x-navigation-choices-offline label="Kecamatan" placeholder="Semua kecamatan" wire:model.live="district" :options="$this->districts->map->only(['code', 'name'])" option-value="code" icon-right="o-chevron-down" single searchable clearable />
                 <div wire:key="region-villages-{{ is_string($district) ? $district : '' }}">
-                    <x-choices-offline label="Desa / kelurahan" :placeholder="$district ? 'Semua desa / kelurahan' : 'Pilih kecamatan dahulu'" wire:model="village" :options="$this->villages->map->only(['code', 'name'])" option-value="code" icon-right="o-chevron-down" :disabled="!$district" single searchable clearable />
+                    <x-navigation-choices-offline label="Desa / kelurahan" :placeholder="$district ? 'Semua desa / kelurahan' : 'Pilih kecamatan dahulu'" wire:model="village" :options="$this->villages->map->only(['code', 'name'])" option-value="code" icon-right="o-chevron-down" :disabled="!$district" single searchable clearable />
                 </div>
                 <div class="region-field-pair">
                     <x-select label="Kategori" wire:model="category" :options="$this->categories" placeholder="Semua" />
@@ -50,7 +50,7 @@
                             @endif
                             <div>
                                 <span class="region-result-type">{{ $listing['category'] }}</span>
-                                <h3><a href="{{ $listing['detail'] }}">{{ $listing['title'] }}</a></h3>
+                                <h3><a wire:navigate href="{{ $listing['detail'] }}">{{ $listing['title'] }}</a></h3>
                                 <p>{{ $listing['place'] }}</p>
                                 <x-property-rooms :bedrooms="$listing['bedrooms']" :bathrooms="$listing['bathrooms']" />
                                 <strong>{{ $listing['price'] }}</strong>
