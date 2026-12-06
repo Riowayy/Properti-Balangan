@@ -29,3 +29,36 @@ Tanggal: 6 Desember 2026. Status quality gate lokal: **PASS**. Cakupan: P01 samp
 ## Risiko dan batas pemeriksaan
 
 P06 masih memuat semua hasil publik yang cocok. Ukur ukuran respons dan waktu render setelah volume data representatif tersedia sebelum menambah pembatasan daftar. Paket Free MapTiler tetap bergantung pada kuota dan konfigurasi allowed origin di dashboard penyedia. File fixture memakai operasi storage di luar jaminan transaksi SQL dan penghapusan file dapat gagal setelah transaksi. Tidak ada audit produksi atau pengukuran beban dalam fase ini.
+
+## M5.7.9 - Cleanup dan profiling final
+
+Status quality gate lokal **PASS** untuk keadaan setelah cleanup, 6 Desember 2026. `php artisan demo:cleanup` dijalankan pada database lokal setelah pembacaan fingerprint data dan schema. Terhapus 12 listing, 3 pemilik, 12 foto, 12 review dan relasi fasilitas dummy. File storage `temporary-demo` tersisa 0. User/admin 1, kecamatan 8, desa 157, kategori 4 dan fasilitas 12 mempertahankan fingerprint. Hash schema cocok. Seluruh listing lokal sebelum cleanup adalah fixture, sehingga tidak ada penawaran asli yang tersisa untuk diprofilkan. Fixture PHPUnit tetap tersedia di source.
+
+### Bottleneck dan tindakan
+
+Network pada kunjungan pertama menemukan WOFF2 dipreload sementara browser mengambil WOFF dari CSS font plugin. Menambahkan `preload: false` pada Plus Jakarta Sans menghilangkan lima transfer redundan. Pada sampel pertama, jumlah request font turun 9 menjadi 4 dan byte transfer font turun 126.888 menjadi 64.932 (48,8%). Family, bobot dan font-display tetap. Manifest font dev ikut diperbarui oleh build.
+
+Median berikut berasal dari tiga putaran navigasi pada masing-masing lebar 1440 dan 390 px, dengan cache browser biasa dan aset build. Angka dalam ms, memakai Navigation Timing. Kolom DOM adalah DOMContentLoaded sejak awal navigasi.
+
+| Halaman | TTFB sebelum | TTFB sesudah | DOM sebelum | DOM sesudah | Load sebelum | Load sesudah |
+|---|---|---|---|---|---|---|
+| P01 | 109,2 | 116,8 | 231,8 | 251,6 | 246,6 | 258,7 |
+| P02 | 105,5 | 109,8 | 168,2 | 193,8 | 201,8 | 216,2 |
+| P04 | 71,3 | 82,3 | 125,1 | 145,4 | 176,2 | 179,5 |
+| P05 | 73,7 | 85,7 | 140,8 | 155,0 | 181,5 | 187,3 |
+| P06 | 99,2 | 109,7 | 221,0 | 237,9 | 224,2 | 252,5 |
+
+Latency sesudah lebih tinggi pada sampel ini. Perubahan terbukti mengurangi permintaan dan transfer font, sementara percepatan navigasi belum terbukti. Pengukuran dilakukan pada development server lokal tanpa throttling dan tanpa isolasi beban mesin.
+
+Profil query HTTP kernel setelah cleanup menghasilkan P01 1 query/105.969 byte HTML, P02 3/49.879, P04 0/33.347, P05 0/42.897, dan P06 4/90.892. P03 bekas demo menghasilkan 404. Dibanding audit sebelumnya, perbedaan jumlah query dan HTML terutama berasal dari penghapusan data dummy. Angka tersebut tidak dipakai sebagai bukti optimasi query. Tidak ditemukan alasan terukur untuk mengubah query kosong, menyimpan master data dalam cache, atau mengubah render menjadi navigasi SPA.
+
+JS/CSS ditelusuri melalui Resource Timing. Sampel sesudah memuat dua file GeoJSON awal sebesar 12.745 dan 125.664 byte termasuk overhead transfer pada 3,7 dan 6,9 ms. GeoJSON desa tetap dimuat saat dipilih. Tile eksternal dimuat asinkron. Sampel akhir mempunyai 9 tile OSM termuat. Pada delapan scroll bolak-balik P06 setelah peta siap, PerformanceObserver tidak mencatat long task. Gambar hero tetap aset lokal, dan kartu/foto penawaran hilang sesuai cleanup. Pengujian filter P06 tetap menghasilkan respons Livewire serta empty state.
+
+`wire:navigate` dievaluasi pada kode. Entri peta saat ini menginisialisasi berdasarkan DOM sekali, memasang listener dokumen, dan memakai IntersectionObserver P03. Mengaktifkannya memerlukan cleanup dan reinisialisasi komponen. Tidak diterapkan karena belum ada pengukuran yang mendukung biaya perubahan tersebut.
+
+### Verifikasi dan batas pengukuran
+
+- Seluruh PHPUnit lulus 33 tes, 751 asersi pada DB terisolasi. Pint penuh, lint dua entri JS dan konfigurasi Vite, build, kompilasi Blade serta pemeriksaan whitespace lulus.
+- Playwright port 8000 memeriksa P01/P02/P04/P05/P06 pada desktop/mobile kedua tema, empty state, FAQ, filter Livewire, scroll halaman, layer satelit aktual dan keluar/masuk fullscreen. Halaman bekas listing P03 diuji 404. Regresi P03 berisi data, foto, consent dan kontak memakai fixture PHPUnit terisolasi karena listing lokal sudah dibersihkan.
+- Empat putaran ulang desktop/mobile menghasilkan heap setelah garbage collection 5.415.704, 5.328.200, 5.330.744 dan 5.330.624 byte. Jumlah node tetap 3.064 dan dokumen 5 pada titik ukur yang sama. Tidak ditemukan tren retensi pada sampel ini. Ini bukan jaminan bebas kebocoran untuk sesi produksi panjang.
+- Tidak ada exception halaman dalam putaran navigasi. Satelit nyata berhasil memuat tile. Sesi browser ditutup. Tidak ada fixture penawaran baru yang dibuat di database lokal untuk profiling.

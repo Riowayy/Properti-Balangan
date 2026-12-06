@@ -41,56 +41,6 @@
       "as": "font",
       "type": "font/woff2",
       "crossorigin": "anonymous"
-    },
-    {
-      "alias": "plus-jakarta-sans",
-      "family": "Plus Jakarta Sans",
-      "weight": 400,
-      "style": "normal",
-      "url": "http://[::1]:5173/__laravel_vite_plugin__/fonts/6a9ecc99759168ab.woff2",
-      "as": "font",
-      "type": "font/woff2",
-      "crossorigin": "anonymous"
-    },
-    {
-      "alias": "plus-jakarta-sans",
-      "family": "Plus Jakarta Sans",
-      "weight": 500,
-      "style": "normal",
-      "url": "http://[::1]:5173/__laravel_vite_plugin__/fonts/0379fee78d414b20.woff2",
-      "as": "font",
-      "type": "font/woff2",
-      "crossorigin": "anonymous"
-    },
-    {
-      "alias": "plus-jakarta-sans",
-      "family": "Plus Jakarta Sans",
-      "weight": 600,
-      "style": "normal",
-      "url": "http://[::1]:5173/__laravel_vite_plugin__/fonts/0967a0b13af79435.woff2",
-      "as": "font",
-      "type": "font/woff2",
-      "crossorigin": "anonymous"
-    },
-    {
-      "alias": "plus-jakarta-sans",
-      "family": "Plus Jakarta Sans",
-      "weight": 700,
-      "style": "normal",
-      "url": "http://[::1]:5173/__laravel_vite_plugin__/fonts/b833e1db05c77498.woff2",
-      "as": "font",
-      "type": "font/woff2",
-      "crossorigin": "anonymous"
-    },
-    {
-      "alias": "plus-jakarta-sans",
-      "family": "Plus Jakarta Sans",
-      "weight": 800,
-      "style": "normal",
-      "url": "http://[::1]:5173/__laravel_vite_plugin__/fonts/ad2d7913e2b189b1.woff2",
-      "as": "font",
-      "type": "font/woff2",
-      "crossorigin": "anonymous"
     }
   ],
   "families": {
