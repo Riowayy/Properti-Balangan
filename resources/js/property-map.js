@@ -31,30 +31,142 @@ export async function loadBalanganBoundary(level) {
 
     return L.geoJSON(await response.json(), {
         attribution: 'Batas wilayah: <a href="https://geoservices.big.go.id/">BIG</a>',
+        interactive: false,
     });
 }
 
-const districtStyle = { color: '#8c654c', weight: 1.4, fillColor: '#dfb083', fillOpacity: .15 };
+const regencyStyle = { color: '#fff1d7', weight: 4, fill: false, className: 'region-regency-outline' };
+const districtStyle = { color: '#f3dfbb', weight: 1.75, fillColor: '#9d603e', fillOpacity: .13, className: 'region-district-outline' };
+const selectionStyle = { color: '#ffd580', weight: 3, fillColor: '#b67540', fillOpacity: .28 };
+const osmCredit = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 
-export async function createPropertyMap(container) {
-    const districts = await loadBalanganBoundary('district');
+function setupBasemap(map, frame, preferSatellite = false) {
+    const status = frame.querySelector('[data-map-status]');
+    const streetsButton = frame.querySelector('[data-map-streets]');
+    const satelliteButton = frame.querySelector('[data-map-satellite]');
+    const key = frame.dataset.maptilerKey.trim();
+    const streets = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19, attribution: osmCredit,
+    });
+    const satellite = key ? L.tileLayer(
+        'https://api.maptiler.com/maps/satellite-v4/{z}/{x}/{y}.jpg?key=' + encodeURIComponent(key),
+        {
+            tileSize: 512, zoomOffset: -1, minZoom: 1, maxZoom: 19,
+            className: 'maptiler-satellite',
+            referrerPolicy: 'strict-origin-when-cross-origin',
+            attribution: '<a href="https://www.maptiler.com/copyright/">&copy; MapTiler</a> ' + osmCredit,
+        },
+    ) : null;
 
-    // MarkerCluster 1.x reads Leaflet from the browser global.
-    window.L = L;
-    await import('leaflet.markercluster');
+    const logo = L.control({ position: 'bottomleft' });
+    logo.onAdd = () => {
+        const link = L.DomUtil.create('a', 'maptiler-logo');
+        link.href = 'https://www.maptiler.com/';
+        const image = L.DomUtil.create('img', '', link);
+        image.src = 'https://api.maptiler.com/resources/logo.svg';
+        image.alt = 'MapTiler';
+        return link;
+    };
+    let active;
 
-    const map = L.map(container, { scrollWheelZoom: false });
-    const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-    }).addTo(map);
-    districts.setStyle(districtStyle).addTo(map);
-    map.fitBounds(districts.getBounds());
+    const show = (layer, message = '') => {
+        status.textContent = message;
+        status.hidden = !message;
+        if (layer === active) return;
+        active?.remove();
+        logo.remove();
+        active = layer;
+        const isSatellite = layer === satellite;
+        frame.dataset.basemap = isSatellite ? 'satellite' : 'streets';
+        streetsButton?.setAttribute('aria-pressed', String(!isSatellite));
+        satelliteButton?.setAttribute('aria-pressed', String(isSatellite));
+        if (isSatellite) logo.addTo(map);
+        layer.addTo(map);
+    };
 
-    const cluster = L.markerClusterGroup({ chunkedLoading: true });
-    cluster.addTo(map);
+    satellite?.on('tileerror', () => {
+        if (active === satellite) show(streets, 'Satelit gagal dimuat. Peta jalan ditampilkan.');
+    });
+    streets.on('tileerror', () => {
+        if (active !== streets) return;
+        const message = 'Sebagian peta jalan belum dapat dimuat.';
+        if (!status.textContent.includes(message)) {
+            status.textContent = [status.textContent, message].filter(Boolean).join(' ');
+        }
+        status.hidden = false;
+    });
 
-    return { map, districts, cluster, tiles };
+    const showSatellite = () => satellite
+        ? show(satellite)
+        : show(streets, 'Satelit belum dikonfigurasi. Peta jalan ditampilkan.');
+    streetsButton?.addEventListener('click', () => show(streets));
+    satelliteButton?.addEventListener('click', showSatellite);
+    if (preferSatellite) showSatellite();
+    else show(streets);
+}
+
+function containsPoint(boundary, longitude, latitude) {
+    const inRing = ring => {
+        let inside = false;
+        for (let i = 0, previous = ring.length - 1; i < ring.length; previous = i++) {
+            const [x, y] = ring[i];
+            const [px, py] = ring[previous];
+            if ((y > latitude) !== (py > latitude) && longitude < (px - x) * (latitude - y) / (py - y) + x) {
+                inside = !inside;
+            }
+        }
+        return inside;
+    };
+    return boundary.getLayers().some(({ feature: { geometry } }) => {
+        const polygons = geometry.type === 'MultiPolygon' ? geometry.coordinates : [geometry.coordinates];
+        return polygons.some(([exterior, ...holes]) => inRing(exterior) && !holes.some(inRing));
+    });
+}
+
+function setupUserLocation(map, frame, regency, fitRegency) {
+    const button = frame.querySelector('[data-map-locate]');
+    const status = frame.querySelector('[data-location-status]');
+    const location = L.layerGroup().addTo(map);
+    const pane = map.createPane('userLocation');
+    pane.style.zIndex = 620;
+    pane.style.pointerEvents = 'none';
+    const announce = message => {
+        status.textContent = message;
+        status.hidden = false;
+        button.disabled = false;
+    };
+
+    button.addEventListener('click', () => {
+        location.clearLayers();
+        if (!navigator.geolocation || !window.isSecureContext) {
+            announce('Lokasi tidak tersedia. Buka halaman melalui HTTPS atau localhost.');
+            return;
+        }
+
+        announce('Mencari lokasi Anda…');
+        button.disabled = true;
+        navigator.geolocation.getCurrentPosition(({ coords: { latitude, longitude, accuracy } }) => {
+            if (!containsPoint(regency, longitude, latitude)) {
+                announce('Lokasi Anda berada di luar Kabupaten Balangan.');
+                return;
+            }
+            const point = [latitude, longitude];
+            L.circle(point, {
+                radius: accuracy, color: '#2563eb', fillColor: '#60a5fa', fillOpacity: .2,
+                weight: 2, pane: 'userLocation', interactive: false, className: 'region-location-accuracy',
+            }).addTo(location);
+            L.circleMarker(point, {
+                radius: 7, color: '#fff', weight: 2, fillColor: '#2563eb',
+                fillOpacity: 1, pane: 'userLocation', interactive: false, className: 'region-location-dot',
+            }).addTo(location);
+            // Use the fixed regency view when the point is offscreen.
+            if (!map.getBounds().contains(point)) fitRegency();
+            announce('Lokasi Anda ditampilkan. Akurasi sekitar ' + Math.round(accuracy) + ' m.');
+        }, ({ code }) => announce({
+            1: 'Izin lokasi ditolak. Anda tetap dapat menelusuri peta.',
+            3: 'Waktu pencarian lokasi habis. Coba lagi.',
+        }[code] ?? 'Lokasi tidak dapat ditemukan. Coba lagi.'), { timeout: 10000 });
+    });
 }
 
 const symbols = { Rumah: 'R', Kos: 'K', Ruko: 'U', Tanah: 'T' };
@@ -108,27 +220,34 @@ async function initExplorer(explorer) {
         redraw?.(pending);
     });
 
-    const { map, districts, cluster, tiles } = await createPropertyMap(frame.querySelector('[data-property-map]'));
-    status.hidden = true;
-    tiles.on('tileerror', () => {
-        status.textContent = 'Sebagian peta dasar belum dapat dimuat.';
-        status.hidden = false;
+    // MarkerCluster 1.x reads Leaflet from the browser global.
+    window.L = L;
+    const [regency, districts] = await Promise.all([
+        loadBalanganBoundary('regency'), loadBalanganBoundary('district'), import('leaflet.markercluster'),
+    ]);
+    const map = L.map(frame.querySelector('[data-property-map]'), {
+        scrollWheelZoom: false, minZoom: 2, maxZoom: 19, zoomSnap: .25,
     });
-    tiles.on('load', () => {
-        if (frame.querySelector('.leaflet-tile-loaded')) status.hidden = true;
+    const fitBounds = layer => map.fitBounds(layer.getBounds(), {
+        paddingTopLeft: [20, 20], paddingBottomRight: [20, 28], maxZoom: 15, animate: false,
     });
+    fitBounds(regency);
+    setupBasemap(map, frame);
+    districts.setStyle(districtStyle).addTo(map);
+    regency.setStyle(regencyStyle).addTo(map);
+    const cluster = L.markerClusterGroup({ chunkedLoading: true }).addTo(map);
     L.control.scale({ position: 'bottomleft', imperial: false }).addTo(map);
+    setupUserLocation(map, frame, regency, () => fitBounds(regency));
+    frame.querySelector('[data-map-tools]').disabled = false;
 
-    const fit = () => map.fitBounds(selection?.getBounds() ?? districts.getBounds(), {
-        padding: [24, 24], maxZoom: 15, animate: false,
-    });
+    const fit = () => fitBounds(selection ?? regency);
     redraw = async ({ markers, district, village }) => {
         const current = ++latest;
         selection = districts.getLayers().find(layer => layer.feature.properties.code === district);
         outline?.remove();
         outline = null;
         districts.setStyle(districtStyle);
-        selection?.setStyle({ color: '#89411f', weight: 3, fillColor: '#cd8351', fillOpacity: .28 });
+        selection?.setStyle(selectionStyle);
         map.closePopup();
         cluster.clearLayers();
         markerIndex.clear();
@@ -160,7 +279,7 @@ async function initExplorer(explorer) {
             const feature = villageLayer.getLayers().find(layer => layer.feature.properties.code === village)?.feature;
             if (feature) {
                 outline = selection = L.geoJSON(feature, {
-                    interactive: false, style: { color: '#89411f', weight: 3, fillColor: '#cd8351', fillOpacity: .35 },
+                    interactive: false, style: { ...selectionStyle, dashArray: '6 4', className: 'region-village-outline' },
                 }).addTo(map);
                 fit();
             }
@@ -206,6 +325,27 @@ async function initExplorer(explorer) {
         frame.querySelector('[data-map-fullscreen]').setAttribute('aria-pressed', String(document.fullscreenElement === frame));
         map.invalidateSize();
     });
+}
+
+function initPreview(frame) {
+    const container = frame.querySelector('[data-property-map]');
+    const point = [Number(container.dataset.latitude), Number(container.dataset.longitude)];
+    const map = L.map(container, {
+        zoomControl: false, keyboard: false, dragging: false, scrollWheelZoom: false,
+        touchZoom: false, doubleClickZoom: false, boxZoom: false, tapHold: false,
+    }).setView(point, 16);
+    L.marker(point, { icon: markerIcon, alt: 'Lokasi properti', keyboard: false }).addTo(map);
+    setupBasemap(map, frame, true);
+}
+
+const preview = document.querySelector('[data-map-preview]');
+if (preview) {
+    const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        initPreview(preview);
+    }, { rootMargin: '160px' });
+    observer.observe(preview);
 }
 
 const explorer = document.querySelector('[data-explorer]');

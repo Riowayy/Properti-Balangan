@@ -193,7 +193,7 @@ class PublicCatalogTest extends TestCase
         $visible->save();
         $url = route('catalog.show', $visible);
         $map = new PublicPropertyMap;
-        $this->get($url)->assertOk()->assertDontSee('maps.google.com/maps?ll=', false);
+        $this->get($url)->assertOk()->assertDontSee('data-map-preview', false);
         $this->assertSame(1, $map->get()['summary']['total']);
         $this->assertSame([], $map->get()['markers']);
 
@@ -214,7 +214,12 @@ class PublicCatalogTest extends TestCase
         $visible->recordLocationConsent('Uji');
         $visible->save();
         $this->assertArrayNotHasKey('latitude', $visible->toArray());
-        $this->get($url)->assertOk()->assertSee('maps.google.com/maps?ll=-2.33706%2C115.47755', false);
+        $this->get($url)->assertOk()
+            ->assertSee('data-map-preview', false)
+            ->assertSee('data-latitude="-2.33706"', false)
+            ->assertSee('data-longitude="115.47755"', false)
+            ->assertSee('www.google.com/maps/search/?api=1&query=-2.33706%2C115.47755', false)
+            ->assertDontSee('output=embed', false);
         $data = $map->get($this->village->district->code, $this->village->code, $visible->property_category_id);
         $this->assertSame([$visible->id], array_column($data['markers'], 'id'));
         $this->assertSame(1, $data['summary']['total']);
@@ -229,13 +234,13 @@ class PublicCatalogTest extends TestCase
         $visible->location_consent_revoked_at = now();
         $visible->save();
         $this->assertSame([], $map->get()['markers']);
-        $this->get($url)->assertDontSee('maps.google.com/maps?ll=', false);
+        $this->get($url)->assertDontSee('data-map-preview', false);
 
         $visible->recordLocationConsent('Uji');
         $visible->location_is_demo = true;
         $visible->save();
         $this->assertSame([], $map->get()['markers']);
-        $this->get($url)->assertDontSee('maps.google.com/maps?ll=', false);
+        $this->get($url)->assertDontSee('data-map-preview', false);
         $visible->setLocationCoordinates(-2.34, 115.48);
         $visible->save();
         $this->assertNull($visible->refresh()->location_consent_at);

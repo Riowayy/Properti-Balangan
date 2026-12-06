@@ -13,9 +13,6 @@
         $hasCoordinates = $coordinates !== null;
         $mapsQuery = $hasCoordinates ? $latitude.','.$longitude : $property->address.', '.$location;
         $mapsUrl = 'https://www.google.com/maps/search/?api=1&query='.rawurlencode($mapsQuery);
-        $mapEmbedUrl = $hasCoordinates
-            ? 'https://maps.google.com/maps?ll='.rawurlencode($latitude.','.$longitude).'&z=16&t=k&output=embed'
-            : null;
         $period = $property->rental_period === \App\Enums\RentalPeriod::Monthly ? 'bulan' : 'tahun';
         $facilityIcons = [
             'Garasi' => 'o-home-modern', 'Wi-Fi' => 'o-wifi', 'Dapur' => 'o-fire',
@@ -28,6 +25,9 @@
         ];
         $rooms = $property->roomCounts();
     @endphp
+    @if ($hasCoordinates)
+        <x-slot:head>@vite('resources/js/property-map.js')</x-slot:head>
+    @endif
 
     <article class="catalog-container catalog-detail-page" x-data="{
         active: 0,
@@ -142,12 +142,15 @@
 
                 <section class="catalog-detail-card catalog-detail-map">
                     <h2><x-icon name="o-map-pin" aria-hidden="true" /> Lokasi Properti</h2>
-                    @if ($mapEmbedUrl)
-                        <iframe src="{{ $mapEmbedUrl }}" title="Peta satelit lokasi properti" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                    @if ($hasCoordinates)
+                        <div data-map-preview data-maptiler-key="{{ config('services.maptiler_key') }}">
+                            <div class="catalog-map-preview" data-property-map data-latitude="{{ $latitude }}" data-longitude="{{ $longitude }}" role="region" aria-label="Pratinjau peta lokasi properti"></div>
+                            <p class="catalog-detail-muted catalog-map-status" data-map-status role="status" hidden></p>
+                        </div>
                     @else
-                        <div class="catalog-map-fallback" role="img" aria-label="Preview peta belum tersedia karena koordinat properti belum dicatat">
+                        <div class="catalog-map-fallback">
                             <x-icon name="o-map" aria-hidden="true" />
-                            <span>Preview satelit belum tersedia</span>
+                            <span>Titik properti tidak tersedia</span>
                         </div>
                     @endif
                     <p>{{ $property->address }}</p>

@@ -74,15 +74,21 @@
             <div><h2>Peta sebaran properti</h2><p>{{ $regionName }}</p></div>
             <x-button label="Filter & hasil" icon="o-adjustments-horizontal" class="region-drawer-trigger home-primary" @click="$wire.drawer = true" />
         </div>
-        <div class="region-map-frame" data-map-frame wire:ignore>
+        <div class="region-map-frame" data-map-frame data-maptiler-key="{{ config('services.maptiler_key') }}" wire:ignore>
+            <fieldset class="region-map-tools" aria-label="Kontrol tampilan peta" data-map-tools disabled>
+                <div class="region-basemaps" role="group" aria-label="Peta dasar">
+                    <x-button label="Peta" data-map-streets aria-pressed="true" />
+                    <x-button label="Satelit" data-map-satellite aria-pressed="false" />
+                </div>
+                <x-button label="Lokasi Saya" icon="o-map-pin" data-map-locate />
+                <x-button icon="o-arrow-path" class="btn-square" data-map-reset aria-label="Atur ulang tampilan peta" title="Atur ulang tampilan peta" />
+                <x-button icon="o-arrows-pointing-out" class="btn-square" data-map-fullscreen aria-pressed="false" aria-label="Layar penuh" title="Layar penuh" />
+            </fieldset>
             <div class="region-map" data-property-map role="region" aria-label="Peta properti interaktif"></div>
             <script type="application/json" data-initial-markers>@json($results['markers'])</script>
             <template data-marker-room-counts><x-property-rooms :bedrooms="0" :bathrooms="0" /></template>
-            <div class="region-map-tools" aria-label="Kontrol tampilan peta">
-                <x-button icon="o-arrows-pointing-out" class="btn-square" data-map-fullscreen aria-label="Layar penuh" title="Layar penuh" />
-                <x-button icon="o-arrow-path" class="btn-square" data-map-reset aria-label="Atur ulang tampilan peta" title="Atur ulang tampilan peta" />
-            </div>
             <p data-map-status class="region-map-status" role="status">Memuat peta Balangan…</p>
+            <p data-location-status class="region-map-status" role="status" hidden></p>
         </div>
         <div class="region-map-meta">
             <div class="region-summary" aria-live="polite">
@@ -90,10 +96,16 @@
             </div>
             <ul class="region-legend" aria-label="Kategori dan jumlah properti">
                 @foreach ($categories as $name => $icon)
-                    <li data-kind="{{ $name }}"><span><x-icon :name="$icon" class="size-4" /> {{ $name }}</span><strong>{{ $summary['by_category'][$name] ?? 0 }}</strong></li>
+                    <li data-kind="{{ $name }}"><span><i aria-hidden="true">{{ $name === 'Ruko' ? 'U' : $name[0] }}</i> {{ $name }}</span><strong>{{ $summary['by_category'][$name] ?? 0 }}</strong></li>
                 @endforeach
             </ul>
         </div>
-        <p class="region-map-key"><span><i aria-hidden="true"></i> Batas kecamatan</span><span><b aria-hidden="true">3</b> Kelompok titik</span></p>
+        <p class="region-map-key">
+            <span><i class="region-key-regency" aria-hidden="true"></i> Kabupaten</span>
+            <span><i class="region-key-district" aria-hidden="true"></i> Kecamatan</span>
+            <span><i class="region-key-village" aria-hidden="true"></i> Desa terpilih</span>
+            <span><b aria-hidden="true">3</b> Kelompok titik</span>
+            <span><i class="region-key-location" aria-hidden="true"></i> Lokasi saya</span>
+        </p>
     </div>
 </section>

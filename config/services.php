@@ -37,4 +37,6 @@ return [
 
     'admin_whatsapp_number' => env('ADMIN_WHATSAPP_NUMBER') ?: '6285654097341',
 
+    'maptiler_key' => env('MAPTILER_API_KEY'),
+
 ];
