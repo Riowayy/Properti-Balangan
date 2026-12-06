@@ -17,15 +17,11 @@
 
 <x-layouts.public title="Katalog">
     <header class="catalog-heading">
+        <img class="catalog-heading-photo" src="{{ asset('images/beranda/rumah-modern.webp') }}" alt="" width="550" height="463" fetchpriority="high">
         <div class="catalog-container catalog-heading-layout">
             <div>
                 <h1>Katalog Properti Balangan</h1>
                 <p>Cari rumah, kos, tanah, dan ruko berdasarkan lokasi dan anggaran sewa.</p>
-            </div>
-            <div class="catalog-heading-art" aria-hidden="true">
-                @foreach (['rumah-tipe-45', 'kos', 'ruko'] as $illustration)
-                    <img src="{{ asset('images/beranda/'.$illustration.'.webp') }}" alt="" width="550" height="463">
-                @endforeach
             </div>
         </div>
     </header>

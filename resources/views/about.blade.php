@@ -7,19 +7,11 @@
             ['name' => 'Ruko', 'description' => 'Sewa ruko untuk kebutuhan usaha.', 'icon' => 'o-building-storefront'],
         ];
         $districts = ['Awayan', 'Batu Mandi', 'Halong', 'Juai', 'Lampihong', 'Paringin', 'Paringin Selatan', 'Tebing Tinggi'];
-        $breadcrumbs = [
-            ['label' => 'Beranda', 'link' => route('home'), 'icon' => 'o-home'],
-            ['label' => 'Tentang Kami'],
-        ];
     @endphp
 
     <div class="about-page">
-        <nav class="about-breadcrumbs about-container" aria-label="Breadcrumb">
-            <x-breadcrumbs :items="$breadcrumbs" separator="o-chevron-right" />
-        </nav>
-
         <section class="about-hero" aria-labelledby="about-title">
-            <img src="{{ asset('images/beranda/hero.webp') }}" alt="" width="1800" height="600" fetchpriority="high">
+            <img src="{{ asset('images/beranda/rumah-dua-lantai.webp') }}" alt="" width="550" height="463" fetchpriority="high">
             <div class="about-container about-hero-copy">
                 <span class="about-kicker">Tentang Kami</span>
                 <h1 id="about-title">Properti Balangan</h1>
@@ -41,9 +33,27 @@
                     <div>
                         <h2>Manfaat Platform</h2>
                         <ul>
-                            <li><x-icon name="o-check-circle" aria-hidden="true" /> Membantu calon penyewa menemukan penawaran sesuai kebutuhan.</li>
-                            <li><x-icon name="o-check-circle" aria-hidden="true" /> Membantu pemilik menyajikan informasi penawaran kepada calon penyewa.</li>
-                            <li><x-icon name="o-check-circle" aria-hidden="true" /> Menata informasi properti agar mudah dibaca dan dibandingkan.</li>
+                            <li>
+                                <x-icon name="o-magnifying-glass" aria-hidden="true" />
+                                <div>
+                                    <h3>Pencarian terarah</h3>
+                                    <p>Temukan penawaran sesuai kebutuhan calon penyewa.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <x-icon name="o-megaphone" aria-hidden="true" />
+                                <div>
+                                    <h3>Promosi pemilik</h3>
+                                    <p>Sajikan informasi penawaran kepada calon penyewa.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <x-icon name="o-rectangle-stack" aria-hidden="true" />
+                                <div>
+                                    <h3>Informasi tertata</h3>
+                                    <p>Baca dan bandingkan informasi properti dengan mudah.</p>
+                                </div>
+                            </li>
                         </ul>
                     </div>
                 </article>

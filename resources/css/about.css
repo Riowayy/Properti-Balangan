@@ -1,28 +1,23 @@
 .about-page { color: var(--home-ink); }
 .about-container { width: min(calc(100% - 2.5rem), 75rem); margin-inline: auto; }
-.about-breadcrumbs { padding-block: .65rem; color: var(--home-muted); }
-.about-breadcrumbs ul { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; list-style: none; padding: 0; }
-.about-breadcrumbs li { display: flex; align-items: center; gap: .5rem; font-size: .76rem; }
-.about-breadcrumbs li:last-child { color: var(--home-ink); font-weight: 750; }
-.about-breadcrumbs a { color: var(--home-link); text-decoration: underline; text-underline-offset: .16em; }
-.about-breadcrumbs svg { width: .9rem; height: .9rem; }
 .about-hero { position: relative; display: grid; min-height: 17rem; align-items: center; overflow: hidden; isolation: isolate; background: var(--home-tint); }
 .about-hero > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
 .about-hero::after { position: absolute; inset: 0; z-index: -1; content: ''; background: linear-gradient(90deg, var(--home-paper) 0%, color-mix(in srgb, var(--home-paper) 97%, transparent) 37%, color-mix(in srgb, var(--home-paper) 78%, transparent) 51%, transparent 75%); }
-.about-hero-copy { padding-block: 2rem; }
+.about-hero-copy { padding-block: 2.5rem; }
 .about-kicker { display: inline-flex; padding: .3rem .75rem; border-radius: 2rem; background: var(--home-brand); color: var(--home-ink); font-size: .76rem; font-weight: 750; }
 .about-hero h1 { max-width: 38rem; margin-top: .6rem; font-size: clamp(2rem, 4vw, 3rem); font-weight: 850; letter-spacing: -.04em; line-height: 1.08; }
 .about-hero-copy > p { max-width: 35rem; margin-top: .65rem; font-size: clamp(.92rem, 1.25vw, 1.08rem); line-height: 1.6; }
 .about-content { display: grid; gap: 1.25rem; padding-block: 1.15rem 2rem; }
 .about-intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.about-intro-panel { display: grid; grid-template-columns: 4.25rem minmax(0, 1fr); align-items: center; gap: 1rem; min-width: 0; padding: 1.25rem; border: 1px solid var(--home-line); border-radius: 1rem; background: var(--home-tint); }
+.about-intro-panel { display: grid; grid-template-columns: 4.25rem minmax(0, 1fr); align-items: start; gap: 1rem; min-width: 0; padding: 1.25rem; border: 1px solid var(--home-line); border-radius: 1rem; background: var(--home-tint); }
 .about-intro-panel > svg { width: 3rem; height: 3rem; justify-self: center; color: var(--home-icon); }
 .about-intro-panel h2, .about-section-intro h2, .about-coverage h2 { font-size: clamp(1.25rem, 2vw, 1.65rem); font-weight: 800; letter-spacing: -.025em; line-height: 1.2; }
 .about-intro-panel p { margin-top: .4rem; font-size: .87rem; line-height: 1.55; }
-.about-benefit-panel { grid-template-columns: 4.25rem minmax(0, 1fr); }
-.about-benefit-panel ul { display: grid; gap: .45rem; margin-top: .5rem; padding: 0; list-style: none; }
-.about-benefit-panel li { display: flex; align-items: flex-start; gap: .45rem; font-size: .79rem; line-height: 1.45; }
-.about-benefit-panel li svg { width: 1.05rem; height: 1.05rem; flex: none; color: var(--home-icon); }
+.about-benefit-panel ul { display: grid; gap: 1rem; margin-top: 1rem; padding: 0; list-style: none; }
+.about-benefit-panel li { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); align-items: start; gap: .65rem; }
+.about-benefit-panel li svg { width: 1.25rem; height: 1.25rem; margin-top: .1rem; color: var(--home-icon); }
+.about-benefit-panel h3 { font-size: .9rem; font-weight: 750; line-height: 1.4; }
+.about-benefit-panel li p { margin-top: .2rem; font-size: .87rem; line-height: 1.55; }
 .about-services { display: grid; grid-template-columns: minmax(12rem, .85fr) minmax(0, 3fr); align-items: center; gap: 1.25rem; }
 .about-section-intro p { max-width: 19rem; margin-top: .5rem; color: var(--home-muted); font-size: .85rem; line-height: 1.55; }
 .about-section-intro h2::after { display: block; width: 3.25rem; height: .2rem; margin-top: .55rem; border-radius: 1rem; background: var(--home-brown); content: ''; }
