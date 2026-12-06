@@ -1,10 +1,10 @@
 @props(['navigation'])
 
-<footer class="home-container home-footer">
-    <div class="home-footer-grid">
+<footer class="home-footer">
+    <div class="home-container home-footer-grid">
         <section aria-label="Tentang Properti Balangan">
-            <a href="{{ $navigation['home'][1] }}" class="home-footer-brand">
-                <x-icon name="o-home" class="size-7" aria-hidden="true" />
+            <a href="{{ $navigation['home'][1] }}" class="home-brand">
+                <span class="home-brand-mark"><x-icon name="s-home" class="size-7" aria-hidden="true" /></span>
                 <span>Properti<br>Balangan</span>
             </a>
             <p>Platform promosi dan pencarian properti sewaan di Kabupaten Balangan.</p>
@@ -35,10 +35,12 @@
                 <span>Kabupaten Balangan,<br>Kalimantan Selatan</span>
             </p>
             <div class="home-footer-decoration" aria-hidden="true">
-                <x-icon name="o-home" /><x-icon name="o-home" />
+                <x-icon name="o-home" /><x-icon name="o-home-modern" />
             </div>
         </section>
     </div>
 
-    <p class="home-footer-copyright">&copy; {{ now()->year }} Properti Balangan</p>
+    <div class="home-footer-base">
+        <p class="home-container home-footer-copyright">&copy; {{ now()->year }} Properti Balangan</p>
+    </div>
 </footer>

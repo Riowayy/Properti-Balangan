@@ -4,7 +4,7 @@
 
 `components/layouts/public.blade.php` memakai komponen header dan footer di `components/public` dengan satu daftar navigasi. Header mempertahankan status aktif berdasarkan route, menu seluler, aksi Mulai Cari, dan pilihan tema. Slot head memuat aset halaman seperti peta P06.
 
-Footer mengikuti referensi empat kolom dengan permukaan cokelat pada tema terang dan permukaan Neutral Dark pada tema gelap. Kolom menampilkan branding, lima tautan navigasi, empat kategori yang membuka filter katalog, dan wilayah Balangan. Copyright terpusat pada baris tersendiri. Di ponsel, kolom menjadi grid dua kolom. Header dan footer publik tidak menyediakan login/logout.
+Footer membentang selebar halaman hingga dasar, dengan permukaan cokelat pada tema terang dan Neutral Dark pada tema gelap. Konten menggunakan container dan branding yang sama dengan navbar, diikuti lima tautan navigasi, empat filter kategori, dan info wilayah Balangan. Copyright rata kiri di bawah garis pemisah. Pada ponsel, konten menjadi dua kolom. Header dan footer publik tidak menyediakan login/logout.
 
 ## P01 — Beranda
 
