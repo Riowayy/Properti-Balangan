@@ -118,15 +118,23 @@ P05 mengikuti [referensi Panduan](docs/design/p05-panduan.png) dengan hierarki y
 
 | Area | Baseline P05 |
 |---|---|
-| Navigasi dan hero | Breadcrumb Beranda › Panduan, navbar Panduan aktif, judul/deskripsi ringkas, foto hero lokal, dan aksi katalog. |
+| Navigasi dan hero V1.2 | Tanpa breadcrumb dan badge. Navbar Panduan aktif, judul/deskripsi dan aksi katalog tetap. Hero memakai ilustrasi kos lokal `images/beranda/kos.webp`, overlay horizontal desktop dan vertikal seluler mengikuti token tema. |
 | Calon penyewa | Empat langkah berurutan: cari, gunakan filter, tinjau detail, hubungi pemilik lewat WhatsApp. Kartu responsif berpindah dari empat kolom menjadi dua kolom. |
 | Pemilik | V1.1 memakai dua kartu maryUI statis untuk jalur akun pemilik dan bantuan admin. Empat langkah vertikal terhubung garis tipis, dari pemilihan jalur hingga publikasi dan review perubahan. CTA login dihapus dari seluruh layout publik dan Panduan. Rute Fortify `/login` tetap dapat dibuka langsung. |
-| Promosi dan kontak | Kartu foto lokal menjelaskan kedua jalur. Tombol WhatsApp memakai SVG lokal dan konfigurasi `ADMIN_WHATSAPP_NUMBER`. Saat nomor kosong atau tidak valid, tombol nonaktif dengan keterangan bahwa kontak belum tersedia. |
+| Promosi dan kontak V1.2 | Panel netral dengan logo WhatsApp SVG lokal berwarna cokelat/persik menggantikan foto promosi. Logo yang sama menandai jalur bantuan admin. CTA pil memakai token primer situs, tanpa hijau WhatsApp. Kontak default `6285654097341` melalui konfigurasi services; pesan `halo ka, saya mau promosikan properti saya`. |
 | Ketentuan | Lima judul dengan ikon Heroicons outline mencakup informasi, foto, harga dan periode, lokasi, serta persetujuan pemilik. Grid tiga kolom pada layar lebar, dua di tablet, dan satu di ponsel. Catatan batas tinjauan admin berada di bawah daftar. Rincian mengikuti A01–A04. |
 | FAQ dan CTA | FAQ maryUI satu kolom menampilkan jawaban tepat di bawah pertanyaan. Tombol Mulai Cari Properti berbentuk pil tanpa bayangan, sejajar dengan judul dan deskripsi pada layar lebar, serta selebar panel konten pada seluler. |
 | Seluler | Hero tersusun vertikal, langkah penyewa dua kolom, kartu jalur pemilik dan FAQ satu kolom, serta tombol promosi dan CTA melebar penuh. |
 
 Playwright CLI memverifikasi V1.1 pada lebar 1280 dan 390 px dalam tema terang dan Neutral Dark tanpa overflow horizontal. Pemeriksaan mencakup kartu informatif, langkah vertikal, ketentuan, menu seluler, FAQ, fokus keyboard dan navigasi CTA katalog, serta login langsung. WhatsApp diuji dalam keadaan nonaktif dan dengan nomor uji yang membuka tab baru melalui intersepsi lokal.
+
+### Refinement P05 V1.2
+
+Hero tidak memakai foto P01 dan tidak menampilkan label Properti sewaan di Balangan. Judul tetap di kiri dan gambar di kanan pada desktop, lalu tersusun vertikal pada ponsel. Warna foto alami dengan overlay token tema. Panel admin, ikon dan tombol mengikuti Warm Minimalist/Neutral Dark; aset WhatsApp P03 tidak diubah.
+
+FAQ mencakup pencarian lewat katalog/wilayah dengan filter kategori, kecamatan, desa/kelurahan, periode dan harga; pengajuan melalui akun buatan admin atau bantuan admin; biaya yang ditanyakan melalui WhatsApp; review ulang dan penyembunyian selama pemeriksaan/revisi; serta batas pemeriksaan informasi tanpa pemeriksaan legalitas atau inspeksi fisik. Registrasi publik tetap tidak tersedia.
+
+Jarak bagian desktop 2,5 rem dan seluler 1,75 rem. Deskripsi langkah diperbesar untuk keterbacaan, FAQ memakai judul 0,92 rem dan isi 0,9 rem. Tombol WhatsApp aktif tanpa teks fallback. Playwright CLI di port 8000 dengan CSS build memeriksa 1440/390 px pada kedua tema, seluruh FAQ dengan mouse/keyboard, CTA katalog, dan tab WhatsApp melalui intersepsi lokal tanpa mengirim pesan. Tidak ada overflow horizontal atau error console.
 
 ## P06 — Wilayah
 

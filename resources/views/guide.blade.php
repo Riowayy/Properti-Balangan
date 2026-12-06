@@ -1,16 +1,10 @@
 <x-layouts.public title="Panduan">
     @php
         $adminNumber = preg_replace('/\D+/', '', (string) config('services.admin_whatsapp_number', ''));
-        $adminWhatsappUrl = preg_match('/^[1-9][0-9]{7,14}$/', $adminNumber)
-            ? 'https://wa.me/'.$adminNumber.'?text='.rawurlencode('Halo Admin Properti Balangan, saya ingin bertanya tentang pengajuan properti sewaan.')
-            : null;
-        $breadcrumbs = [
-            ['label' => 'Beranda', 'link' => route('home'), 'icon' => 'o-home'],
-            ['label' => 'Panduan'],
-        ];
+        $adminWhatsappUrl = 'https://wa.me/'.$adminNumber.'?text='.rawurlencode('halo ka, saya mau promosikan properti saya');
         $tenantSteps = [
-            ['title' => 'Cari properti', 'description' => 'Buka katalog atau mulai dari kategori properti yang Anda perlukan.', 'icon' => 'o-magnifying-glass'],
-            ['title' => 'Sesuaikan filter', 'description' => 'Pilih kategori, kecamatan, periode, rentang harga, atau fasilitas.', 'icon' => 'o-adjustments-horizontal'],
+            ['title' => 'Cari properti', 'description' => 'Buka katalog atau wilayah untuk menemukan properti yang Anda perlukan.', 'icon' => 'o-magnifying-glass'],
+            ['title' => 'Sesuaikan filter', 'description' => 'Pilih kategori, kecamatan, desa/kelurahan, periode, dan rentang harga.', 'icon' => 'o-adjustments-horizontal'],
             ['title' => 'Tinjau detail', 'description' => 'Periksa harga, lokasi, foto, fasilitas, dan keterangan penawaran.', 'icon' => 'o-document-magnifying-glass'],
             ['title' => 'Hubungi pemilik', 'description' => 'Gunakan tombol WhatsApp pada detail untuk bertanya langsung kepada pemilik.', 'icon' => 'o-chat-bubble-left-right'],
         ];
@@ -28,30 +22,24 @@
             ['icon' => 'o-clipboard-document-check', 'title' => 'Persetujuan pemilik', 'text' => 'Berikan persetujuan publikasi penawaran dan penggunaan kontak WhatsApp sebelum penayangan.'],
         ];
         $faqs = [
-            ['question' => 'Bagaimana cara mencari properti?', 'answer' => 'Buka katalog, lalu gunakan kategori, lokasi, periode, fasilitas, atau rentang harga untuk menyaring penawaran. Buka detail untuk melihat informasi lengkap dan menghubungi pemilik.'],
-            ['question' => 'Bagaimana cara mengajukan properti?', 'answer' => 'Ada dua jalur: masuk dengan akun pemilik yang dibuat oleh admin untuk mengajukan penawaran, atau hubungi admin melalui tombol WhatsApp untuk meminta bantuan pengajuan. Registrasi akun tidak tersedia untuk publik.'],
-            ['question' => 'Apakah ada biaya untuk mempromosikan properti?', 'answer' => 'Informasi biaya belum dicantumkan di panduan ini. Tanyakan langsung kepada admin sebelum mengajukan penawaran.'],
-            ['question' => 'Bagaimana jika ingin memperbarui informasi properti?', 'answer' => 'Sampaikan perubahan melalui akun pemilik atau minta bantuan admin. Perubahan yang diajukan pemilik akan ditinjau admin dan penawaran disembunyikan selama proses pemeriksaan.'],
+            ['question' => 'Bagaimana cara mencari properti?', 'answer' => 'Buka katalog atau halaman wilayah, lalu gunakan filter kategori, kecamatan, desa/kelurahan, periode, dan harga. Buka detail penawaran untuk melihat informasi lengkap, lalu hubungi pemilik melalui WhatsApp.'],
+            ['question' => 'Bagaimana cara mengajukan properti?', 'answer' => 'Ada dua jalur: masuk dengan akun pemilik yang dibuat oleh admin untuk mengajukan penawaran, atau hubungi admin melalui tombol WhatsApp untuk meminta bantuan pengajuan. Admin meninjau kelengkapan dan kesesuaian informasi sebelum publikasi. Registrasi akun tidak tersedia untuk publik.'],
+            ['question' => 'Apakah ada biaya untuk mempromosikan properti?', 'answer' => 'Tanyakan informasi biaya promosi langsung kepada admin melalui WhatsApp sebelum mengajukan penawaran.'],
+            ['question' => 'Bagaimana jika ingin memperbarui informasi properti?', 'answer' => 'Sampaikan perubahan melalui akun pemilik atau minta bantuan admin. Perubahan yang diajukan pemilik akan ditinjau admin dan penawaran disembunyikan sementara selama pemeriksaan atau revisi.'],
             ['question' => 'Apakah admin memeriksa legalitas atau kondisi fisik properti?', 'answer' => 'Tinjauan admin berfokus pada kelengkapan dan kesesuaian informasi yang disampaikan. Tinjauan ini bukan pemeriksaan legalitas atau inspeksi fisik properti.'],
         ];
     @endphp
 
     <div class="guide-page">
-        <nav class="guide-breadcrumbs guide-container" aria-label="Breadcrumb">
-            <x-breadcrumbs :items="$breadcrumbs" separator="o-chevron-right" />
-        </nav>
-
         <section class="guide-hero" aria-labelledby="guide-title">
             <div class="guide-container guide-hero-inner">
                 <div class="guide-hero-copy">
-                    <span class="guide-kicker">Panduan penggunaan</span>
                     <h1 id="guide-title">Temukan sewa. Ajukan dengan jelas.</h1>
                     <p>Panduan singkat untuk mencari properti, menghubungi pemilik, atau mengajukan penawaran sewa di Balangan.</p>
                     <x-button label="Jelajahi Katalog" icon-right="o-arrow-right" :link="route('catalog.index')" class="home-primary guide-hero-action" />
                 </div>
                 <div class="guide-hero-image" aria-hidden="true">
-                    <img src="{{ asset('images/beranda/hero.webp') }}" alt="" width="1800" height="600" fetchpriority="high">
-                    <span class="guide-image-note"><x-icon name="o-map-pin" aria-hidden="true" /> Properti sewaan di Balangan</span>
+                    <img src="{{ asset('images/beranda/kos.webp') }}" alt="" width="549" height="463" fetchpriority="high">
                 </div>
             </div>
         </section>
@@ -88,7 +76,7 @@
                             </div>
                         </x-card>
                         <x-card class="guide-path" body-class="guide-icon-copy">
-                            <x-icon name="o-chat-bubble-left-right" aria-hidden="true" />
+                            <x-public.whatsapp-mark />
                             <div>
                                 <h3>Minta bantuan admin</h3>
                                 <p>Admin membantu mengajukan penawaran tanpa perlu membuat akun pemilik.</p>
@@ -109,25 +97,15 @@
                 </div>
 
                 <aside class="guide-promo" aria-labelledby="guide-promo-title">
-                    <img src="{{ asset('images/beranda/rumah-modern.webp') }}" alt="" width="800" height="600" loading="lazy">
-                    <div class="guide-promo-shade"></div>
+                    <x-public.whatsapp-mark class="guide-admin-mark" />
                     <div class="guide-promo-content">
-                        <x-icon name="o-megaphone" aria-hidden="true" />
                         <h2 id="guide-promo-title">Ingin mempromosikan properti?</h2>
                         <p>Mulai melalui akun pemilik atau minta bantuan admin untuk menyiapkan pengajuan.</p>
-                        @if ($adminWhatsappUrl)
-                            <a class="guide-whatsapp-button" href="{{ $adminWhatsappUrl }}" target="_blank" rel="noopener noreferrer">
-                                <img src="{{ asset('images/whatsapp.svg') }}" alt="" width="22" height="22" aria-hidden="true">
-                                <span>Hubungi Admin via WhatsApp</span>
-                                <x-icon name="o-arrow-up-right" aria-hidden="true" />
-                            </a>
-                        @else
-                            <button class="guide-whatsapp-button" type="button" disabled aria-describedby="guide-contact-fallback">
-                                <img src="{{ asset('images/whatsapp.svg') }}" alt="" width="22" height="22" aria-hidden="true">
-                                <span>Hubungi Admin via WhatsApp</span>
-                            </button>
-                            <p id="guide-contact-fallback" class="guide-contact-fallback">Kontak WhatsApp admin belum tersedia.</p>
-                        @endif
+                        <a class="guide-whatsapp-button" href="{{ $adminWhatsappUrl }}" target="_blank" rel="noopener noreferrer">
+                            <x-public.whatsapp-mark />
+                            <span>Hubungi Admin via WhatsApp</span>
+                            <x-icon name="o-arrow-up-right" aria-hidden="true" />
+                        </a>
                     </div>
                 </aside>
             </section>
