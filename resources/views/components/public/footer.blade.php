@@ -1,0 +1,44 @@
+@props(['navigation'])
+
+<footer class="home-container home-footer">
+    <div class="home-footer-grid">
+        <section aria-label="Tentang Properti Balangan">
+            <a href="{{ $navigation['home'][1] }}" class="home-footer-brand">
+                <x-icon name="o-home" class="size-7" aria-hidden="true" />
+                <span>Properti<br>Balangan</span>
+            </a>
+            <p>Platform promosi dan pencarian properti sewaan di Kabupaten Balangan.</p>
+        </section>
+
+        <nav aria-labelledby="footer-navigasi">
+            <h2 id="footer-navigasi">Navigasi</h2>
+            <ul>
+                @foreach ($navigation as [$label, $target])
+                    <li><a href="{{ $target }}">{{ $label }}</a></li>
+                @endforeach
+            </ul>
+        </nav>
+
+        <nav aria-labelledby="footer-kategori">
+            <h2 id="footer-kategori">Kategori Properti</h2>
+            <ul>
+                @foreach (['Rumah', 'Kos', 'Tanah', 'Ruko'] as $category)
+                    <li><a href="{{ route('catalog.index', ['category' => $category]) }}">{{ $category }}</a></li>
+                @endforeach
+            </ul>
+        </nav>
+
+        <section aria-labelledby="footer-wilayah">
+            <h2 id="footer-wilayah">Wilayah</h2>
+            <p class="home-footer-location">
+                <x-icon name="o-map-pin" class="size-4 shrink-0" aria-hidden="true" />
+                <span>Kabupaten Balangan,<br>Kalimantan Selatan</span>
+            </p>
+            <div class="home-footer-decoration" aria-hidden="true">
+                <x-icon name="o-home" /><x-icon name="o-home" />
+            </div>
+        </section>
+    </div>
+
+    <p class="home-footer-copyright">&copy; {{ now()->year }} Properti Balangan</p>
+</footer>

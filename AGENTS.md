@@ -14,6 +14,7 @@ Laravel 13 tanpa starter kit, PHP 8.5.12 lokal, Livewire 4, Blade, Tailwind 4, m
 - Satu tugas/fitur per prompt. Baca file yang relevan saja; jangan muat seluruh skill. Perubahan minimal; prioritaskan konvensi Laravel, lean-code dan ponytail.
 - Jangan membuat fitur, memasang package, mengubah konfigurasi global atau memulai fase tanpa izin. Audit awal read-only.
 - Gunakan maryUI terlebih dahulu dan Tailwind untuk komponen khusus. Jangan menambah UI library.
+- Layout publik P01–P06 memakai `x-public.header` dan `x-public.footer`. Definisikan tautan navigasi sekali di layout, pertahankan slot head, status route aktif, tema, dan menu seluler. Header dan footer publik tidak menyediakan aksi login/logout.
 - Implementasikan UI dari gambar referensi dan `DESIGN.md` yang disetujui. Ambil aturan bisnis dan data dari spesifikasi terkait.
 - Terapkan Policies pada semua akses privat dan mutasi Livewire, validasi server, CSRF, anti-IDOR/mass assignment, autentikasi dan pembatasan role. Jangan percaya ID/role/status dari klien.
 - Publik hanya `published` AND `available`, belum dihapus, serta memiliki persetujuan publikasi dan WhatsApp yang berlaku. Terapkan pada katalog, URL langsung dan foto. Semua perubahan yang diajukan pemilik wajib review dan disembunyikan selama pemeriksaan atau revisi. Admin memublikasikan langsung setelah cek dan persetujuan tercatat. Soft delete penawaran khusus admin. Tidak ada hard delete penawaran via UI, booking, transaksi, chat, kontrak atau verifikasi legal otomatis.

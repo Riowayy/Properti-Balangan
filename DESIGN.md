@@ -1,5 +1,11 @@
 # Baseline visual Properti Sewaan Balangan
 
+## Layout publik P01–P06
+
+`components/layouts/public.blade.php` memakai komponen header dan footer di `components/public` dengan satu daftar navigasi. Header mempertahankan status aktif berdasarkan route, menu seluler, aksi Mulai Cari, dan pilihan tema. Slot head memuat aset halaman seperti peta P06.
+
+Footer mengikuti referensi empat kolom dengan permukaan cokelat pada tema terang dan permukaan Neutral Dark pada tema gelap. Kolom menampilkan branding, lima tautan navigasi, empat kategori yang membuka filter katalog, dan wilayah Balangan. Copyright terpusat pada baris tersendiri. Di ponsel, kolom menjadi grid dua kolom. Header dan footer publik tidak menyediakan login/logout.
+
 ## P01 — Beranda
 
 Baseline M5.7.2 memakai [referensi P01 Beranda](docs/design/P01-Beranda.png). Perilaku katalog dan akses publik mengikuti [PRD](docs/PRD_MVP.md) serta [aturan bisnis](docs/BUSINESS_RULES.md).
@@ -17,7 +23,7 @@ Playwright memverifikasi desktop 1536 px, tablet 810 px, dan seluler 390/320 px.
 
 ### Refinement P01 V1.1
 
-- Navbar memakai ikon bulan untuk beralih ke tema gelap dan matahari untuk kembali ke tema terang. Kunjungan pertama memakai tema terang. Preferensi disimpan di browser. Tombol Keluar tersedia di footer setelah login dan memakai rute POST yang sama.
+- Navbar memakai ikon bulan untuk beralih ke tema gelap dan matahari untuk kembali ke tema terang. Kunjungan pertama memakai tema terang. Preferensi disimpan di browser.
 - Kecamatan, kategori, dan periode memakai Choices single selection dari maryUI 2.9.11. Kontrol bersudut bulat, bayangan tipis, dan pilihan aktif beraksen cokelat/persik melanjutkan palet Warm Minimalist pada kedua tema. Form dan kartu berbagi status pilihan melalui Livewire dengan perubahan lokal.
 - Klik kategori menerapkan pencarian dengan pilihan itu. Klik ulang kategori aktif atau pilih Lihat Semua untuk menghapus filter dan menampilkan keenam contoh. Layout, foto, dan kategori P01 mengikuti baseline awal.
 

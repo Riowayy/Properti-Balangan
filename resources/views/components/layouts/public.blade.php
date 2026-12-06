@@ -1,25 +1,13 @@
 @props(['title'])
 
 @php
-    $isHome = request()->routeIs('home');
-    $homeSection = fn (string $fragment) => ($isHome ? '' : route('home')).'#'.$fragment;
     $navigation = [
-        'Beranda' => $homeSection('beranda'),
-        'Katalog' => route('catalog.index'),
-        'Tentang Kami' => route('about'),
-        'Panduan' => route('guide'),
-        'Wilayah' => route('region'),
+        'home' => ['Beranda', (request()->routeIs('home') ? '' : route('home')).'#beranda'],
+        'catalog.index' => ['Katalog', route('catalog.index')],
+        'about' => ['Tentang Kami', route('about')],
+        'guide' => ['Panduan', route('guide')],
+        'region' => ['Wilayah', route('region')],
     ];
-    $active = match (request()->route()?->getName()) {
-        'home' => 'Beranda',
-        'about' => 'Tentang Kami',
-        'guide' => 'Panduan',
-        'region' => 'Wilayah',
-        default => 'Katalog',
-    };
-    $searchLink = request()->routeIs('home', 'catalog.index')
-        ? '#cari'
-        : route('catalog.index', request()->routeIs('catalog.show') ? request()->query() : []).'#cari';
 @endphp
 
 <!doctype html>
@@ -42,65 +30,11 @@
     <body class="home-page" id="beranda" x-data>
         <a href="#konten" class="home-skip">Lewati ke konten</a>
 
-        <header class="home-header">
-            <div class="home-container home-header-inner">
-                <a href="{{ $homeSection('beranda') }}" class="home-brand">
-                    <span class="home-brand-mark"><x-icon name="s-home" class="size-7" aria-hidden="true" /></span>
-                    <span>Properti<br>Balangan</span>
-                </a>
-
-                <nav class="home-desktop-nav" aria-label="Navigasi utama">
-                    @foreach ($navigation as $label => $target)
-                        <a href="{{ $target }}" @if ($label === $active) aria-current="page" @endif>{{ $label }}</a>
-                    @endforeach
-                </nav>
-
-                <div class="home-header-actions">
-                    <x-theme-toggle class="btn btn-ghost btn-circle home-theme"
-                        x-init="$refs.sun.classList.replace('swap-off', 'swap-on'); $refs.moon.classList.replace('swap-on', 'swap-off'); $el.querySelector('input').setAttribute('aria-label', 'Tema gelap')"
-                        x-effect="$el.querySelector('input').checked = theme === 'dark'" />
-                    <x-button label="Mulai Cari" link="{{ $searchLink }}" class="home-primary home-start" />
-                    <details class="home-mobile-nav">
-                        <summary aria-label="Menu navigasi"><x-icon name="o-bars-3" class="size-6" aria-hidden="true" /></summary>
-                        <nav aria-label="Navigasi seluler">
-                            @foreach ($navigation as $label => $target)
-                                <a href="{{ $target }}" x-on:click="$el.closest('details').open = false" @if ($label === $active) aria-current="page" @endif>{{ $label }}</a>
-                            @endforeach
-                        </nav>
-                    </details>
-                </div>
-            </div>
-        </header>
+        <x-public.header :$navigation />
 
         <main id="konten">{{ $slot }}</main>
 
-        <footer class="home-footer">
-            <div class="home-container home-footer-grid">
-                <section id="tentang" aria-label="Tentang Properti Balangan">
-                    <a href="{{ $homeSection('beranda') }}" class="home-brand">
-                        <span class="home-brand-mark"><x-icon name="s-home" class="size-7" aria-hidden="true" /></span>
-                        <span>Properti<br>Balangan</span>
-                    </a>
-                    <p>Informasi properti sewaan<br>di Kabupaten Balangan.</p>
-                </section>
-                <section aria-labelledby="footer-navigasi">
-                    <h2 id="footer-navigasi">Navigasi</h2>
-                    <a href="{{ $homeSection('beranda') }}">Beranda</a>
-                    <a href="{{ route('catalog.index') }}">Katalog</a>
-                    <a href="{{ route('about') }}">Tentang Kami</a>
-                </section>
-                <section id="panduan" aria-labelledby="footer-panduan">
-                    <h2 id="footer-panduan">Panduan</h2>
-                    <p>Pilih kecamatan, kategori, atau periode untuk menyaring properti.</p>
-                    <a href="{{ $searchLink }}">Ke Pencarian</a>
-                </section>
-                <section id="wilayah" aria-labelledby="footer-wilayah">
-                    <h2 id="footer-wilayah">Wilayah</h2>
-                    <p>Kabupaten Balangan<br>Kalimantan Selatan</p>
-                </section>
-            </div>
-            <x-icon name="o-home-modern" class="home-footer-decoration" aria-hidden="true" />
-        </footer>
+        <x-public.footer :$navigation />
 
         @livewireScripts
     </body>
