@@ -7,11 +7,13 @@
         ])->all();
         $catalogUrl = route('catalog.index', request()->query());
         $location = $property->village->name.', '.$property->village->district->name.', Balangan';
-        $coordinates = $property->location_is_demo ? null : $property->publicCoordinates();
+        $coordinates = $property->publicCoordinates();
         $latitude = $coordinates['latitude'] ?? null;
         $longitude = $coordinates['longitude'] ?? null;
         $hasCoordinates = $coordinates !== null;
-        $mapsQuery = $hasCoordinates ? $latitude.','.$longitude : $property->address.', '.$location;
+        $mapsQuery = $hasCoordinates && ! $property->location_is_demo
+            ? $latitude.','.$longitude
+            : $property->address.', '.$location;
         $mapsUrl = 'https://www.google.com/maps/search/?api=1&query='.rawurlencode($mapsQuery);
         $period = $property->rental_period === \App\Enums\RentalPeriod::Monthly ? 'bulan' : 'tahun';
         $facilityIcons = [
@@ -143,6 +145,9 @@
                 <section class="catalog-detail-card catalog-detail-map">
                     <h2><x-icon name="o-map-pin" aria-hidden="true" /> Lokasi Properti</h2>
                     @if ($hasCoordinates)
+                        @if ($property->location_is_demo)
+                            <p class="catalog-detail-muted">Lokasi Ilustrasi</p>
+                        @endif
                         <div data-map-preview data-maptiler-key="{{ config('services.maptiler_key') }}">
                             <div class="catalog-map-preview" data-property-map data-latitude="{{ $latitude }}" data-longitude="{{ $longitude }}" role="region" aria-label="Pratinjau peta lokasi properti"></div>
                             <p class="catalog-detail-muted catalog-map-status" data-map-status role="status" hidden></p>

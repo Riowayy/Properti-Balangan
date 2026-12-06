@@ -241,6 +241,15 @@ class PublicCatalogTest extends TestCase
         $visible->save();
         $this->assertSame([], $map->get()['markers']);
         $this->get($url)->assertDontSee('data-map-preview', false);
+        $this->app->instance('env', 'local');
+        try {
+            $this->get($url)->assertOk()->assertSee('data-map-preview', false)->assertSeeText('Lokasi Ilustrasi');
+            $visible->location_consent_revoked_at = now();
+            $visible->save();
+            $this->get($url)->assertOk()->assertDontSee('data-map-preview', false);
+        } finally {
+            $this->app->instance('env', 'testing');
+        }
         $visible->setLocationCoordinates(-2.34, 115.48);
         $visible->save();
         $this->assertNull($visible->refresh()->location_consent_at);

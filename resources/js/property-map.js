@@ -290,6 +290,14 @@ async function initExplorer(explorer) {
     };
     redraw(pending);
 
+    const syncFullscreen = () => {
+        const expanded = document.fullscreenElement === frame || frame.classList.contains('region-map-expanded');
+        frame.querySelector('[data-map-fullscreen]').setAttribute('aria-pressed', String(expanded));
+        if (expanded) map.scrollWheelZoom.enable();
+        else map.scrollWheelZoom.disable();
+        map.invalidateSize({ debounceMoveend: true });
+    };
+
     explorer.addEventListener('click', async event => {
         const focus = event.target.closest('[data-focus-property]');
         if (focus) {
@@ -308,22 +316,25 @@ async function initExplorer(explorer) {
         }
         if (event.target.closest('[data-map-fullscreen]')) {
             if (document.fullscreenElement === frame) await document.exitFullscreen();
-            else if (frame.requestFullscreen) {
+            else if (!frame.classList.contains('region-map-expanded') && frame.requestFullscreen) {
                 try {
                     await frame.requestFullscreen();
                 } catch {
                     frame.classList.toggle('region-map-expanded');
-                    map.invalidateSize();
+                    syncFullscreen();
                 }
             } else {
                 frame.classList.toggle('region-map-expanded');
-                map.invalidateSize();
+                syncFullscreen();
             }
         }
     });
-    document.addEventListener('fullscreenchange', () => {
-        frame.querySelector('[data-map-fullscreen]').setAttribute('aria-pressed', String(document.fullscreenElement === frame));
-        map.invalidateSize();
+    document.addEventListener('fullscreenchange', syncFullscreen);
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && frame.classList.contains('region-map-expanded')) {
+            frame.classList.remove('region-map-expanded');
+            syncFullscreen();
+        }
     });
 }
 
