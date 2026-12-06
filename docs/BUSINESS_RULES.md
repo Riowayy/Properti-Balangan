@@ -1,6 +1,7 @@
 # Aturan bisnis — keputusan M5.2
 BR12. Lokasi Saya bersifat opsional dan izin diminta setelah pengunjung menekan tombol. Titik pengguna di Balangan dan lingkaran akurasi ditampilkan untuk sesi halaman saja. Posisi di luar kabupaten memunculkan status. Koordinat pengguna tidak dikirim ke backend, analitik, atau penyedia peta dan tidak disimpan.
 BR13. Satelit MapTiler memakai paket Free. Jika akses tidak dikonfigurasi atau gagal, gunakan peta jalan OSM. Pergantian peta dasar tidak mengubah filter, titik penawaran, batas, atau posisi tampilan. Preview P03 mengikuti persetujuan lokasi BR11. Tautan Google Maps membuka koordinat publik yang disetujui atau pencarian alamat.
+BR14. P01 menampilkan maksimal enam penawaran terbaru yang memenuhi BR08. P01, P02, P03, dan P06 serta rute foto dan kontak menyembunyikan fixture demo di luar `APP_ENV=local`.
 
 ## Keputusan eksplisit pengguna
 BR01. Pengajuan baru pemilik harus diperiksa admin sebelum terbit.

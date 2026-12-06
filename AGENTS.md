@@ -19,6 +19,8 @@ Laravel 13 tanpa starter kit, PHP 8.5.12 lokal, Livewire 4, Blade, Tailwind 4, m
 - Terapkan Policies pada semua akses privat dan mutasi Livewire, validasi server, CSRF, anti-IDOR/mass assignment, autentikasi dan pembatasan role. Jangan percaya ID/role/status dari klien.
 - Publik hanya `published` AND `available`, belum dihapus, serta memiliki persetujuan publikasi dan WhatsApp yang berlaku. Terapkan pada katalog, URL langsung dan foto. Semua perubahan yang diajukan pemilik wajib review dan disembunyikan selama pemeriksaan atau revisi. Admin memublikasikan langsung setelah cek dan persetujuan tercatat. Soft delete penawaran khusus admin. Tidak ada hard delete penawaran via UI, booking, transaksi, chat, kontrak atau verifikasi legal otomatis.
 
+P01 memakai maksimal enam penawaran terbaru melalui scope publik yang sama dengan P02/P03/P06. Fixture demo hanya publik saat `APP_ENV=local`. Kontak admin berasal dari `ADMIN_WHATSAPP_NUMBER` pada env lokal. Gunakan DB uji terisolasi untuk regresi dan lihat `docs/AUDIT_PUBLIC.md` untuk status audit P01-P06.
+
 ## Definition of done
 - Gunakan skill sesuai `docs/SKILLS.md`; `verification-before-completion` wajib sebelum klaim selesai.
 - Lint/format file berubah, jalankan tes relevan serta regresi akses/status minimal.

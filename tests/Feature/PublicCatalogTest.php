@@ -16,6 +16,7 @@ use App\Models\User;
 use App\Models\Village;
 use App\Queries\PublicPropertyMap;
 use Database\Seeders\FacilitySeeder;
+use Database\Seeders\TemporaryDemoSeeder;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
@@ -89,6 +90,44 @@ class PublicCatalogTest extends TestCase
         $this->get(route('catalog.photo', [$visible, $image]))->assertOk()
             ->assertHeader('Content-Type', 'image/webp')->assertHeader('X-Content-Type-Options', 'nosniff');
         $this->get(route('catalog.contact', $visible))->assertRedirect('https://wa.me/628123456789');
+    }
+
+    public function test_home_shows_six_latest_public_listings_and_excludes_demo_records_outside_local(): void
+    {
+        foreach (range(1, 7) as $index) {
+            $this->offer('Pilihan uji '.$index, ['published_at' => now()->subMinutes(8 - $index)]);
+        }
+        $demo = $this->offer(Property::DEMO_PREFIX.' Uji');
+        $draft = $this->offer('Draf terbaru', ['publication_status' => PublicationStatus::Draft]);
+        $image = $demo->images()->forceCreate(['image_path' => 'photos/demo.webp', 'sort_order' => 1]);
+
+        $this->get('/')->assertOk()
+            ->assertSeeInOrder(array_map(fn ($index) => 'Pilihan uji '.$index, range(7, 2)))
+            ->assertDontSeeText('Pilihan uji 1')->assertDontSeeText($draft->title)->assertDontSeeText($demo->title);
+        $this->get(route('catalog.index'))->assertOk()->assertDontSeeText($demo->title);
+        $this->get(route('catalog.show', $demo))->assertNotFound();
+        $this->get(route('catalog.photo', [$demo, $image]))->assertNotFound();
+        $this->get(route('catalog.contact', $demo))->assertNotFound();
+    }
+
+    public function test_demo_cleanup_keeps_real_records_that_share_the_prefix(): void
+    {
+        Storage::fake('local');
+        $real = $this->offer(Property::DEMO_PREFIX.' Data asli');
+        $this->app->instance('env', 'local');
+        try {
+            $seeder = new TemporaryDemoSeeder;
+            $seeder->run();
+            $this->assertSame(12, Property::where('location_is_demo', true)->count());
+            $seeder->run();
+            $this->assertSame(12, Property::where('location_is_demo', true)->count());
+            $seeder->cleanup();
+            $this->assertSame(0, Property::withTrashed()->where('location_is_demo', true)->count());
+            $this->assertModelExists($real);
+            $this->assertSame([], Storage::disk('local')->allFiles('temporary-demo'));
+        } finally {
+            $this->app->instance('env', 'testing');
+        }
     }
 
     public function test_filters_combine_and_price_can_only_be_compared_within_a_period(): void
@@ -240,7 +279,7 @@ class PublicCatalogTest extends TestCase
         $visible->location_is_demo = true;
         $visible->save();
         $this->assertSame([], $map->get()['markers']);
-        $this->get($url)->assertDontSee('data-map-preview', false);
+        $this->get($url)->assertNotFound();
         $this->app->instance('env', 'local');
         try {
             $this->get($url)->assertOk()->assertSee('data-map-preview', false)->assertSeeText('Lokasi Ilustrasi');

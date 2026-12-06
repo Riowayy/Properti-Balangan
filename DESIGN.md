@@ -17,7 +17,7 @@ Baseline M5.7.2 memakai [referensi P01 Beranda](docs/design/P01-Beranda.png). Pe
 | Visual | Plus Jakarta Sans, Heroicons melalui maryUI, latar krem `#faf5ef`, teks cokelat tua `#352219`, aksi `#714735`, dan aksen persik `#eac09f`. |
 | Penyesuaian | Empat kategori Rumah, Kos, Tanah, Ruko. Lokasi di Kabupaten Balangan, Kalimantan Selatan, dengan periode bulanan/tahunan. Kartu menyediakan pratinjau dan tidak memiliki wishlist. |
 
-Enam kartu P01 tetap berupa contoh tampilan berlabel ilustrasi. Pilihan kategori pada kartu menyaring contoh lokal, sedangkan form pencarian membawa kata kunci, kecamatan, kategori, dan periode ke P02. Foto WebP terpisah di `public/images/beranda` merupakan ilustrasi ImageGen untuk hero dan kartu P01.
+P01 menampilkan maksimal enam penawaran publik terbaru dengan foto utama yang dilayani rute foto publik. Pilihan kategori menyaring kumpulan kartu yang tampil. Form pencarian membawa kata kunci, kecamatan, kategori, dan periode ke P02. Tautan setiap kartu membuka detail P03.
 
 Playwright memverifikasi desktop 1536 px, tablet 810 px, dan seluler 390/320 px. Pencarian, hasil kosong, reset, pilihan kategori, detail, menu seluler, serta login/logout lulus tanpa error console. Pemeriksaan visual 1440/768/390 px mempertahankan label hero, palet krem, kerapatan teks kartu, dan bayangan tipis dari referensi statis.
 
@@ -25,7 +25,7 @@ Playwright memverifikasi desktop 1536 px, tablet 810 px, dan seluler 390/320 px.
 
 - Navbar memakai ikon bulan untuk beralih ke tema gelap dan matahari untuk kembali ke tema terang. Kunjungan pertama memakai tema terang. Preferensi disimpan di browser.
 - Kecamatan, kategori, dan periode memakai Choices single selection dari maryUI 2.9.11. Kontrol bersudut bulat, bayangan tipis, dan pilihan aktif beraksen cokelat/persik melanjutkan palet Warm Minimalist pada kedua tema. Form dan kartu berbagi status pilihan melalui Livewire dengan perubahan lokal.
-- Klik kategori menerapkan pencarian dengan pilihan itu. Klik ulang kategori aktif atau pilih Lihat Semua untuk menghapus filter dan menampilkan keenam contoh. Layout, foto, dan kategori P01 mengikuti baseline awal.
+- Klik kategori menerapkan pencarian dengan pilihan itu. Klik ulang kategori aktif atau pilih Lihat Semua untuk menghapus filter dan menampilkan kembali penawaran terbaru. Layout, foto, dan kategori P01 mengikuti baseline awal.
 
 Acuan komponen dan gaya tersedia pada [Choices](https://mary-ui.com/docs/components/choices), [Theme Toggle](https://mary-ui.com/docs/components/theme-toggle), [Customizing](https://mary-ui.com/docs/customizing), dan [demo Orange](https://orange.mary-ui.com/).
 
@@ -121,7 +121,7 @@ P05 mengikuti [referensi Panduan](docs/design/p05-panduan.png) dengan hierarki y
 | Navigasi dan hero V1.2 | Tanpa breadcrumb dan badge. Navbar Panduan aktif, judul/deskripsi dan aksi katalog tetap. Hero memakai ilustrasi kos lokal `images/beranda/kos.webp`, overlay horizontal desktop dan vertikal seluler mengikuti token tema. |
 | Calon penyewa | Empat langkah berurutan: cari, gunakan filter, tinjau detail, hubungi pemilik lewat WhatsApp. Kartu responsif berpindah dari empat kolom menjadi dua kolom. |
 | Pemilik | V1.1 memakai dua kartu maryUI statis untuk jalur akun pemilik dan bantuan admin. Empat langkah vertikal terhubung garis tipis, dari pemilihan jalur hingga publikasi dan review perubahan. CTA login dihapus dari seluruh layout publik dan Panduan. Rute Fortify `/login` tetap dapat dibuka langsung. |
-| Promosi dan kontak V1.2 | Panel netral dengan logo WhatsApp SVG lokal berwarna cokelat/persik menggantikan foto promosi. Logo yang sama menandai jalur bantuan admin. CTA pil memakai token primer situs, tanpa hijau WhatsApp. Kontak default `6285654097341` melalui konfigurasi services; pesan `halo ka, saya mau promosikan properti saya`. |
+| Promosi dan kontak V1.2 | Panel netral dengan logo WhatsApp SVG lokal berwarna cokelat/persik menggantikan foto promosi. Logo yang sama menandai jalur bantuan admin. CTA pil memakai token primer situs, tanpa hijau WhatsApp. Kontak dari `ADMIN_WHATSAPP_NUMBER` melalui konfigurasi services. CTA tidak tampil jika nomor kosong atau tidak valid. Pesan `halo ka, saya mau promosikan properti saya`. |
 | Ketentuan | Lima judul dengan ikon Heroicons outline mencakup informasi, foto, harga dan periode, lokasi, serta persetujuan pemilik. Grid tiga kolom pada layar lebar, dua di tablet, dan satu di ponsel. Catatan batas tinjauan admin berada di bawah daftar. Rincian mengikuti A01–A04. |
 | FAQ dan CTA | FAQ maryUI satu kolom menampilkan jawaban tepat di bawah pertanyaan. Tombol Mulai Cari Properti berbentuk pil tanpa bayangan, sejajar dengan judul dan deskripsi pada layar lebar, serta selebar panel konten pada seluler. |
 | Seluler | Hero tersusun vertikal, langkah penyewa dua kolom, kartu jalur pemilik dan FAQ satu kolom, serta tombol promosi dan CTA melebar penuh. |

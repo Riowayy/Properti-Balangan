@@ -21,6 +21,8 @@ class Property extends Model
 {
     use SoftDeletes;
 
+    public const DEMO_PREFIX = '[TEMP-DEMO-P01-P03]';
+
     protected $attributes = ['publication_status' => PublicationStatus::Draft->value];
 
     protected $hidden = [
@@ -145,6 +147,9 @@ class Property extends Model
         $now = now();
 
         return $query
+            ->when(! app()->environment('local'), fn (Builder $query) => $query
+                ->where('properties.location_is_demo', false)
+                ->where('properties.title', 'not like', self::DEMO_PREFIX.'%'))
             ->where('properties.publication_status', PublicationStatus::Published)
             ->where('properties.availability_status', AvailabilityStatus::Available)
             ->whereNull('properties.deleted_at')

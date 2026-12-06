@@ -13,3 +13,5 @@ Filter ArcGIS `UPPER(wadmkk) LIKE '%BALANGAN%'`, `outSR=4326`, `returnZ=false`, 
 Kode dan nama kedelapan kecamatan serta seluruh 156 desa/kelurahan aktif cocok dengan master. Satu selisih status adalah **Wonorejo (`63.11.01.2020`)**, yang ada pada BIG dan nonaktif di master. Poligonnya dipertahankan pada data batas agar cakupan Juai utuh. Pilihan filter desa tetap mengikuti master aktif. Sumber Rejeki (`63.11.01.2021`) cocok. Master tidak diubah.
 
 Untuk review lokal, jalankan `php artisan db:seed --class=TemporaryDemoSeeder` setelah migrasi dan pastikan target database lokal. Seeder memperbarui fixture bertanda demo yang sudah ada dan menempatkan 12 titik ilustratif di poligon Paringin Timur. P06 menerima flag `illustrative` untuk label demo. P03 menampilkan titik demo berizin hanya pada lingkungan lokal dengan label **Lokasi Ilustrasi**.
+
+Seeder dan cleanup memerlukan `APP_ENV=local` serta koneksi database loopback. Cleanup mencocokkan nama fixture, nomor dummy, pemilik tanpa akun, flag demo, dan nama file yang diharapkan. Jalankan regresi seeding/cleanup di database uji terisolasi.

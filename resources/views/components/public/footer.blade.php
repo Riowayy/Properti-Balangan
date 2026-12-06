@@ -22,7 +22,7 @@
         <nav aria-labelledby="footer-kategori">
             <h2 id="footer-kategori">Kategori Properti</h2>
             <ul>
-                @foreach (['Rumah', 'Kos', 'Tanah', 'Ruko'] as $category)
+                @foreach (array_keys(\App\Models\PropertyCategory::PUBLIC_ICONS) as $category)
                     <li><a href="{{ route('catalog.index', ['category' => $category]) }}">{{ $category }}</a></li>
                 @endforeach
             </ul>

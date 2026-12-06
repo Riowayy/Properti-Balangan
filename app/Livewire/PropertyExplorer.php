@@ -13,8 +13,6 @@ use Livewire\Component;
 
 class PropertyExplorer extends Component
 {
-    public const CATEGORIES = ['Rumah' => 'o-home', 'Kos' => 'o-building-office-2', 'Ruko' => 'o-building-storefront', 'Tanah' => 'o-map'];
-
     public $district = '';
 
     public $village = '';
@@ -47,7 +45,7 @@ class PropertyExplorer extends Component
     #[Computed]
     public function categories()
     {
-        return PropertyCategory::whereIn('name', array_keys(self::CATEGORIES))->orderBy('name')->get();
+        return PropertyCategory::whereIn('name', array_keys(PropertyCategory::PUBLIC_ICONS))->orderBy('name')->get();
     }
 
     #[Computed]

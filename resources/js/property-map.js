@@ -209,7 +209,7 @@ async function initExplorer(explorer) {
     const roomTemplate = frame.querySelector('[data-marker-room-counts]');
     const markerIndex = new Map();
     let selection = null;
-    let villageLayer;
+    let villageBoundary;
     let latest = 0;
     let outline;
     let redraw = null;
@@ -274,7 +274,11 @@ async function initExplorer(explorer) {
         fit();
         if (!village) return;
         try {
-            villageLayer ??= await loadBalanganBoundary('village');
+            villageBoundary ??= loadBalanganBoundary('village').catch(error => {
+                villageBoundary = null;
+                throw error;
+            });
+            const villageLayer = await villageBoundary;
             if (current !== latest) return;
             const feature = villageLayer.getLayers().find(layer => layer.feature.properties.code === village)?.feature;
             if (feature) {
@@ -284,6 +288,7 @@ async function initExplorer(explorer) {
                 fit();
             }
         } catch {
+            if (current !== latest) return;
             status.textContent = 'Batas desa belum dapat dimuat. Peta menampilkan kecamatan.';
             status.hidden = false;
         }

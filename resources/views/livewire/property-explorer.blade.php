@@ -1,7 +1,7 @@
 @php
     $results = $this->results;
     $summary = $results['summary'];
-    $categories = \App\Livewire\PropertyExplorer::CATEGORIES;
+    $categories = \App\Models\PropertyCategory::PUBLIC_ICONS;
     $regionName = $this->districts->firstWhere('code', $applied['districtCode'] ?? null);
     $regionName = $regionName?->villages->firstWhere('code', $applied['villageCode'] ?? null)?->name ?? $regionName?->name ?? 'Kabupaten Balangan';
 @endphp

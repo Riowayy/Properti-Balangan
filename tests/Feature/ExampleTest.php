@@ -2,11 +2,13 @@
 
 namespace Tests\Feature;
 
-// use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesIsolatedMariaDb;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
+    use RefreshesIsolatedMariaDb;
+
     /**
      * A basic test example.
      */

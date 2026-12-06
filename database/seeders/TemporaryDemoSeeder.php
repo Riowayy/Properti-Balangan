@@ -19,7 +19,7 @@ use RuntimeException;
 
 class TemporaryDemoSeeder extends Seeder
 {
-    private const MARKER = '[TEMP-DEMO-P01-P03]';
+    private const MARKER = Property::DEMO_PREFIX;
 
     private const LISTINGS = [
         ['Rumah', 'Rumah Tipe 45 Demo', 'rumah-tipe-45.webp', 2500000, 'monthly', ['Garasi', 'Dapur', 'Akses Jalan']],
@@ -38,9 +38,7 @@ class TemporaryDemoSeeder extends Seeder
 
     public function run(): void
     {
-        if (! app()->environment('local')) {
-            throw new RuntimeException('TemporaryDemoSeeder hanya boleh dijalankan pada APP_ENV=local.');
-        }
+        $this->requireLocalDatabase();
 
         $admin = User::query()->where('role', UserRole::Admin)->orderBy('id')->first();
         if (! $admin) {
@@ -64,8 +62,12 @@ class TemporaryDemoSeeder extends Seeder
             $ownerNames = [self::MARKER.' Pemilik A', self::MARKER.' Pemilik B', self::MARKER.' Pemilik C'];
             $owners = [];
             foreach ($ownerNames as $index => $name) {
-                $owner = PropertyOwner::query()->firstOrNew(['name' => $name]);
-                $owner->whatsapp_number = '120255501'.str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT);
+                $owner = PropertyOwner::query()->lockForUpdate()->firstOrNew(['name' => $name]);
+                $number = $this->demoNumber($index);
+                if ($owner->exists && ($owner->user_id !== null || $owner->whatsapp_number !== $number)) {
+                    throw new RuntimeException('Identitas pemilik demo bertabrakan dengan data lain.');
+                }
+                $owner->whatsapp_number = $number;
                 $owner->save();
                 $owners[] = $owner;
             }
@@ -76,8 +78,12 @@ class TemporaryDemoSeeder extends Seeder
 
             foreach (self::LISTINGS as $index => [$category, $title, $image, $price, $period, $facilityNames]) {
                 $markedTitle = self::MARKER.' '.$title;
-                $property = Property::query()->withTrashed()->firstOrNew(['title' => $markedTitle]);
-                $property->property_owner_id = $owners[intdiv($index, 4)]->id;
+                $owner = $owners[intdiv($index, 4)];
+                $property = Property::query()->withTrashed()->lockForUpdate()->firstOrNew(['title' => $markedTitle]);
+                if ($property->exists && (! $property->location_is_demo || $property->property_owner_id !== $owner->id)) {
+                    throw new RuntimeException('Judul penawaran demo bertabrakan dengan data lain.');
+                }
+                $property->property_owner_id = $owner->id;
                 $property->property_category_id = $categories[$category];
                 $property->setRoomCounts(...match ($category) {
                     'Rumah' => [$index + 2, $index === 0 ? 1 : 2],
@@ -118,40 +124,86 @@ class TemporaryDemoSeeder extends Seeder
 
                 $property->facilities()->sync(collect($facilityNames)->map(fn (string $name) => $facilities[$name])->all());
                 $path = 'temporary-demo/'.$property->id.'/1-'.$image;
-                $imageDisk->put($path, file_get_contents(public_path('images/beranda/'.$image)));
-                PropertyImage::query()->updateOrCreate(
-                    ['property_id' => $property->id, 'sort_order' => 1],
-                    ['image_path' => $path],
-                );
-                $property->images()->where('sort_order', '>', 1)->delete();
+                if ($property->images()->where('image_path', '!=', $path)->exists()) {
+                    throw new RuntimeException('Penawaran demo memakai foto lain.');
+                }
+                if (! $imageDisk->put($path, file_get_contents(public_path('images/beranda/'.$image)))) {
+                    throw new RuntimeException('Foto demo gagal disimpan.');
+                }
+                $photo = $property->images()->where('sort_order', 1)->first() ?? new PropertyImage;
+                $photo->forceFill(['property_id' => $property->id, 'sort_order' => 1, 'image_path' => $path])->save();
 
-                ListingReview::query()->updateOrCreate(
-                    ['property_id' => $property->id, 'submission_version' => null],
-                    ['reviewed_by' => $admin->id, 'review_type' => 'admin_direct', 'decision' => 'approved', 'notes' => 'Pemeriksaan ilustratif listing demo lokal.', 'previous_availability' => null, 'proposed_availability' => null, 'created_at' => $now],
-                );
+                $review = $property->reviews()->whereNull('submission_version')->first() ?? new ListingReview;
+                $review->forceFill([
+                    'property_id' => $property->id,
+                    'reviewed_by' => $admin->id,
+                    'review_type' => 'admin_direct',
+                    'decision' => 'approved',
+                    'notes' => 'Pemeriksaan ilustratif listing demo lokal.',
+                    'previous_availability' => null,
+                    'proposed_availability' => null,
+                    'created_at' => $now,
+                ])->save();
             }
         });
     }
 
     public function cleanup(): void
     {
-        if (! app()->environment('local')) {
-            throw new RuntimeException('Cleanup demo hanya boleh dijalankan pada APP_ENV=local.');
-        }
+        $this->requireLocalDatabase();
 
-        $ownerIds = PropertyOwner::query()->where('name', 'like', self::MARKER.'%')->pluck('id');
-        $propertyIds = Property::query()->withTrashed()->where('title', 'like', self::MARKER.'%')->pluck('id');
-        $disk = Storage::disk('local');
-        foreach (PropertyImage::query()->whereIn('property_id', $propertyIds)->pluck('image_path') as $path) {
-            $disk->delete($path);
-        }
+        $paths = DB::transaction(function (): array {
+            $paths = [];
+            foreach (['A', 'B', 'C'] as $index => $suffix) {
+                $owner = PropertyOwner::query()->whereNull('user_id')
+                    ->where('name', self::MARKER.' Pemilik '.$suffix)
+                    ->where('whatsapp_number', $this->demoNumber($index))->lockForUpdate()->first();
+                if (! $owner) {
+                    continue;
+                }
+                foreach (array_slice(self::LISTINGS, $index * 4, 4) as [, $title, $image]) {
+                    $property = $owner->properties()->withTrashed()->where('location_is_demo', true)
+                        ->where('title', self::MARKER.' '.$title)->lockForUpdate()->first();
+                    if (! $property) {
+                        continue;
+                    }
+                    $path = 'temporary-demo/'.$property->id.'/1-'.$image;
+                    $photos = $property->images()->pluck('image_path');
+                    if ($photos->contains(fn (string $photo) => $photo !== $path)) {
+                        throw new RuntimeException('Cleanup berhenti karena penawaran demo memakai foto lain.');
+                    }
+                    if ($photos->contains($path)) {
+                        $paths[] = $path;
+                    }
+                    $property->facilities()->detach();
+                    $property->reviews()->delete();
+                    $property->images()->delete();
+                    $property->forceDelete();
+                }
+                if (! $owner->properties()->withTrashed()->exists()) {
+                    $owner->delete();
+                }
+            }
 
-        DB::transaction(function () use ($ownerIds, $propertyIds): void {
-            DB::table('facility_property')->whereIn('property_id', $propertyIds)->delete();
-            ListingReview::query()->whereIn('property_id', $propertyIds)->delete();
-            PropertyImage::query()->whereIn('property_id', $propertyIds)->delete();
-            Property::query()->withTrashed()->whereIn('id', $propertyIds)->forceDelete();
-            PropertyOwner::query()->whereIn('id', $ownerIds)->whereDoesntHave('properties')->delete();
+            return $paths;
         });
+        foreach ($paths as $path) {
+            if (! PropertyImage::query()->where('image_path', $path)->exists()) {
+                Storage::disk('local')->delete($path);
+            }
+        }
+    }
+
+    private function demoNumber(int $index): string
+    {
+        return '120255501'.str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT);
+    }
+
+    private function requireLocalDatabase(): void
+    {
+        if (! app()->environment('local')
+            || ! in_array(DB::connection()->getConfig('host'), ['127.0.0.1', 'localhost', '::1'], true)) {
+            throw new RuntimeException('Fixture demo hanya boleh memakai APP_ENV=local dan database loopback.');
+        }
     }
 }

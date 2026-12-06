@@ -34,7 +34,6 @@ document.addEventListener('alpine:init', () => {
         applied: {},
         announcement: '',
         empty: false,
-        preview: {},
 
         get filters() {
             return wire;
@@ -160,7 +159,7 @@ document.addEventListener('alpine:init', () => {
 
             const count = Array.from(this.$refs.cards.children).filter(card => this.matches(card.dataset)).length;
             this.empty = count === 0;
-            this.announcement = count ? count + ' contoh properti ditemukan.' : 'Contoh properti tidak ditemukan.';
+            this.announcement = count ? count + ' properti ditemukan.' : 'Properti tidak ditemukan.';
         },
 
         chooseCategory(category) {
@@ -195,9 +194,5 @@ document.addEventListener('alpine:init', () => {
             this.applyFilters();
         },
 
-        openPreview(card) {
-            this.preview = { ...card };
-            this.$refs.previewDialog.showModal();
-        },
     }));
 });

@@ -4,7 +4,7 @@ use App\Http\Controllers\PublicCatalogController;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Http\Controllers\AuthenticatedSessionController;
 
-Route::view('/', 'home')->name('home');
+Route::get('/', fn () => response()->view('home')->header('Cache-Control', 'private, no-store'))->name('home');
 Route::view('/tentang-kami', 'about')->name('about');
 Route::view('/panduan', 'guide')->name('guide');
 Route::get('/wilayah', fn () => response()->view('region')->header('Cache-Control', 'private, no-store'))->name('region');

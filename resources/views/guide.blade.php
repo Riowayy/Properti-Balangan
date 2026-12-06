@@ -1,7 +1,9 @@
 <x-layouts.public title="Panduan">
     @php
-        $adminNumber = preg_replace('/\D+/', '', (string) config('services.admin_whatsapp_number', ''));
-        $adminWhatsappUrl = 'https://wa.me/'.$adminNumber.'?text='.rawurlencode('halo ka, saya mau promosikan properti saya');
+        $adminNumber = (string) config('services.admin_whatsapp_number');
+        $adminWhatsappUrl = preg_match('/^[1-9][0-9]{7,14}$/', $adminNumber)
+            ? 'https://wa.me/'.$adminNumber.'?text='.rawurlencode('halo ka, saya mau promosikan properti saya')
+            : null;
         $tenantSteps = [
             ['title' => 'Cari properti', 'description' => 'Buka katalog atau wilayah untuk menemukan properti yang Anda perlukan.', 'icon' => 'o-magnifying-glass'],
             ['title' => 'Sesuaikan filter', 'description' => 'Pilih kategori, kecamatan, desa/kelurahan, periode, dan rentang harga.', 'icon' => 'o-adjustments-horizontal'],
@@ -101,11 +103,13 @@
                     <div class="guide-promo-content">
                         <h2 id="guide-promo-title">Ingin mempromosikan properti?</h2>
                         <p>Mulai melalui akun pemilik atau minta bantuan admin untuk menyiapkan pengajuan.</p>
-                        <a class="guide-whatsapp-button" href="{{ $adminWhatsappUrl }}" target="_blank" rel="noopener noreferrer">
-                            <x-public.whatsapp-mark />
-                            <span>Hubungi Admin via WhatsApp</span>
-                            <x-icon name="o-arrow-up-right" aria-hidden="true" />
-                        </a>
+                        @if ($adminWhatsappUrl)
+                            <a class="guide-whatsapp-button" href="{{ $adminWhatsappUrl }}" target="_blank" rel="noopener noreferrer">
+                                <x-public.whatsapp-mark />
+                                <span>Hubungi Admin via WhatsApp</span>
+                                <x-icon name="o-arrow-up-right" aria-hidden="true" />
+                            </a>
+                        @endif
                     </div>
                 </aside>
             </section>

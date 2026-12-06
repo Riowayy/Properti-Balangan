@@ -51,6 +51,8 @@ Black Box Testing adalah pengujian fungsional penelitian. Feature tests dan Play
 
 Hasil teknis M5.7.7C. Playwright di port 8000 memeriksa P06 dan preview P03 dengan CSS build pada 1440/390 px dalam kedua tema. Peta OSM, pilihan lokasi, filter kecamatan/desa/kategori, reset, fullscreen, cluster, popup, dan navigasi detail diperiksa. Izin lokasi diuji dengan koordinat browser uji, izin ditolak, timeout simulasi, dan posisi luar Balangan. Pergantian layer dan HTTP 429 diuji dengan tile simulasi. Pada pemeriksaan lanjutan, tile MapTiler nyata P03 dan P06 berhasil dengan HTTP 200. Uji fullscreen mencakup roda mouse, wheel dengan pengubah pinch touchpad, klik ganda, pinch dua sentuhan, serta scroll halaman setelah keluar. Fallback HTTP 429 diuji ulang dengan intersepsi. Tes server memeriksa preview demo lokal berizin, penarikan persetujuan lokal, dan penolakan demo di luar lingkungan lokal.
 
+Regresi akhir M5.7.8 meliputi enam penawaran P01, isolasi fixture demo, nomor admin dari env, dan penundaan respons GeoJSON. Lihat [hasil audit publik](AUDIT_PUBLIC.md).
+
 ## Format pencatatan hasil
 | ID | Tanggal | Input aktual | Hasil aktual | Status (Lulus/Gagal/Belum diuji) | Bukti/catatan |
 |---|---|---|---|---|---|

@@ -6,6 +6,7 @@ use App\Enums\RentalPeriod;
 use App\Models\District;
 use App\Models\Facility;
 use App\Models\Property;
+use App\Models\PropertyCategory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -17,12 +18,11 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class PublicCatalogController extends Controller
 {
-    private const CATEGORIES = ['Rumah', 'Kos', 'Tanah', 'Ruko'];
-
     private const PERIODS = ['bulan' => RentalPeriod::Monthly, 'tahun' => RentalPeriod::Yearly];
 
     public function index(Request $request): Response
     {
+        $categories = array_keys(PropertyCategory::PUBLIC_ICONS);
         $districts = District::query()->orderBy('name')->with([
             'villages' => fn ($query) => $query->where('is_active', true)->orderBy('name'),
         ])->get();
@@ -32,7 +32,7 @@ class PublicCatalogController extends Controller
         ];
         $validator = Validator::make($request->query(), [
             'q' => ['nullable', 'string', 'max:100'],
-            'category' => ['nullable', 'string', Rule::in(self::CATEGORIES)],
+            'category' => ['nullable', 'string', Rule::in($categories)],
             'district' => ['nullable', 'string', Rule::in($districts->pluck('name')->all())],
             'village' => ['nullable', 'integer', 'min:1'],
             'period' => ['nullable', 'string', Rule::in(array_keys(self::PERIODS))],
@@ -72,7 +72,7 @@ class PublicCatalogController extends Controller
 
         return response()->view('catalog.index', [
             'districts' => $districts,
-            'categories' => self::CATEGORIES,
+            'categories' => $categories,
             'facilities' => Facility::CATALOG_NAMES,
             'filters' => $filters,
             'priceInputs' => array_map(

@@ -61,12 +61,14 @@ Layout publik berbagi komponen `x-public.header` dan `x-public.footer` dengan sa
 
 ### Lanjutan yang masih terbuka
 
-- P06 memakai peta jalan OSM dan batas BIG lokal. Titik memerlukan izin yang berlaku. Mode satelit masuk tahap C. [Sumber dan selisih kode wilayah](GEO_P06.md)
+- P06 memakai batas BIG lokal, peta OSM dan satelit MapTiler. Titik penawaran memerlukan izin yang berlaku. [Sumber dan selisih kode wilayah](GEO_P06.md)
 - Untuk preview, jalankan `npm.cmd run build` dan buka aplikasi di port 8000 dengan `VITE_HMR=false` (default). Untuk regresi, jalankan `php vendor/phpunit/phpunit/phpunit --colors=never` dari root dengan MariaDB XAMPP aktif. Gunakan `properti_balangan_test` untuk fixture dan uji rollback. [Panduan aset](TRD.md#aset-vite-untuk-preview-lokal)
 - Pekerjaan privat yang masih terbuka mencakup pengelolaan akun, pencabutan serentak sesi saat penonaktifan, pengajuan, review, dan pembaruan penawaran. Gunakan `auth:web`, Gate, dan Policies. Form A04/O02 harus memvalidasi spesifikasi kamar setelah kategori dipilih serta mengosongkan kedua field untuk Tanah. Tawarkan desa/kelurahan aktif dan pertahankan referensi historis Wonorejo. [Roadmap](IMPLEMENTATION_PLAN.md) · [Kebutuhan input](TRD.md#query-dan-ui)
 - Catat hasil Black Box penelitian dari eksekusi aktual setelah alur terkait tersedia. Regresi teknis di atas mendukung pengujian tersebut. [Rencana tes](TEST_PLAN.md)
 - P04 Tentang Kami tersedia pada `/tentang-kami`; halaman memakai aset lokal Tugu Paringin dan tautan filter kategori/wilayah. [Baseline P04](../DESIGN.md#p04--tentang-kami).
-- P05 Panduan tersedia pada `/panduan`. Kontak admin memakai `ADMIN_WHATSAPP_NUMBER` di `.env` dalam format digit internasional tanpa tanda `+`. Jika nomor kosong atau tidak valid, tombol nonaktif dan menampilkan keterangan bahwa kontak belum tersedia. Admin dan pemilik dapat membuka `/login` secara langsung. [Baseline P05](../DESIGN.md#p05--panduan)
+- P05 Panduan tersedia pada `/panduan`. Kontak admin memakai `ADMIN_WHATSAPP_NUMBER` di `.env` dalam format digit internasional tanpa tanda `+`. Jika nomor kosong atau tidak valid, CTA WhatsApp tidak tampil. Admin dan pemilik dapat membuka `/login` secara langsung. [Baseline P05](../DESIGN.md#p05--panduan)
+
+- Audit M5.7.8 dan hasil quality gate tercatat di [AUDIT_PUBLIC.md](AUDIT_PUBLIC.md).
 
 ## Konteks penelitian
 Judul: Rancang Bangun Sistem Informasi Promosi dan Pencarian Properti Sewaan Berbasis Web di Kabupaten Balangan. Skripsi S1 SI, satu pengembang. Objek rumah, kos, tanah dan ruko di Balangan. Studi pendahuluan tujuh pemilik dan observasi: promosi Facebook, WhatsApp dan kenalan; informasi harga/lokasi/fasilitas/ketersediaan kadang tidak lengkap atau mutakhir; calon penyewa sering bertanya ulang; beberapa pemilik membutuhkan bantuan promosi. Jangan generalisasi ke seluruh pemilik Balangan.
