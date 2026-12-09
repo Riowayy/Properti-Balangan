@@ -158,3 +158,9 @@ Baseline [terang](docs/design/a01-dashboard-admin-v2.2-light.png) dan [gelap](do
 | Pengajuan | Lima pengajuan pending terbaru. Periksa membuka ringkasan pengajuan yang diotorisasi. Pengaturan Profil menampilkan data akun baca saja. Menu modul lanjutan tampil nonaktif, dan tautan Lihat semua menunggu halaman antrean. |
 
 Implementasi memakai komponen [layout maryUI](https://mary-ui.com/docs/layout), [statistik](https://mary-ui.com/docs/components/statistic), [tabel](https://mary-ui.com/docs/components/table), dan [chart](https://mary-ui.com/docs/components/chart). Warna dan siklus grafik memakai [API Chart.js](https://www.chartjs.org/docs/latest/developers/api.html).
+
+### A01 V2.3 — Sidebar
+
+Sidebar desktop setinggi viewport dan header tetap terlihat saat panel utama bergulir. Toggle berada di bagian atas sidebar. Mode ringkas menyisakan ikon menu, penanda halaman aktif, serta tooltip pada hover dan fokus keyboard untuk tautan. Ikon garis tiga membuka sidebar, dan lebar konten mengikuti transisi sidebar. Pilihan ringkas tersimpan di browser.
+
+Lihat Website berada di kiri bawah. Pengaturan Profil dan Keluar tersedia melalui dropdown avatar. Pada tablet dan ponsel, tombol menu di header membuka drawer dengan label lengkap.

@@ -2,11 +2,9 @@
 
 <header class="admin-header">
     <div class="admin-header-title">
-        <x-button icon="o-view-columns" class="btn-ghost btn-square"
-            aria-label="Buka atau tutup sidebar"
-            x-bind:aria-expanded="desktop ? !collapsed : mobileOpen"
-            x-bind:aria-controls="desktop ? 'admin-sidebar' : 'admin-drawer-panel'"
-            @click="desktop ? collapsed = !collapsed : $dispatch('admin-drawer')" />
+        <x-button icon="o-bars-3" class="btn-ghost btn-square admin-mobile-toggle"
+            aria-label="Buka menu" x-bind:aria-expanded="mobileOpen" aria-controls="admin-drawer-panel"
+            @click="$dispatch('admin-drawer')" />
         <span>{{ $title }}</span>
     </div>
     <div class="admin-header-actions">

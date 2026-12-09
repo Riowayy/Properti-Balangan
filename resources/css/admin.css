@@ -18,6 +18,7 @@
     color: var(--admin-text);
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: .875rem;
+    overflow: hidden;
 }
 
 [data-theme="dark"] .admin-page {
@@ -43,8 +44,13 @@
     outline-offset: 2px;
 }
 
-.admin-shell { min-height: 100dvh; }
-.admin-workspace { min-width: 0; }
+.admin-shell { height: 100dvh; }
+.admin-workspace {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    min-width: 0;
+    height: 100%;
+}
 .admin-sidebar { display: none; }
 .admin-sidebar-inner {
     display: flex;
@@ -60,7 +66,7 @@
     font-size: 1.2rem;
     line-height: 1.16;
 }
-.admin-brand > span {
+.admin-brand-mark {
     display: grid;
     flex: 0 0 2.75rem;
     height: 2.75rem;
@@ -70,6 +76,7 @@
     color: white;
 }
 .admin-brand > button { margin-inline-start: auto; }
+.admin-expand-icon { display: none; }
 .admin-nav-label {
     margin: 0 .5rem .5rem;
     padding: 1rem .25rem 0;
@@ -81,7 +88,6 @@
 }
 .admin-menu.menu { width: 100%; padding: 0; gap: .2rem; font-size: inherit; }
 .admin-menu > li > a,
-.admin-menu > li > button,
 .admin-logout > button {
     min-height: 2.75rem;
     display: flex;
@@ -96,23 +102,19 @@
 }
 .admin-menu .menu-disabled > a { color: var(--admin-muted); }
 .admin-menu a.mary-active-menu {
-    position: relative;
     background: var(--admin-active);
     color: var(--admin-accent);
     font-weight: 750;
-    box-shadow: none;
+    box-shadow: inset 3px 0 currentColor;
 }
-.admin-menu a.mary-active-menu::before {
-    position: absolute;
-    inset: .6rem auto .6rem 0;
-    width: 3px;
-    border-radius: 3px;
-    background: currentColor;
-    content: '';
+.admin-sidebar-footer { margin-top: auto; padding-top: .75rem; }
+.admin-sidebar .tooltip {
+    --tt-bg: var(--admin-text);
 }
-.admin-sidebar-footer { margin-top: auto; padding-top: 1.5rem; }
+.admin-sidebar .tooltip::before { color: var(--admin-surface); }
+.admin-sidebar .tooltip:focus-visible::before,
+.admin-sidebar .tooltip:focus-visible::after { opacity: 1; --tt-pos: 0rem; }
 .admin-website { border: 1px solid var(--admin-border); background: var(--admin-subtle); font-weight: 700; }
-.admin-sidebar-logout { margin-top: .5rem; padding-top: .5rem; border-top: 1px solid var(--admin-border); }
 .admin-logout > button { color: var(--admin-revision); }
 .admin-drawer-panel.card {
     width: min(19rem, 90vw);
@@ -123,6 +125,8 @@
 }
 
 .admin-header {
+    position: relative;
+    z-index: 1;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -152,7 +156,13 @@
 .admin-details dt { color: var(--admin-muted); }
 .admin-details dd { font-weight: 600; white-space: pre-wrap; }
 
-.admin-content { padding: clamp(.75rem, 2.15vw, 2rem); }
+.admin-content {
+    min-width: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: clamp(.75rem, 2.15vw, 2rem);
+}
+.admin-content:focus-visible { outline-offset: -2px; }
 .admin-dashboard, .admin-charts { display: grid; gap: 1rem; min-width: 0; }
 .admin-intro { margin-bottom: .25rem; }
 .admin-intro h1 { font-size: clamp(1.45rem, 2.05vw, 2.15rem); line-height: 1.2; font-weight: 800; }
@@ -234,16 +244,36 @@
 }
 
 @media (min-width: 64rem) {
-    .admin-shell { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); }
-    .admin-sidebar { display: block; border-inline-end: 1px solid var(--admin-border); background: var(--admin-surface); }
+    .admin-shell {
+        display: grid;
+        grid-template-columns: 15.5rem minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr);
+        transition: grid-template-columns 180ms cubic-bezier(.2, .7, .3, 1);
+    }
+    .admin-sidebar {
+        position: relative;
+        z-index: 2;
+        display: block;
+        height: 100%;
+        min-width: 0;
+        border-inline-end: 1px solid var(--admin-border);
+        background: var(--admin-surface);
+    }
+    .admin-sidebar .menu-disabled, .admin-sidebar .menu-disabled > a { pointer-events: auto; }
+    .admin-sidebar .menu-disabled > a { cursor: default; }
+    .admin-sidebar .admin-brand { padding-inline: 0; gap: .5rem; }
+    .admin-sidebar .admin-brand strong { overflow: hidden; white-space: nowrap; }
+    .admin-sidebar-toggle { flex: none; color: var(--admin-muted); }
     .admin-collapsed { grid-template-columns: 4.25rem minmax(0, 1fr); }
     .admin-collapsed .admin-sidebar-inner { padding-inline: .45rem; }
-    .admin-collapsed .admin-brand { justify-content: center; }
-    .admin-collapsed .admin-brand strong, .admin-collapsed .admin-nav-label,
-    .admin-collapsed .mary-hideable, .admin-collapsed .admin-sidebar .menu-disabled { display: none; }
-    .admin-collapsed .admin-sidebar .btn { font-size: 0; gap: 0; }
-    .admin-collapsed .admin-menu > li > *, .admin-collapsed .admin-logout > button { justify-content: center; padding-inline: 0; }
-    .admin-mobile { display: none; }
+    .admin-collapsed .admin-sidebar .admin-brand { justify-content: center; }
+    .admin-collapsed .admin-sidebar-toggle { margin-inline-start: 0; }
+    .admin-collapsed .admin-expand-icon { display: block; }
+    .admin-collapsed .admin-brand-mark, .admin-collapsed .admin-brand strong,
+    .admin-collapsed .admin-nav-label, .admin-collapsed .mary-hideable,
+    .admin-collapsed .admin-collapse-icon { display: none; }
+    .admin-collapsed .admin-menu > li > a { justify-content: center; padding-inline: 0; }
+    .admin-mobile, .admin-mobile-toggle.btn { display: none; }
     .admin-chart-row-first { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
     .admin-chart-row-second { grid-template-columns: minmax(0, 1fr) minmax(0, 1.27fr); }
 }
@@ -253,6 +283,13 @@
     .admin-plot:not(.admin-plot-status), .admin-status-layout { min-height: 13rem; }
 }
 
+@media (min-width: 64rem) and (max-height: 29rem) {
+    .admin-sidebar .admin-sidebar-inner { padding-block: .45rem; }
+    .admin-sidebar .admin-brand { padding-block: .25rem .5rem; }
+    .admin-sidebar .admin-nav-label { padding-top: .5rem; }
+    .admin-sidebar .menu-disabled > a { min-height: 2rem; padding-block: .2rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .admin-page .swap > svg, .admin-mobile .drawer-side > * { transition: none !important; }
+    .admin-shell, .admin-page .swap > svg, .admin-mobile .drawer-side > * { transition: none !important; }
 }

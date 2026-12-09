@@ -23,8 +23,7 @@
     @livewireStyles
 </head>
 <body class="admin-page"
-    x-data="{ collapsed: $persist(false).as('admin-sidebar-collapsed'), mobileOpen: false, desktop: matchMedia('(min-width: 64rem)').matches }"
-    @resize.window="desktop = matchMedia('(min-width: 64rem)').matches">
+    x-data="{ collapsed: $persist(false).as('admin-sidebar-collapsed'), mobileOpen: false }">
     <a href="#konten-admin" class="home-skip">Lewati ke konten</a>
     <div class="admin-shell" :class="{ 'admin-collapsed': collapsed }">
         <aside class="admin-sidebar" id="admin-sidebar">
@@ -32,7 +31,7 @@
         </aside>
         <div class="admin-workspace">
             <x-admin.header :$title />
-            <main class="admin-content" id="konten-admin">{{ $slot }}</main>
+            <main class="admin-content" id="konten-admin" tabindex="0">{{ $slot }}</main>
         </div>
     </div>
     <div class="admin-mobile">

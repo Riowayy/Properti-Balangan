@@ -1,36 +1,50 @@
 @props(['mobile' => false])
 
+@php
+    $tooltipBinding = $mobile ? 'null' : "collapsed && 'tooltip tooltip-right'";
+@endphp
+
 <div class="admin-sidebar-inner" @if ($mobile) id="admin-drawer-panel" @endif>
     <div class="admin-brand">
-        <span><x-icon name="o-home" class="size-6" /></span>
+        <span class="admin-brand-mark"><x-icon name="o-home" class="size-6" /></span>
         <strong>Properti<br>Balangan</strong>
         @if ($mobile)
             <x-button icon="o-x-mark" class="btn-ghost btn-square" aria-label="Tutup sidebar" @click="close()" />
+        @else
+            <x-button class="btn-ghost btn-square admin-sidebar-toggle tooltip tooltip-right"
+                aria-controls="admin-sidebar-menu" x-bind:aria-expanded="!collapsed"
+                x-bind:aria-label="collapsed ? 'Buka sidebar' : 'Ringkas sidebar'"
+                x-bind:data-tip="collapsed ? 'Buka sidebar' : 'Ringkas sidebar'" @click="collapsed = !collapsed">
+                <x-icon name="o-view-columns" class="admin-collapse-icon size-5" />
+                <x-icon name="o-bars-3" class="admin-expand-icon size-5" />
+            </x-button>
         @endif
     </div>
-    <nav aria-label="Menu utama">
+    <nav @unless ($mobile) id="admin-sidebar-menu" @endunless aria-label="Menu utama">
         <p class="admin-nav-label">Menu utama</p>
         <x-menu class="admin-menu">
-            <x-menu-item title="Dashboard" icon="o-squares-2x2" :link="route('admin.dashboard')"
-                :active="request()->routeIs('admin.dashboard')" :aria-current="request()->routeIs('admin.dashboard') ? 'page' : null"
-                aria-label="Dashboard" no-wire-navigate />
-            <x-menu-item title="Kelola Penawaran" icon="o-building-office-2" disabled aria-disabled="true" />
-            <x-menu-item title="Pemeriksaan" icon="o-clipboard-document-check" disabled aria-disabled="true" />
-            <x-menu-item title="Pemilik & Akun" icon="o-users" disabled aria-disabled="true" />
-            <x-menu-item title="Kategori & Fasilitas" icon="o-squares-plus" disabled aria-disabled="true" />
+            @foreach ([
+                ['Dashboard', 'o-squares-2x2', 'admin.dashboard'],
+                ['Kelola Penawaran', 'o-building-office-2', null],
+                ['Pemeriksaan', 'o-clipboard-document-check', null],
+                ['Pemilik & Akun', 'o-users', null],
+                ['Kategori & Fasilitas', 'o-squares-plus', null],
+            ] as [$label, $icon, $route])
+                @php
+                    $active = $route && request()->routeIs($route);
+                @endphp
+                <x-menu-item :title="$label" :icon="$icon" :link="$route ? route($route) : null"
+                    :active="$active" :aria-current="$active ? 'page' : null" :disabled="! $route"
+                    :aria-disabled="$route ? null : 'true'" :aria-label="$label" :data-tip="$label"
+                    x-bind:class="{{ $tooltipBinding }}" no-wire-navigate />
+            @endforeach
         </x-menu>
     </nav>
-    <nav class="admin-sidebar-footer" aria-label="Preferensi">
-        <p class="admin-nav-label">Preferensi</p>
+    <div class="admin-sidebar-footer">
         <x-menu class="admin-menu">
             <x-menu-item title="Lihat Website" icon="o-globe-alt" :link="route('home')"
-                class="admin-website" aria-label="Lihat Website" no-wire-navigate />
-            <li>
-                <x-button label="Pengaturan Profil" icon="o-cog-6-tooth" class="btn-ghost admin-profile"
-                    aria-label="Pengaturan Profil"
-                    @click="{{ $mobile ? 'close(); ' : '' }}document.getElementById('admin-profile').showModal()" />
-            </li>
-            <li class="admin-sidebar-logout"><x-admin.logout /></li>
+                class="admin-website" aria-label="Lihat Website" data-tip="Lihat Website"
+                x-bind:class="{{ $tooltipBinding }}" no-wire-navigate />
         </x-menu>
-    </nav>
+    </div>
 </div>
