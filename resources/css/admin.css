@@ -293,3 +293,141 @@
 @media (prefers-reduced-motion: reduce) {
     .admin-shell, .admin-page .swap > svg, .admin-mobile .drawer-side > * { transition: none !important; }
 }
+
+.a02-page {
+    display: grid;
+    gap: 1rem;
+}
+.a02-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .65rem;
+}
+.a02-stats.admin-stat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.a02-stats .admin-stat:nth-child(2) > div > :first-child { color: var(--admin-live); }
+.a02-stats .admin-stat:nth-child(3) > div > :first-child { color: var(--admin-rented); }
+.a02-list { container-type: inline-size; }
+.a02-status-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+    padding-bottom: .65rem;
+    border-bottom: 1px solid var(--admin-border);
+}
+.a02-tab.btn { min-height: 2.75rem; padding-inline: .65rem; }
+.a02-tab[aria-pressed="true"] {
+    background: var(--admin-active);
+    color: var(--admin-accent);
+}
+.a02-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .7rem;
+    align-items: end;
+    padding-block: 1rem;
+}
+.a02-filters > :first-child, .a02-filter-actions { grid-column: 1 / -1; }
+.a02-filters :is(.input, .select) {
+    min-height: 2.75rem;
+    border-color: var(--admin-border);
+    background-color: var(--admin-surface);
+    color: var(--admin-text);
+}
+.a02-filter-actions { display: flex; gap: .375rem; justify-content: end; }
+.a02-primary.btn, .a02-danger.btn {
+    min-height: 2.75rem;
+    border-color: transparent;
+    color: #fff;
+}
+.a02-primary.btn { background: #765346; }
+.a02-primary.btn:hover { background: #603f34; }
+.a02-danger.btn { background: #963e2d; }
+.a02-danger.btn:hover { background: #7a3023; }
+.a02-danger.btn:disabled { opacity: .5; }
+.a02-danger-text { color: var(--admin-revision); }
+.a02-results-bar {
+    display: flex;
+    justify-content: space-between;
+    gap: .5rem;
+    padding-block: .55rem;
+    border-top: 1px solid var(--admin-border);
+    scroll-margin-top: .75rem;
+}
+.a02-notice {
+    margin-block: .25rem .6rem;
+    padding: .6rem .75rem;
+    border: 1px solid var(--admin-border);
+    border-radius: .5rem;
+    color: var(--admin-live);
+}
+.a02-table thead { background: var(--admin-subtle); color: var(--admin-muted); }
+.a02-table :is(td, th) { padding: .6rem .45rem; overflow-wrap: anywhere; }
+.a02-table tr { border-color: var(--admin-border); }
+.a02-table td:last-child { text-align: end; }
+.a02-table .dropdown[open] { z-index: 5; }
+.a02-table .dropdown-content {
+    background: var(--admin-surface);
+    border-color: var(--admin-border);
+    color: var(--admin-text);
+}
+.a02-table .dropdown-content .btn { justify-content: flex-start; min-height: 2.75rem; width: 100%; }
+.a02-property {
+    display: flex;
+    gap: .55rem;
+    align-items: center;
+    min-width: 0;
+}
+.a02-thumbnail { flex-shrink: 0; width: 2.7rem; aspect-ratio: 1; border-radius: .5rem; object-fit: cover; }
+.a02-placeholder { display: grid; place-items: center; background: var(--admin-subtle); color: var(--admin-muted); }
+.a02-thumbnail-large { width: 100%; aspect-ratio: 16 / 9; }
+.a02-badge { border: 0; background: var(--admin-subtle); color: var(--admin-muted); white-space: nowrap; }
+.a02-badge-live { color: var(--admin-live); }
+.a02-badge-waiting { color: var(--admin-waiting); }
+.a02-badge-revision { color: var(--admin-revision); }
+.a02-badge-rented { color: var(--admin-rented); }
+.a02-detail-panel.card {
+    height: 100dvh;
+    width: min(30rem, 100vw);
+    overflow-y: auto;
+    padding: 1.25rem;
+    background: var(--admin-surface);
+}
+.a02-detail-title { font-size: 1.15rem; font-weight: 750; margin-block: 1rem; overflow-wrap: anywhere; }
+
+@container (min-width: 54rem) {
+    .a02-filters { grid-template-columns: minmax(10rem, 1.5fr) repeat(4, minmax(0, 1fr)) auto; }
+    .a02-filters > :first-child, .a02-filter-actions { grid-column: auto; }
+}
+
+@container (max-width: 53.99rem) {
+    .a02-table, .a02-table tbody { display: block; }
+    .a02-table thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+    .a02-table tbody tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .35rem .65rem;
+        align-items: start;
+        padding-block: .65rem;
+    }
+    .a02-table td { display: block; min-width: 0; padding: .2rem 0; }
+    .a02-table td:first-child { grid-row: 1; grid-column: 1 / -1; align-self: center; padding-right: 3rem; }
+    .a02-table td:last-child { grid-row: 1; grid-column: 2; justify-self: end; }
+    .a02-table td:nth-child(n+2):nth-child(-n+7)::before {
+        display: block;
+        margin-block-end: .15rem;
+        color: var(--admin-muted);
+        font-size: .7rem;
+    }
+    .a02-table td:nth-child(2)::before { content: 'Kategori'; }
+    .a02-table td:nth-child(3)::before { content: 'Lokasi'; }
+    .a02-table td:nth-child(4)::before { content: 'Pemilik'; }
+    .a02-table td:nth-child(5)::before { content: 'Harga Sewa'; }
+    .a02-table td:nth-child(6)::before { content: 'Publikasi'; }
+    .a02-table td:nth-child(7)::before { content: 'Ketersediaan'; }
+}
+
+@media (max-width: 29rem) {
+    .a02-stats.admin-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

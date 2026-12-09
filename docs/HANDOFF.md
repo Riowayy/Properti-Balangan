@@ -106,3 +106,9 @@ Admin aktif diarahkan ke `/admin/dashboard` setelah login biasa. A01 menampilkan
 Playwright CLI pada 1440 dan 390 px memeriksa akses tamu/pemilik, login admin, data kosong, enam statistik dan empat dataset, sidebar/drawer, tema, dialog pengajuan/profil, navigasi publik, logout, dan pelepasan instans grafik. Chart.js tidak dimuat pada Beranda. Fixture browser dihapus dari database uji.
 
 Regresi MariaDB lulus 38 tes dan 798 asersi. Pint, lint JavaScript, dan build Vite lulus. Build masih melaporkan peringatan paket fontaine opsional.
+
+## M5.8.2 — Kelola Penawaran A02 V1.0
+
+Admin aktif dapat membuka `/admin/properti` langsung. Daftar menampilkan tiga statistik, jumlah per status, filter, urutan, serta pagination 10 data. Drawer membedakan status publikasi, ketersediaan, dan visibilitas publik. Soft delete merekam admin dan waktu penghapusan serta langsung menutup akses publik. Tambah, Edit, dan Periksa menunggu modul A04 dan A03. [Desain](../DESIGN.md#a02--kelola-penawaran-v10) · [Rancangan teknis](TRD.md#kelola-penawaran-a02-m582)
+
+Regresi penuh lulus 41 tes dengan 864 asersi di MariaDB uji. Playwright CLI pada 1440 dan 390 px memeriksa RBAC, filter, urutan, pagination, loading, hasil kosong, dropdown, drawer, pembatalan dan konfirmasi hapus, serta URL detail, foto, dan kontak sebelum dan sesudah soft delete. Kedua tema terverifikasi. Pint, lint JS, dan build Vite lulus.

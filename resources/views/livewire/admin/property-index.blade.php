@@ -1,0 +1,148 @@
+<div class="a02-page">
+    <div class="a02-heading">
+        <div class="admin-intro">
+            <h1>Kelola Penawaran</h1>
+            <p class="admin-muted">Cari dan kelola penawaran properti sewaan di Kabupaten Balangan.</p>
+        </div>
+        <x-button label="Tambah Penawaran" icon="o-plus" disabled />
+    </div>
+
+    <section class="admin-stat-grid a02-stats" aria-label="Statistik penawaran">
+        @php
+            $icons = ['o-building-office-2', 'o-eye', 'o-key'];
+        @endphp
+        @foreach ($stats as $label => $value)
+            <x-stat :title="$label" :value="number_format($value, 0, ',', '.')" :icon="$icons[$loop->index]" class="admin-stat" />
+        @endforeach
+    </section>
+
+    <x-card class="admin-panel a02-list">
+        <div class="a02-status-tabs" role="group" aria-label="Status publikasi">
+            @foreach ($statuses as $key => $label)
+                <x-button class="btn-ghost a02-tab" :aria-pressed="$status === $key ? 'true' : 'false'"
+                    wire:click="selectStatus('{{ $key }}')">
+                    {{ $label }}
+                    <x-badge :value="number_format($counts[$key] ?? 0, 0, ',', '.')" class="a02-badge a02-badge-neutral" />
+                </x-button>
+            @endforeach
+        </div>
+
+        <form wire:submit="applyFilters" class="a02-filters">
+            <x-input label="Cari penawaran" aria-label="Cari penawaran" icon="o-magnifying-glass" placeholder="Judul atau pemilik"
+                wire:model="filters.search" maxlength="100" />
+            <x-select label="Kategori" aria-label="Kategori" placeholder="Semua" :options="$categories" wire:model="filters.category" />
+            <x-select label="Kecamatan" aria-label="Kecamatan" placeholder="Semua" :options="$districts" wire:model="filters.district" />
+            <x-select label="Ketersediaan" aria-label="Ketersediaan" placeholder="Semua" wire:model="filters.availability"
+                :options="[['id' => 'available', 'name' => 'Tersedia'], ['id' => 'rented', 'name' => 'Tersewa']]" />
+            <x-select label="Urutkan" aria-label="Urutkan" wire:model="filters.sort"
+                :options="[['id' => 'latest', 'name' => 'Terbaru'], ['id' => 'oldest', 'name' => 'Terlama']]" />
+            <div class="a02-filter-actions">
+                <x-button label="Reset" class="btn-ghost" wire:click="resetFilters" />
+                <x-button type="submit" label="Terapkan" class="a02-primary" />
+            </div>
+        </form>
+
+        <div class="a02-results-bar" id="a02-results">
+            <p class="admin-muted">{{ number_format($properties->total(), 0, ',', '.') }} hasil</p>
+            <span wire:loading wire:target="applyFilters,resetFilters,selectStatus,nextPage,previousPage,gotoPage,inspect,requestDelete" role="status">Memuat penawaran…</span>
+        </div>
+        @if ($notice !== '')
+            <p class="a02-notice" role="status">{{ $notice }}</p>
+        @endif
+
+        @php
+            $headers = [
+                ['key' => 'title', 'label' => 'Properti'],
+                ['key' => 'category.name', 'label' => 'Kategori'],
+                ['key' => 'village.name', 'label' => 'Lokasi'],
+                ['key' => 'owner.name', 'label' => 'Pemilik'],
+                ['key' => 'rental_price', 'label' => 'Harga Sewa'],
+                ['key' => 'publication_status', 'label' => 'Publikasi'],
+                ['key' => 'availability_status', 'label' => 'Ketersediaan'],
+                ['key' => 'actions', 'label' => 'Aksi'],
+            ];
+        @endphp
+        @if ($properties->isEmpty())
+            <p class="admin-empty">Tidak ada penawaran pada daftar ini.</p>
+        @else
+            <x-table :$headers :rows="$properties" container-class="overflow-visible" class="a02-table" role="table">
+                @scope('cell_title', $property)
+                    <div class="a02-property">
+                        <x-admin.property-thumbnail :$property />
+                        <strong>{{ $property->title }}</strong>
+                    </div>
+                @endscope
+                @scope('cell_village.name', $property)
+                    <span>{{ $property->village->name }}</span>
+                    <small class="admin-muted block">{{ $property->village->district->name }}</small>
+                @endscope
+                @scope('cell_rental_price', $property)
+                    <x-admin.property-price :$property />
+                @endscope
+                @scope('cell_publication_status', $property)
+                    <x-admin.property-status :status="$property->publication_status" />
+                @endscope
+                @scope('cell_availability_status', $property)
+                    <x-admin.property-status :status="$property->availability_status" />
+                @endscope
+                @scope('cell_actions', $property)
+                    <div x-data @keydown.escape.stop="$el.querySelector('details[open] summary')?.click()">
+                        <x-dropdown right top no-x-anchor>
+                            <x-slot:trigger class="btn btn-ghost btn-square" aria-label="Aksi {{ $property->title }}">
+                                <x-icon name="o-ellipsis-horizontal" class="size-5" />
+                            </x-slot:trigger>
+                            <li><x-button class="btn-ghost" label="Lihat Detail" icon="o-eye" wire:click="inspect({{ $property->id }})" /></li>
+                            <li><x-button class="btn-ghost" label="Edit" icon="o-pencil-square" disabled /></li>
+                            @if ($property->publication_status === \App\Enums\PublicationStatus::Pending)
+                                <li><x-button class="btn-ghost" label="Periksa" icon="o-clipboard-document-check" disabled /></li>
+                            @endif
+                            <li><x-button class="btn-ghost a02-danger-text" label="Hapus Penawaran" icon="o-trash"
+                                wire:click="requestDelete({{ $property->id }})" /></li>
+                        </x-dropdown>
+                    </div>
+                @endscope
+            </x-table>
+        @endif
+        {{ $properties->links(data: ['scrollTo' => '#a02-results']) }}
+    </x-card>
+
+    <x-drawer id="a02-detail" title="Detail Penawaran" wire:model="detailOpen" class="a02-detail-panel"
+        right close-on-escape>
+        <div role="region" aria-label="Detail Penawaran">
+            @if ($detail)
+                <x-admin.property-thumbnail :property="$detail" large />
+                <h2 class="a02-detail-title">{{ $detail->title }}</h2>
+                <dl class="admin-details">
+                    <div><dt>Publikasi</dt><dd><x-admin.property-status :status="$detail->publication_status" /></dd></div>
+                    <div><dt>Ketersediaan</dt><dd><x-admin.property-status :status="$detail->availability_status" /></dd></div>
+                    <div><dt>Visibilitas Publik</dt><dd>{{ $detailVisible ? 'Sedang tayang' : 'Tidak tayang' }}</dd></div>
+                    <div><dt>Pemilik</dt><dd>{{ $detail->owner->name }}</dd></div>
+                    <div><dt>Kategori</dt><dd>{{ $detail->category->name }}</dd></div>
+                    <div><dt>Harga Sewa</dt><dd><x-admin.property-price :property="$detail" /></dd></div>
+                    <div><dt>Lokasi</dt><dd>{{ $detail->address }}<br>{{ $detail->village->name }}, {{ $detail->village->district->name }}</dd></div>
+                    <div><dt>Deskripsi</dt><dd>{{ $detail->description }}</dd></div>
+                    @if ($detail->facilities->isNotEmpty())
+                        <div><dt>Fasilitas</dt><dd>{{ $detail->facilities->pluck('name')->join(', ') }}</dd></div>
+                    @endif
+                </dl>
+            @else
+                <p class="admin-muted">Penawaran sudah tidak tersedia.</p>
+            @endif
+        </div>
+        <x-slot:actions>
+            <x-button label="Tutup Detail" class="btn-ghost" @click="close()" />
+        </x-slot:actions>
+    </x-drawer>
+
+    <x-modal title="Hapus Penawaran" wire:model="deleteOpen" aria-label="Hapus Penawaran">
+        @if ($deletion)
+            <p>Hapus <strong>{{ $deletion->title }}</strong>? Penawaran dan fotonya akan langsung disembunyikan dari situs publik. Riwayat dan foto tetap tersimpan.</p>
+        @else
+            <p>Penawaran sudah tidak tersedia.</p>
+        @endif
+        <x-slot:actions>
+            <x-button label="Batal" class="btn-ghost" @click="$wire.deleteOpen = false" />
+            <x-button label="Ya, Hapus" class="a02-danger" wire:click="deleteProperty" spinner :disabled="! $deletion" />
+        </x-slot:actions>
+    </x-modal>
+</div>

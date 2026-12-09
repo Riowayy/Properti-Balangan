@@ -11,10 +11,8 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
-use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class PublicCatalogController extends Controller
 {
@@ -92,22 +90,6 @@ class PublicCatalogController extends Controller
         ])->findOrFail($property);
 
         return response()->view('catalog.show', ['property' => $listing])->header('Cache-Control', 'private, no-store');
-    }
-
-    public function photo(string $property, string $image): StreamedResponse
-    {
-        $listing = Property::visibleToPublic()->findOrFail($property);
-        $photo = $listing->images()->findOrFail($image);
-        $disk = Storage::disk('local');
-        abort_unless($disk->exists($photo->image_path), 404);
-        $mime = $disk->mimeType($photo->image_path);
-        abort_unless(in_array($mime, ['image/jpeg', 'image/png', 'image/webp'], true), 404);
-
-        return $disk->response($photo->image_path, null, [
-            'Content-Type' => $mime,
-            'Cache-Control' => 'private, no-store',
-            'X-Content-Type-Options' => 'nosniff',
-        ]);
     }
 
     public function contact(string $property): RedirectResponse

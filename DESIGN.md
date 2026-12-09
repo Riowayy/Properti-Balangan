@@ -164,3 +164,11 @@ Implementasi memakai komponen [layout maryUI](https://mary-ui.com/docs/layout), 
 Sidebar desktop setinggi viewport dan header tetap terlihat saat panel utama bergulir. Toggle berada di bagian atas sidebar. Mode ringkas menyisakan ikon menu, penanda halaman aktif, serta tooltip pada hover dan fokus keyboard untuk tautan. Ikon garis tiga membuka sidebar, dan lebar konten mengikuti transisi sidebar. Pilihan ringkas tersimpan di browser.
 
 Lihat Website berada di kiri bawah. Pengaturan Profil dan Keluar tersedia melalui dropdown avatar. Pada tablet dan ponsel, tombol menu di header membuka drawer dengan label lengkap.
+
+## A02 — Kelola Penawaran V1.0
+
+`/admin/properti` memakai layout A01 V2.3 dan palet terang serta gelap yang sama. Tiga statistik diikuti tab status, filter, hasil, dan pagination. Tab memakai tombol maryUI agar dapat dioperasikan dengan keyboard dan jumlahnya diperbarui setelah perubahan data.
+
+Di area lebar, daftar memakai tabel dengan thumbnail utama. Di area sempit, baris tersusun menjadi panel ringkas dengan label kolom dan menu aksi yang tetap dapat dijangkau. Drawer kanan menampilkan detail baca saja, termasuk visibilitas publik sebagai nilai terpisah. Penghapusan memerlukan konfirmasi pada modal.
+
+Tambah, Edit, dan Periksa tampil nonaktif selama A04 dan A03 belum tersedia. [Tabel maryUI](https://mary-ui.com/docs/components/table) · [Drawer maryUI](https://mary-ui.com/docs/components/drawer) · [Pagination Livewire](https://livewire.laravel.com/docs/4.x/pagination)

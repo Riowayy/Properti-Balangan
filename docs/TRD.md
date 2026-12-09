@@ -95,3 +95,11 @@ Navigasi publik M5.7.10 memakai `wire:navigate` pada tautan internal. Modul peta
 Statistik dan grafik menghitung penawaran yang belum dihapus. Sedang Tayang memakai `visibleToPublic()`. Properti Tersewa memakai ketersediaan yang telah disetujui. Total Pemilik menghitung identitas, termasuk pemilik tanpa akun. Tren memakai `created_at` untuk bulan berjalan dan lima bulan sebelumnya. Daftar pending memakai `updated_at` sebagai waktu pengajuan karena skema saat ini tidak mempunyai `submitted_at`.
 
 Entri Vite dashboard memuat Chart.js untuk `x-chart` maryUI hanya di A01. Tema memperbarui warna grafik tanpa membuat instans baru. Pelepasan komponen menghancurkan instans dan observer tema. [Baseline A01](../DESIGN.md#a01--dashboard-admin-v22)
+
+## Kelola Penawaran A02 (M5.8.2)
+
+Daftar dan foto admin memerlukan sesi aktif serta izin `access-admin`. Livewire memeriksa Policy `viewAny`, `view`, dan `delete` pada operasi yang sesuai. Rute foto admin memeriksa Policy foto dan hubungan foto dengan penawaran sebelum memakai pemeriksaan MIME dan streaming privat yang juga dipakai katalog.
+
+Statistik serta jumlah tab mencakup seluruh penawaran yang belum dihapus sebelum filter. Sedang Tayang memakai `visibleToPublic()`, sementara Tersewa menghitung status ketersediaan yang disetujui. Filter tervalidasi diterapkan melalui form dan memulai hasil dari halaman pertama. Relasi tabel dimuat bersama dalam pagination 10 data. Urutan memakai `created_at` dengan `id` sebagai pembanding kedua.
+
+Soft delete mengunci baris lalu menyimpan `deleted_at` dan `deleted_by` dalam satu pembaruan. Catatan penawaran serta media privat dipertahankan. [Baseline A02](../DESIGN.md#a02--kelola-penawaran-v10)

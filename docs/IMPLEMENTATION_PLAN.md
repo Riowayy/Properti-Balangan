@@ -126,3 +126,7 @@ Enam tangkapan aktual di port 8000 dibandingkan dengan mockup pada 1440×900, 12
 ## A01 Dashboard Admin M5.8.1
 
 `/admin/dashboard` menyediakan layout admin bersama, statistik, grafik dan daftar pending terbaru. Aksi Periksa menampilkan ringkasan yang dilindungi Policy. Pengelolaan akun, penawaran, master data dan keputusan pemeriksaan mengikuti gerbang masing-masing. [Baseline A01](../DESIGN.md#a01--dashboard-admin-v22) · [Rancangan teknis](TRD.md#dashboard-admin-a01-m581)
+
+## A02 Kelola Penawaran M5.8.2
+
+`/admin/properti` menyediakan daftar, filter, detail baca saja, dan soft delete admin. Alur pembuatan, penyuntingan, serta pemeriksaan masuk tahap A04 dan A03. [Baseline A02](../DESIGN.md#a02--kelola-penawaran-v10) · [Rancangan teknis](TRD.md#kelola-penawaran-a02-m582)
