@@ -36,7 +36,7 @@ class CreateAdminCommandTest extends TestCase
         $this->assertTrue($admin->can('access-admin'));
 
         $this->post('/login', ['email' => $admin->email, 'password' => $password])
-            ->assertRedirect('/');
+            ->assertRedirect(route('admin.dashboard'));
         $this->assertAuthenticatedAs($admin, 'web');
     }
 

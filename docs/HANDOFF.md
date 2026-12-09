@@ -98,3 +98,11 @@ Keputusan setelah audit M3.1 mencakup Laravel 13 tanpa starter kit, Livewire 4, 
 | Playwright CLI | 0.1.22; Chrome open/snapshot/eval title/close berhasil |
 
 Audit M3.1 mencatat bahwa klien MariaDB ada di `C:/xampp/mysql/bin/mysql.exe` di luar PATH. Saat itu MariaDB belum aktif dan workspace masih berupa paket dokumen. Status koneksi, dependensi, dan aplikasi terbaru tercatat pada bagian status di atas.
+
+## M5.8.1 — Dashboard Admin A01 V2.2
+
+Admin aktif diarahkan ke `/admin/dashboard` setelah login biasa. A01 menampilkan statistik, empat grafik dan lima pengajuan terbaru dari database, dengan pemeriksaan akses di rute dan Livewire. Periksa membuka ringkasan pengajuan. Pengaturan Profil membuka ringkasan akun. A02–A06, keputusan review, serta edit profil menunggu fase terkait. [Desain](../DESIGN.md#a01--dashboard-admin-v22) · [Rancangan teknis](TRD.md#dashboard-admin-a01-m581)
+
+Playwright CLI pada 1440 dan 390 px memeriksa akses tamu/pemilik, login admin, data kosong, enam statistik dan empat dataset, sidebar/drawer, tema, dialog pengajuan/profil, navigasi publik, logout, dan pelepasan instans grafik. Chart.js tidak dimuat pada Beranda. Fixture browser dihapus dari database uji.
+
+Regresi MariaDB lulus 38 tes dan 798 asersi. Pint, lint JavaScript, dan build Vite lulus. Build masih melaporkan peringatan paket fontaine opsional.

@@ -87,3 +87,11 @@ P06 mengaktifkan `scrollWheelZoom` ketika masuk fullscreen native atau mode laya
 Hosting belum dipilih. Verifikasi PHP, ekstensi, MariaDB, document root, HTTPS, izin file, env dan backup sebelum deployment. Feature tests dan browser Playwright wajib untuk UI terdampak. Black Box manual tetap menjadi hasil penelitian. Lihat [audit final fondasi M5.6](IMPLEMENTATION_PLAN.md#audit-final-fondasi-m56) dan [rencana tes bisnis](TEST_PLAN.md).
 
 Navigasi publik M5.7.10 memakai `wire:navigate` pada tautan internal. Modul peta memakai lifecycle navigated/navigating dan membuang map serta observer sebelum pergantian halaman. Choices publik memakai komponen turunan dengan listener cleanup sekali jalan. Lihat [audit navigasi](AUDIT_PUBLIC.md).
+
+## Dashboard Admin A01 (M5.8.1)
+
+`/admin/dashboard` adalah tujuan default admin aktif setelah login. Rute memakai `auth:web` dan `can:access-admin`. Komponen Livewire memeriksa akses admin pada setiap permintaan serta Policies penawaran, pemilik dan akun. Aksi Periksa memeriksa Policy `review` per penawaran.
+
+Statistik dan grafik menghitung penawaran yang belum dihapus. Sedang Tayang memakai `visibleToPublic()`. Properti Tersewa memakai ketersediaan yang telah disetujui. Total Pemilik menghitung identitas, termasuk pemilik tanpa akun. Tren memakai `created_at` untuk bulan berjalan dan lima bulan sebelumnya. Daftar pending memakai `updated_at` sebagai waktu pengajuan karena skema saat ini tidak mempunyai `submitted_at`.
+
+Entri Vite dashboard memuat Chart.js untuk `x-chart` maryUI hanya di A01. Tema memperbarui warna grafik tanpa membuat instans baru. Pelepasan komponen menghancurkan instans dan observer tema. [Baseline A01](../DESIGN.md#a01--dashboard-admin-v22)

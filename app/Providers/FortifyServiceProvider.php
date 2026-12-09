@@ -9,13 +9,29 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
+use Laravel\Fortify\Contracts\LoginResponse as LoginResponseContract;
 use Laravel\Fortify\Fortify;
+use Laravel\Fortify\Http\Responses\LoginResponse;
 
 class FortifyServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
         Fortify::ignoreRoutes();
+
+        $this->app->singleton(LoginResponseContract::class, function (): LoginResponseContract {
+            return new class extends LoginResponse
+            {
+                public function toResponse($request)
+                {
+                    if (! $request->wantsJson() && $request->user()->can('access-admin')) {
+                        return redirect()->intended(route('admin.dashboard'));
+                    }
+
+                    return parent::toResponse($request);
+                }
+            };
+        });
     }
 
     public function boot(): void

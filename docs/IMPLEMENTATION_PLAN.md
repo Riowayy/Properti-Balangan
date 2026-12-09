@@ -122,3 +122,7 @@ Perbaikan asset loading di port 8000 menemukan `public/hot` memintas manifest bu
 Enam tangkapan aktual di port 8000 dibandingkan dengan mockup pada 1440×900, 1280×800, dan 390×844 dalam dua tema. Tile OSM dimuat langsung. Peta desktop terlihat utuh dari koordinat vertikal 371–830 px dan 360–768 px. Drawer dan popup diperiksa di browser, dengan titik ilustratif khusus verifikasi popup karena data lokal belum memiliki titik publik. Pemeriksaan aset P01–P05 dan PHPUnit (29 tes, 671 asersi) lulus.
 
 `/wilayah` menghubungkan pilihan wilayah bertingkat, kategori, periode dan rentang harga ke satu query publik untuk daftar, ringkasan dan marker. Peta jalan menampilkan batas BIG, cluster, dan popup, dengan drawer untuk filter dan hasil pada ponsel. Playwright memuat tile OSM nyata dan memverifikasi kedua tema pada 1440 dan 390 px, filter hingga tingkat desa, hasil kosong, reset, zoom, fullscreen, popup foto melalui rute publik, serta navigasi P01–P05. Mode satelit masuk tahap C. [Desain P06](../DESIGN.md#p06--wilayah) · [Cakupan tes](TEST_PLAN.md)
+
+## A01 Dashboard Admin M5.8.1
+
+`/admin/dashboard` menyediakan layout admin bersama, statistik, grafik dan daftar pending terbaru. Aksi Periksa menampilkan ringkasan yang dilindungi Policy. Pengelolaan akun, penawaran, master data dan keputusan pemeriksaan mengikuti gerbang masing-masing. [Baseline A01](../DESIGN.md#a01--dashboard-admin-v22) · [Rancangan teknis](TRD.md#dashboard-admin-a01-m581)

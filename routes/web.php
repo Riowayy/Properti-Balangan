@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\PublicCatalogController;
+use App\Livewire\Admin\Dashboard;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Http\Controllers\AuthenticatedSessionController;
 
@@ -14,6 +15,10 @@ Route::get('/katalog/{property}/foto/{image}', [PublicCatalogController::class, 
     ->whereNumber(['property', 'image'])->name('catalog.photo');
 Route::get('/katalog/{property}/kontak', [PublicCatalogController::class, 'contact'])
     ->whereNumber('property')->name('catalog.contact');
+
+Route::livewire('/admin/dashboard', Dashboard::class)
+    ->middleware(['auth:web', 'can:access-admin', 'cache.headers:private;no_store'])
+    ->name('admin.dashboard');
 
 Route::middleware('guest:web')->group(function () {
     Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');

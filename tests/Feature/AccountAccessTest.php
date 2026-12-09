@@ -30,7 +30,7 @@ class AccountAccessTest extends TestCase
             $otherRole = $role === UserRole::Admin ? UserRole::Owner : UserRole::Admin;
 
             $this->post('/login', ['email' => $user->email, 'password' => 'password', 'role' => $otherRole->value])
-                ->assertRedirect('/');
+                ->assertRedirect($role === UserRole::Admin ? route('admin.dashboard') : '/');
             $this->assertAuthenticatedAs($user, 'web');
             $this->getJson('/access-test/'.$role->value)->assertNoContent();
             $this->getJson('/access-test/'.$otherRole->value.'?role='.$otherRole->value)->assertForbidden();
@@ -62,7 +62,8 @@ class AccountAccessTest extends TestCase
 
         $user = User::factory()->create(['role' => UserRole::Admin]);
         $this->withSession(['private_marker' => true]);
-        $this->post('/login', ['email' => $user->email, 'password' => 'password'])->assertRedirect('/');
+        $this->post('/login', ['email' => $user->email, 'password' => 'password'])
+            ->assertRedirect(route('admin.dashboard'));
         $page = $this->get('/access-test/livewire')->assertOk();
         $this->assertSame(1, preg_match('/wire:snapshot="([^"]+)"/', $page->getContent(), $snapshot));
         $update = [

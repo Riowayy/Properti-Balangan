@@ -145,3 +145,16 @@ P06 di `/wilayah` memakai hero ringkas tanpa breadcrumb. Siluet delapan kecamata
 Viewport awal dan reset seluruh wilayah mengikuti bounds kabupaten. Kecamatan memakai garis lebih tipis, batas desa terpilih memakai garis putus, dan marker berhuruf cocok dengan legenda. Marker dan kelompok titik membuka popup dari data publik. Pilihan kecamatan/desa, kategori, periode, dan harga tetap menyinkronkan daftar dan ringkasan. Pada ponsel **Filter & hasil** membuka drawer. [Data batas P06](docs/GEO_P06.md)
 
 Toolbar **Peta**, **Satelit**, dan **Lokasi Saya** berada di atas peta. Ganti peta dasar untuk melihat tampilan jalan atau satelit pada posisi dan zoom yang sama. Layar penuh mengaktifkan roda mouse dan gestur scroll/pinch touchpad. Klik ganda dan pinch layar sentuh juga tersedia. Keluar dari layar penuh mengembalikan scroll ke halaman. Jika satelit tidak tersedia, status menjelaskan bahwa OSM ditampilkan. Lokasi Saya menampilkan titik biru dan lingkaran akurasi untuk posisi di Balangan, dengan pesan terpisah untuk penolakan, timeout, atau lokasi di luar batas.
+
+## A01 — Dashboard Admin V2.2
+
+Baseline [terang](docs/design/a01-dashboard-admin-v2.2-light.png) dan [gelap](docs/design/a01-dashboard-admin-v2.2-dark.png). Warna terang memakai latar krem, panel putih dan aksen cokelat. Warna gelap memakai latar arang, panel netral dan aksen persik. Tipografi memakai Plus Jakarta Sans.
+
+| Area | Baseline A01 |
+|---|---|
+| Layout admin | Sidebar berisi navigasi utama dan footer Lihat Website, Pengaturan Profil, serta Keluar. Sidebar desktop dapat diringkas. Ponsel memakai drawer. Header memuat tombol sidebar, judul, satu toggle tema dan dropdown akun beravatar inisial. |
+| Ringkasan | Enam kartu statistik. Grid berpindah dari enam kolom di desktop lebar ke tiga di tablet dan dua di ponsel. |
+| Grafik | Tren enam bulan, doughnut publikasi dengan total di tengah, batang kategori dan batang horizontal delapan kecamatan. Grafik tersusun dua per baris di desktop dan bertumpuk pada layar sempit. Nilai nol dipertahankan saat data kosong. |
+| Pengajuan | Lima pengajuan pending terbaru. Periksa membuka ringkasan pengajuan yang diotorisasi. Pengaturan Profil menampilkan data akun baca saja. Menu modul lanjutan tampil nonaktif, dan tautan Lihat semua menunggu halaman antrean. |
+
+Implementasi memakai komponen [layout maryUI](https://mary-ui.com/docs/layout), [statistik](https://mary-ui.com/docs/components/statistic), [tabel](https://mary-ui.com/docs/components/table), dan [chart](https://mary-ui.com/docs/components/chart). Warna dan siklus grafik memakai [API Chart.js](https://www.chartjs.org/docs/latest/developers/api.html).
