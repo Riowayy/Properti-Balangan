@@ -91,7 +91,7 @@ window.Chart = class extends Chart {
     }
 };
 
-document.addEventListener('alpine:init', () => {
+function registerAdminCharts() {
     Alpine.data('adminChart', () => {
         let observer;
         let canvas;
@@ -107,4 +107,10 @@ document.addEventListener('alpine:init', () => {
             },
         };
     });
-}, { once: true });
+}
+
+if (window.Alpine) {
+    registerAdminCharts();
+} else {
+    document.addEventListener('alpine:init', registerAdminCharts, { once: true });
+}

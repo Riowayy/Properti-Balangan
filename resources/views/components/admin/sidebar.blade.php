@@ -25,18 +25,19 @@
         <x-menu class="admin-menu">
             @foreach ([
                 ['Dashboard', 'o-squares-2x2', 'admin.dashboard'],
-                ['Kelola Penawaran', 'o-building-office-2', null],
+                ['Kelola Penawaran', 'o-building-office-2', 'admin.properties.index'],
                 ['Pemeriksaan', 'o-clipboard-document-check', null],
                 ['Pemilik & Akun', 'o-users', null],
                 ['Kategori & Fasilitas', 'o-squares-plus', null],
             ] as [$label, $icon, $route])
                 @php
-                    $active = $route && request()->routeIs($route);
+                    $available = $route && Route::has($route);
+                    $active = $available && request()->routeIs($route);
                 @endphp
-                <x-menu-item :title="$label" :icon="$icon" :link="$route ? route($route) : null"
-                    :active="$active" :aria-current="$active ? 'page' : null" :disabled="! $route"
-                    :aria-disabled="$route ? null : 'true'" :aria-label="$label" :data-tip="$label"
-                    x-bind:class="{{ $tooltipBinding }}" no-wire-navigate />
+                <x-menu-item :title="$label" :icon="$icon" :link="$available ? route($route) : null"
+                    :active="$active" :aria-current="$active ? 'page' : null" :disabled="! $available"
+                    :aria-disabled="$available ? null : 'true'" :aria-label="$label" :data-tip="$label"
+                    x-bind:class="{{ $tooltipBinding }}" @click="{{ $mobile && $available ? 'close()' : '' }}" />
             @endforeach
         </x-menu>
     </nav>
