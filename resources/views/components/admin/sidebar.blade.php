@@ -26,13 +26,13 @@
             @foreach ([
                 ['Dashboard', 'o-squares-2x2', 'admin.dashboard'],
                 ['Kelola Penawaran', 'o-building-office-2', 'admin.properties.index'],
-                ['Pemeriksaan', 'o-clipboard-document-check', null],
+                ['Pemeriksaan', 'o-clipboard-document-check', 'admin.reviews.index'],
                 ['Pemilik & Akun', 'o-users', null],
                 ['Kategori & Fasilitas', 'o-squares-plus', null],
             ] as [$label, $icon, $route])
                 @php
                     $available = $route && Route::has($route);
-                    $active = $available && request()->routeIs($route);
+                    $active = $available && request()->routeIs($route === 'admin.reviews.index' ? 'admin.reviews.*' : $route);
                 @endphp
                 <x-menu-item :title="$label" :icon="$icon" :link="$available ? route($route) : null"
                     :active="$active" :aria-current="$active ? 'page' : null" :disabled="! $available"

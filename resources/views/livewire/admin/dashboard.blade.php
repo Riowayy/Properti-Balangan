@@ -16,7 +16,7 @@
     <section class="admin-charts" aria-label="Grafik penawaran" wire:ignore x-data="adminCharts">
         <div class="admin-chart-row admin-chart-row-first">
             <x-admin.chart-panel name="trend" :chart="$charts['trend']"
-                title="Tren Penawaran Baru" subtitle="Jumlah penawaran dibuat per bulan · 6 bulan terakhir" />
+                title="Tren Penawaran Baru" subtitle="Jumlah penawaran dibuat per bulan Â· 6 bulan terakhir" />
             <x-admin.chart-panel name="status" :chart="$charts['status']"
                 title="Status Publikasi" subtitle="Komposisi seluruh penawaran" />
         </div>
@@ -28,7 +28,7 @@
         </div>
     </section>
 
-    <x-card class="admin-panel admin-pending" x-data="{ submission: null, message: '' }">
+    <x-card class="admin-panel admin-pending">
         <h2>Pengajuan Menunggu Pemeriksaan</h2>
         @if ($pending->isEmpty())
             <p class="admin-empty">Belum ada pengajuan yang menunggu pemeriksaan.</p>
@@ -52,25 +52,10 @@
                     @endscope
                     @scope('cell_inspection', $property)
                         <x-button label="Periksa" icon-right="o-arrow-right" class="btn-ghost admin-inspect"
-                            aria-label="Periksa {{ $property->title }}" wire:loading.attr="disabled" wire:target="inspect"
-                            @click="message = ''; try {
-                                submission = await $wire.inspect({{ $property->id }});
-                                if (submission) document.getElementById('admin-inspection').showModal();
-                                else message = 'Pengajuan tidak tersedia. Muat ulang dashboard.';
-                            } catch { message = 'Pengajuan tidak tersedia. Muat ulang dashboard.'; }" />
+                            aria-label="Periksa {{ $property->title }}" :link="route('admin.reviews.show', $property)" wire:navigate />
                     @endscope
                 </x-table>
             </div>
-            <p class="admin-muted" role="status" x-show="message" x-text="message"></p>
-            <x-modal id="admin-inspection" title="Ringkasan Pengajuan" aria-label="Ringkasan Pengajuan" without-trap-focus wire:ignore>
-                <dl class="admin-details">
-                    <div><dt>Properti</dt><dd x-text="submission?.title"></dd></div>
-                    <div><dt>Pemilik</dt><dd x-text="submission?.owner"></dd></div>
-                    <div><dt>Alamat</dt><dd x-text="submission?.address"></dd></div>
-                    <div><dt>Deskripsi</dt><dd x-text="submission?.description"></dd></div>
-                </dl>
-                <p class="admin-muted mt-4">Keputusan review tersedia setelah modul Pemeriksaan diterapkan.</p>
-            </x-modal>
         @endif
     </x-card>
 </div>

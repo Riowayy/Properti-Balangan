@@ -81,7 +81,8 @@ class AdminDashboardTest extends TestCase
         $pending = Property::forceCreate(['title' => 'Pengajuan baru'] + $submitted + $base);
 
         $this->actingAs($admin)->get(route('admin.dashboard'))->assertOk()
-            ->assertSeeInOrder(['Pengajuan baru', 'Pengajuan lama']);
+            ->assertSeeInOrder(['Pengajuan baru', 'Pengajuan lama'])
+            ->assertSee(route('admin.reviews.show', $pending));
         $dashboard = Livewire::test(Dashboard::class);
         $this->assertSame([7, 2, 1, 1, 1, 1], array_values($dashboard->viewData('statistics')));
         $charts = $dashboard->viewData('charts');
@@ -91,9 +92,6 @@ class AdminDashboardTest extends TestCase
         $this->assertSame([7, 0, 0, 0, 0, 0, 0, 0], data_get($charts, 'districts.data.datasets.0.data'));
         $this->assertArrayNotHasKey('charts', $dashboard->getData());
         $this->assertArrayNotHasKey('statistics', $dashboard->getData());
-        $dashboard
-            ->call('inspect', $pending->id)
-            ->assertReturned(['title' => $pending->title, 'owner' => $owner->name, 'address' => $pending->address, 'description' => $pending->description])
-            ->call('inspect', $visible->id)->assertForbidden();
+        $this->get(route('admin.reviews.show', $visible))->assertForbidden();
     }
 }

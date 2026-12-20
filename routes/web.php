@@ -4,6 +4,8 @@ use App\Http\Controllers\PropertyPhotoController;
 use App\Http\Controllers\PublicCatalogController;
 use App\Livewire\Admin\Dashboard;
 use App\Livewire\Admin\PropertyIndex;
+use App\Livewire\Admin\ReviewDetail;
+use App\Livewire\Admin\ReviewIndex;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Http\Controllers\AuthenticatedSessionController;
 
@@ -22,6 +24,10 @@ Route::middleware(['auth:web', 'can:access-admin', 'cache.headers:private;no_sto
     ->prefix('admin')->name('admin.')->group(function () {
         Route::livewire('/dashboard', Dashboard::class)->name('dashboard');
         Route::livewire('/properti', PropertyIndex::class)->name('properties.index');
+        Route::livewire('/pemeriksaan', ReviewIndex::class)->name('reviews.index');
+        Route::livewire('/pemeriksaan/riwayat', ReviewIndex::class)->name('reviews.history');
+        Route::livewire('/pemeriksaan/riwayat/{review}', ReviewDetail::class)->whereNumber('review')->name('reviews.record');
+        Route::livewire('/pemeriksaan/{property}', ReviewDetail::class)->whereNumber('property')->name('reviews.show');
         Route::get('/properti/{property}/foto/{image}', [PropertyPhotoController::class, 'admin'])
             ->whereNumber(['property', 'image'])->name('properties.photo');
     });

@@ -130,3 +130,11 @@ Enam tangkapan aktual di port 8000 dibandingkan dengan mockup pada 1440×900, 12
 ## A02 Kelola Penawaran M5.8.2
 
 `/admin/properti` menyediakan daftar, filter, detail baca saja, dan soft delete admin. Alur pembuatan, penyuntingan, serta pemeriksaan masuk tahap A04 dan A03. [Baseline A02](../DESIGN.md#a02--kelola-penawaran-v10) · [Rancangan teknis](TRD.md#kelola-penawaran-a02-m582)
+
+## A03 Pemeriksaan Penawaran M5.8.3
+
+`/admin/pemeriksaan` membuka antrean dengan preview sesuai [baseline A03](../DESIGN.md#a03--pemeriksaan-penawaran-v22). A01 dan A02 menautkan pengajuan pending ke detail. Riwayat baca-saja memakai catatan keputusan yang berelasi dengan penawaran yang masih dapat diakses admin.
+
+Keputusan mengunci penawaran dan memeriksa ulang status serta versi pengajuan. Persetujuan memeriksa kelengkapan, media, serta dua persetujuan yang telah tercatat dan berlaku untuk nomor saat ini. Usulan ketersediaan diterapkan pada persetujuan. Permintaan revisi menyimpan alasan dan mempertahankan ketersediaan beserta usulannya. Catatan keputusan dan status disimpan dalam satu transaksi dengan constraint unik versi yang sudah ada. [Aturan bisnis](BUSINESS_RULES.md) · [Transaksi Laravel](https://laravel.com/docs/13.x/database#database-transactions)
+
+Playwright CLI di port 8000 memeriksa A01–A03 pada 1440 dan 390 px dalam kedua tema. Pemeriksaan mencakup preview dan foto, pagination, pengurutan, pencarian, revisi, persetujuan, detail riwayat, serta akses tamu dan pemilik. Fixture hanya memakai MariaDB uji. Pada empat siklus hangat desktop, A01/A02/A03 masing-masing mencatat median klik–siap 173/231/188 ms dengan satu request navigasi per tujuan dan body HTML 93.481/195.582/85.796 byte. Sampel memakai fixture A03 yang berbeda dari audit b5d24a6. [Metode dan baseline V2](AUDIT_PERFORMANCE.md)

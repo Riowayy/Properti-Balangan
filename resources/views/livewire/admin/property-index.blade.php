@@ -90,7 +90,7 @@
                                     <li><x-button class="btn-ghost" label="Lihat Detail" icon="o-eye" wire:click="inspect({{ $property->id }})" /></li>
                                     <li><x-button class="btn-ghost" label="Edit" icon="o-pencil-square" disabled /></li>
                                     @if ($property->publication_status === \App\Enums\PublicationStatus::Pending)
-                                        <li><x-button class="btn-ghost" label="Periksa" icon="o-clipboard-document-check" disabled /></li>
+                                        <li><x-button class="btn-ghost" label="Periksa" icon="o-clipboard-document-check" :link="route('admin.reviews.show', $property)" wire:navigate /></li>
                                     @endif
                                     <li><x-button class="btn-ghost a02-danger-text" label="Hapus Penawaran" icon="o-trash"
                                         wire:click="requestDelete({{ $property->id }})" /></li>

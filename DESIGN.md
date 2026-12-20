@@ -171,4 +171,10 @@ Lihat Website berada di kiri bawah. Pengaturan Profil dan Keluar tersedia melalu
 
 Di area lebar, daftar memakai tabel dengan thumbnail utama. Di area sempit, baris tersusun menjadi panel ringkas dengan label kolom dan menu aksi yang tetap dapat dijangkau. Drawer kanan menampilkan detail baca saja, termasuk visibilitas publik sebagai nilai terpisah. Penghapusan memerlukan konfirmasi pada modal.
 
-Tambah, Edit, dan Periksa tampil nonaktif selama A04 dan A03 belum tersedia. [Tabel maryUI](https://mary-ui.com/docs/components/table) · [Drawer maryUI](https://mary-ui.com/docs/components/drawer) · [Pagination Livewire](https://livewire.laravel.com/docs/4.x/pagination)
+Tambah dan Edit menunggu A04. Periksa membuka A03 untuk pengajuan pending. [Tabel maryUI](https://mary-ui.com/docs/components/table) · [Drawer maryUI](https://mary-ui.com/docs/components/drawer) · [Pagination Livewire](https://livewire.laravel.com/docs/4.x/pagination)
+
+## A03 — Pemeriksaan Penawaran V2.2
+
+A03 memakai layout admin V2.3 dan [referensi antrean serta preview](docs/design/a03-pemeriksaan-v2.2.png). Kartu Menunggu dan Riwayat membuka daftar masing-masing dengan jumlah aktual. Pencarian mencocokkan judul dan pemilik, disertai filter kategori, pilihan urutan, dan pagination. Antrean memakai waktu pembaruan pengajuan dari terlama, sedangkan riwayat memakai waktu keputusan dari terbaru. Foto utama preview dimuat setelah modal dibuka. [Modal maryUI](https://mary-ui.com/docs/components/modal)
+
+Detail memakai dua kolom 60:40 pada desktop dan satu kolom pada ponsel. Galeri memuat foto aktif melalui rute privat. Panel kanan menampilkan pemilik, persetujuan yang tercatat, kelengkapan, dan riwayat. Aksi persetujuan dan revisi mengonfirmasi keputusan melalui modal. Riwayat menunjukkan keputusan tersimpan dan data properti terkini karena skema belum menyimpan salinan data per pengajuan.

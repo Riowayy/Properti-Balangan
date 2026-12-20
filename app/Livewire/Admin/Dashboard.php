@@ -10,7 +10,6 @@ use App\Models\PropertyOwner;
 use App\Queries\AdminPropertyTotals;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
-use Livewire\Attributes\Renderless;
 use Livewire\Component;
 
 class Dashboard extends Component
@@ -76,20 +75,6 @@ class Dashboard extends Component
                 ->with('owner:id,name')->latest('updated_at')->orderByDesc('id')->limit(5)
                 ->get(['id', 'property_owner_id', 'title', 'updated_at']),
         ])->layout('components.layouts.admin', ['title' => 'Dashboard']);
-    }
-
-    #[Renderless]
-    public function inspect(int $id): array
-    {
-        $property = Property::with('owner:id,name')->findOrFail($id);
-        Gate::authorize('review', $property);
-
-        return [
-            'title' => $property->title,
-            'owner' => $property->owner->name,
-            'address' => $property->address,
-            'description' => $property->description,
-        ];
     }
 
     private function chart(string $type, array $counts, array $dataset, array $options = []): array
