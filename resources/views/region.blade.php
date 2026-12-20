@@ -1,6 +1,15 @@
 <x-layouts.public title="Wilayah">
     <x-slot:head>@vite('resources/js/property-map.js')</x-slot:head>
-    <div class="region-page">
+    @php
+        $boundaries = ['regency' => 'regency', 'district' => 'districts', 'village' => 'villages'];
+        $boundaryUrls = array_map(function ($name) {
+            $url = "/geo/balangan/{$name}.geojson";
+            $path = public_path(ltrim($url, '/'));
+
+            return $url.'?v='.(is_file($path) ? filemtime($path) : 0);
+        }, $boundaries);
+    @endphp
+    <div class="region-page" data-boundary-urls="{{ Js::encode($boundaryUrls) }}">
         <section class="region-hero" aria-labelledby="region-title">
             <div class="region-shell region-hero-grid">
                 <div class="region-intro">

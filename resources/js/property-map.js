@@ -13,10 +13,10 @@ const markerIcon = L.icon({
     shadowSize: [41, 41],
 });
 
-const boundaryFiles = {
-    regency: '/geo/balangan/regency.geojson',
-    district: '/geo/balangan/districts.geojson',
-    village: '/geo/balangan/villages.geojson',
+const boundaries = new Map();
+const boundaryOptions = {
+    attribution: 'Batas wilayah: <a href="https://geoservices.big.go.id/">BIG</a>',
+    interactive: false,
 };
 
 let pageLifecycle;
@@ -30,20 +30,21 @@ function createMap(container, options) {
     return map;
 }
 
-export async function loadBalanganBoundary(level) {
-    if (!Object.hasOwn(boundaryFiles, level)) {
-        throw new Error('Tingkat batas wilayah tidak valid.');
+function loadBoundary(level, url) {
+    const cached = boundaries.get(level);
+    if (cached?.url === url) {
+        return cached.data;
     }
 
-    const response = await fetch(boundaryFiles[level]);
-    if (!response.ok) {
-        throw new Error('Batas wilayah tidak dapat dimuat.');
-    }
-
-    return L.geoJSON(await response.json(), {
-        attribution: 'Batas wilayah: <a href="https://geoservices.big.go.id/">BIG</a>',
-        interactive: false,
+    const data = fetch(url).then(response => {
+        if (!response.ok) throw new Error('Batas wilayah tidak dapat dimuat.');
+        return response.json();
+    }).catch(error => {
+        if (boundaries.get(level)?.data === data) boundaries.delete(level);
+        throw error;
     });
+    boundaries.set(level, { url, data });
+    return data;
 }
 
 const regencyStyle = { color: '#fff1d7', weight: 4, fill: false, className: 'region-regency-outline' };
@@ -227,8 +228,8 @@ async function initExplorer(explorer) {
     const status = frame.querySelector('[data-map-status]');
     const roomTemplate = frame.querySelector('[data-marker-room-counts]');
     const markerIndex = new Map();
+    const urls = JSON.parse(explorer.closest('[data-boundary-urls]').dataset.boundaryUrls);
     let selection = null;
-    let villageBoundary;
     let latest = 0;
     let outline;
     let redraw = null;
@@ -242,10 +243,12 @@ async function initExplorer(explorer) {
 
     // MarkerCluster 1.x reads Leaflet from the browser global.
     window.L = L;
-    const [regency, districts] = await Promise.all([
-        loadBalanganBoundary('regency'), loadBalanganBoundary('district'), import('leaflet.markercluster'),
+    const [regencyData, districtData] = await Promise.all([
+        loadBoundary('regency', urls.regency), loadBoundary('district', urls.district), import('leaflet.markercluster'),
     ]);
     if (signal.aborted) return;
+    const regency = L.geoJSON(regencyData, boundaryOptions);
+    const districts = L.geoJSON(districtData, boundaryOptions);
     const map = createMap(frame.querySelector('[data-property-map]'), {
         scrollWheelZoom: false, minZoom: 2, maxZoom: 19, zoomSnap: .25,
     });
@@ -297,13 +300,9 @@ async function initExplorer(explorer) {
         fit();
         if (!village) return;
         try {
-            villageBoundary ??= loadBalanganBoundary('village').catch(error => {
-                villageBoundary = null;
-                throw error;
-            });
-            const villageLayer = await villageBoundary;
+            const villageData = await loadBoundary('village', urls.village);
             if (signal.aborted || current !== latest) return;
-            const feature = villageLayer.getLayers().find(layer => layer.feature.properties.code === village)?.feature;
+            const feature = villageData.features.find(feature => feature.properties.code === village);
             if (feature) {
                 outline = selection = L.geoJSON(feature, {
                     interactive: false, style: { ...selectionStyle, dashArray: '6 4', className: 'region-village-outline' },
