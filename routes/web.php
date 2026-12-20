@@ -1,8 +1,11 @@
 <?php
 
+use App\Http\Controllers\OwnerPasswordController;
 use App\Http\Controllers\PropertyPhotoController;
 use App\Http\Controllers\PublicCatalogController;
 use App\Livewire\Admin\Dashboard;
+use App\Livewire\Admin\OwnerDetail;
+use App\Livewire\Admin\OwnerIndex;
 use App\Livewire\Admin\PropertyEditor;
 use App\Livewire\Admin\PropertyIndex;
 use App\Livewire\Admin\ReviewDetail;
@@ -24,6 +27,8 @@ Route::get('/katalog/{property}/kontak', [PublicCatalogController::class, 'conta
 Route::middleware(['auth:web', 'can:access-admin', 'cache.headers:private;no_store'])
     ->prefix('admin')->name('admin.')->group(function () {
         Route::livewire('/dashboard', Dashboard::class)->name('dashboard');
+        Route::livewire('/pemilik', OwnerIndex::class)->name('owners.index');
+        Route::livewire('/pemilik/{owner}', OwnerDetail::class)->whereNumber('owner')->name('owners.show');
         Route::livewire('/properti', PropertyIndex::class)->name('properties.index');
         Route::livewire('/properti/tambah', PropertyEditor::class)->name('properties.create');
         Route::livewire('/properti/{property}/edit', PropertyEditor::class)->whereNumber('property')->name('properties.edit');
@@ -36,6 +41,9 @@ Route::middleware(['auth:web', 'can:access-admin', 'cache.headers:private;no_sto
     });
 
 Route::middleware('guest:web')->group(function () {
+    Route::get('/akun/atur-kata-sandi/{token}', [OwnerPasswordController::class, 'edit'])->name('owner.password.edit');
+    Route::post('/akun/atur-kata-sandi', [OwnerPasswordController::class, 'update'])
+        ->middleware('throttle:6,1')->name('owner.password.update');
     Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
     Route::post('/login', [AuthenticatedSessionController::class, 'store'])
         ->middleware('throttle:login')

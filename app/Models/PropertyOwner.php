@@ -19,4 +19,18 @@ class PropertyOwner extends Model
     {
         return $this->hasMany(Property::class);
     }
+
+    public function contactEmail(): ?string
+    {
+        return $this->user?->email ?? $this->email;
+    }
+
+    public function accountStatus(): string
+    {
+        return match ($this->user?->is_active) {
+            true => 'active',
+            false => 'inactive',
+            default => 'unlinked',
+        };
+    }
 }

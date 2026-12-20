@@ -27,7 +27,7 @@
                 ['Dashboard', 'o-squares-2x2', 'admin.dashboard'],
                 ['Kelola Penawaran', 'o-building-office-2', 'admin.properties.index'],
                 ['Pemeriksaan', 'o-clipboard-document-check', 'admin.reviews.index'],
-                ['Pemilik & Akun', 'o-users', null],
+                ['Kelola Pemilik', 'o-users', 'admin.owners.index'],
                 ['Kategori & Fasilitas', 'o-squares-plus', null],
             ] as [$label, $icon, $route])
                 @php
@@ -35,6 +35,7 @@
                     $active = $available && request()->routeIs(match ($route) {
                         'admin.reviews.index' => 'admin.reviews.*',
                         'admin.properties.index' => 'admin.properties.*',
+                        'admin.owners.index' => 'admin.owners.*',
                         default => $route,
                     });
                 @endphp

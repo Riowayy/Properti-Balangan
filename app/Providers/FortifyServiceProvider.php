@@ -2,10 +2,14 @@
 
 namespace App\Providers;
 
+use App\Enums\UserRole;
+use App\Http\Middleware\EnsureActiveAccount;
 use App\Models\User;
+use Illuminate\Auth\Events\Login;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
@@ -37,6 +41,12 @@ class FortifyServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Fortify::loginView(fn () => view('auth.login'));
+
+        Event::listen(Login::class, function (Login $event): void {
+            if ($event->guard === 'web' && $event->user instanceof User && $event->user->role === UserRole::Owner) {
+                session()->put(EnsureActiveAccount::OWNER_SESSION_VERSION, (int) $event->user->session_version);
+            }
+        });
 
         Fortify::authenticateUsing(function (Request $request): ?User {
             $credentials = $request->only(Fortify::username(), 'password');

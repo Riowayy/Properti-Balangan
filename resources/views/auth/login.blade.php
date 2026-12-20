@@ -10,6 +10,9 @@
         <main class="mx-auto grid min-h-dvh max-w-md content-center px-5 py-8">
             <section class="rounded-box border border-base-300 bg-base-100 p-6 sm:p-8" aria-labelledby="login-title">
                 <h1 id="login-title" class="mb-6 text-2xl font-semibold">Masuk</h1>
+                @if (session('status'))
+                    <p class="mb-4 text-sm" role="status">{{ session('status') }}</p>
+                @endif
 
                 @if ($errors->any())
                     <p id="login-error" role="alert" class="mb-4 text-sm font-medium">

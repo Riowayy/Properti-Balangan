@@ -1,8 +1,18 @@
 # Handoff Properti Sewaan Balangan
 
+## M5.8.5 — A05 Pengelolaan Pemilik dan Akun V2.1
+
+Admin dapat mencari dan membuka detail pemilik, mengedit kontak, membuat akun untuk identitas baru atau lama, mengaktifkan atau menonaktifkan akun, dan mengirim tautan pengaturan kata sandi. Form A05 memakai aksi pembuatan identitas yang sama dengan A04. Perubahan WhatsApp yang dikonfirmasi pemilik mencabut persetujuan nomor lama per penawaran. Penonaktifan dan reset mencabut sesi lama tanpa mengubah status penawaran. [Desain A05](../DESIGN.md#a05--pengelolaan-pemilik-dan-akun-v21) · [Konfigurasi SMTP](IMPLEMENTATION_PLAN.md#a05-pengelolaan-pemilik-dan-akun-m585)
+
+Migrasi A05 berstatus **Ran** pada batch 5 di `properti_balangan`. Backup SQL pra-migrasi berada di `%LOCALAPPDATA%/Properti_Balangan/DatabaseBackups`. Data lama pada 14 tabel cocok, hak aplikasi tetap DML, dan akun migrasi dikunci kembali (4151). Pengujian Laravel memakai Mail::fake dan simulasi kegagalan transport. SMTP nyata belum diuji.
+
+Playwright CLI port 8000 memeriksa A05 pada 1440 dan 390 px dalam tema terang serta Neutral Dark. Pengujian mencakup pagination, filter, validasi modal, tambah pemilik beserta akun, buat akun untuk pemilik lama, edit WhatsApp, aksi email, pengaturan kata sandi, serta penolakan sesi lama setelah akun diaktifkan kembali. Regresi browser mencakup A01–A04 di database uji, penolakan akses A05 untuk tamu dan pemilik, serta halaman publik di database pengembangan. Tile eksternal diintersepsi. [Rencana tes](TEST_PLAN.md)
+
+PHPUnit lulus 52 tes dan 1.148 asersi. Pint, lint PHP, kompilasi Blade, dan build Vite lulus. Fixture dan sesi browser ditutup setelah verifikasi.
+
 ## Status aplikasi per 21 Desember 2026
 
-Commit aplikasi terakhir adalah `a819781` (`feat(admin): add shared A04 property editor`). Saat diperiksa, `main` di remote `origin` berada di `d69f96d` (alur review A03). Dua commit lokal di atasnya adalah `e728324` (penyelarasan visual A03 dengan A02) dan `a819781` (editor A04).
+Baseline sebelum A05 adalah `b556719` (verifikasi migrasi lokal A04). Alur review A03 berasal dari `d69f96d`, penyelarasan visual A03 dari `e728324`, dan editor A04 dari `a819781`.
 
 ### M5.8.4 — A04 Modern Property Editor V2.0
 
@@ -110,7 +120,7 @@ P03/P06 memakai Leaflet dengan OSM dan MapTiler Satellite. Preview P03 memerluka
 - Lifecycle peta ada di `resources/js/property-map.js`: inisialisasi melalui `livewire:navigated`, pelepasan map/listener/observer melalui `livewire:navigating`, dan pengabaian hasil async dari halaman lama. Pertahankan mekanisme ini saat menambah alur navigasi.
 - Choices publik memakai `NavigationChoices`, `NavigationChoicesOffline`, dan trait `CleansChoicesNavigation`. Renderer turunan mengubah listener cleanup maryUI menjadi sekali jalan. Periksa kembali kompatibilitas template serta `PublicNavigationTest` saat upgrade maryUI.
 - Setelah perbaikan retensi Choices, node stabil sekitar 7.380 dan listener 452 pada enam putaran. Heap masih meningkat dari sekitar 6,19 menjadi 7,17 MB pada sampel pendek. Batas heap sesi produksi panjang dan P03 berdata produksi belum dipastikan. [Rincian retensi](AUDIT_PUBLIC.md)
-- Pekerjaan privat yang masih terbuka mencakup pengelolaan akun, pencabutan serentak sesi saat penonaktifan, serta pengajuan dan pembaruan penawaran dari sisi pemilik. Gunakan `auth:web`, Gate, dan Policies. Form O02 harus memvalidasi spesifikasi kamar setelah kategori dipilih serta mengosongkan kedua field untuk Tanah. Tawarkan desa/kelurahan aktif dan pertahankan referensi historis Wonorejo. [Roadmap](IMPLEMENTATION_PLAN.md) · [Kebutuhan input](TRD.md#query-dan-ui)
+- Pekerjaan privat yang masih terbuka mencakup pengajuan dan pembaruan penawaran dari sisi pemilik. Gunakan `auth:web`, Gate, dan Policies. Form O02 harus memvalidasi spesifikasi kamar setelah kategori dipilih serta mengosongkan kedua field untuk Tanah. Tawarkan desa/kelurahan aktif dan pertahankan referensi historis Wonorejo. [Roadmap](IMPLEMENTATION_PLAN.md) · [Kebutuhan input](TRD.md#query-dan-ui)
 - Catat hasil Black Box penelitian dari eksekusi aktual setelah alur terkait tersedia. Regresi teknis di atas mendukung pengujian tersebut. [Rencana tes](TEST_PLAN.md)
 - P04 Tentang Kami tersedia pada `/tentang-kami`; halaman memakai aset lokal Tugu Paringin dan tautan filter kategori/wilayah. [Baseline P04](../DESIGN.md#p04--tentang-kami).
 - P05 Panduan tersedia pada `/panduan`. Kontak admin memakai `ADMIN_WHATSAPP_NUMBER` di `.env` dalam format digit internasional tanpa tanda `+`. Jika nomor kosong atau tidak valid, CTA WhatsApp tidak tampil. Admin dan pemilik dapat membuka `/login` secara langsung. [Baseline P05](../DESIGN.md#p05--panduan)

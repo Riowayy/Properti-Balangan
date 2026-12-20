@@ -21,8 +21,8 @@ Rancangan mencakup 10 tabel domain termasuk `users` yang sudah ada di scaffold L
 
 | Tabel | Atribut dan tipe |
 |---|---|
-| users | id PK; name VARCHAR(150); email VARCHAR(255) UNIQUE, dinormalisasi; password VARCHAR(255) hash; role VARCHAR(20) `admin`/`owner`; is_active BOOLEAN default true; kolom auth dan timestamps bawaan Laravel |
-| property_owners | id PK; user_id FK users UNIQUE nullable; name VARCHAR(150); whatsapp_number VARCHAR(20) dinormalisasi; timestamps |
+| users | id PK; name VARCHAR(150); email VARCHAR(255) UNIQUE, dinormalisasi; password VARCHAR(255) hash; role VARCHAR(20) `admin`/`owner`; is_active BOOLEAN default true; session_version BIGINT UNSIGNED default 0; kolom auth dan timestamps bawaan Laravel |
+| property_owners | id PK; user_id FK users UNIQUE nullable; name VARCHAR(150); whatsapp_number VARCHAR(20) dinormalisasi; email VARCHAR(255) nullable; timestamps |
 | property_categories | id PK; name VARCHAR(100) UNIQUE; timestamps |
 | districts | id PK; code VARCHAR(20) UNIQUE dari data resmi Balangan; name VARCHAR(100); timestamps |
 | villages | id PK; district_id FK districts; code VARCHAR(20) UNIQUE dari data resmi; name VARCHAR(100); type VARCHAR(10) `desa`/`kelurahan`; is_active BOOLEAN default true; timestamps |

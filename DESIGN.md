@@ -188,3 +188,9 @@ A02 Kelola Penawaran menjadi acuan kartu statistik, filter, tombol, tabel respon
 Editor Tambah dan Edit mengikuti [referensi V2.0](docs/design/a04-property-editor-v2.0.png) dan layout admin A02/A03. Bilah aksi memuat Batal, Simpan Draft, dan Publikasikan. Lima tab horizontal mempertahankan isian dan berpindah ke bagian pertama yang gagal divalidasi. Pada layar sempit, tab dapat digulir di dalam bilahnya dan panel panduan berpindah ke bawah form. Panduan menampilkan foto utama penawaran bila tersedia.
 
 Kartu ikon kategori dan fasilitas memakai pilihan radio atau checkbox native. Lokasi memakai dropdown wilayah bertingkat dan peta P06 yang dimuat saat tab Lokasi dibuka, dengan isian koordinat sebagai alternatif. Kontrol foto dapat dioperasikan tanpa drag dan posisi pertama menjadi foto utama. Persetujuan informasi properti, WhatsApp, dan koordinat masing-masing memiliki waktu WITA serta sumber.
+
+## A05 — Pengelolaan Pemilik dan Akun V2.1
+
+[Referensi A05 V2.1](docs/design/a05-owner-management-v2.1.png) menggunakan layout admin V2.3, aksen cokelat, dan permukaan Neutral Dark. Daftar menampilkan tiga statistik, pencarian nama/email/WhatsApp, filter status termasuk Tanpa Akun, serta pagination. Baris menjadi kelompok dua kolom pada area sempit sehingga identitas, status, dan aksi Detail tetap terlihat.
+
+Detail memakai satu bidang identitas dan kontak, tab Daftar Properti dan Pengaturan Akun, serta ringkasan properti di sisi kanan pada desktop. Ringkasan turun ke bawah pada ponsel. Modal Tambah Pemilik ditampilkan di tengah dan menjelaskan pengiriman email saat toggle akun aktif. Komponen berupa statistik, tabel, avatar, modal, input, dan toggle maryUI. [Komponen maryUI](https://mary-ui.com/docs/components/table)
