@@ -4,7 +4,7 @@
             <h1>Kelola Penawaran</h1>
             <p class="admin-muted">Cari dan kelola penawaran properti sewaan di Kabupaten Balangan.</p>
         </div>
-        <x-button label="Tambah Penawaran" icon="o-plus" disabled />
+        <x-button label="Tambah Penawaran" icon="o-plus" class="a02-primary" :link="route('admin.properties.create')" wire:navigate />
     </div>
 
     <section class="admin-stat-grid a02-stats" aria-label="Statistik penawaran">
@@ -49,6 +49,9 @@
         @if ($notice !== '')
             <p class="a02-notice" role="status">{{ $notice }}</p>
         @endif
+        @if (session('propertyNotice'))
+            <p class="a02-notice" role="status">{{ session('propertyNotice') }}</p>
+        @endif
 
         @if ($properties->isEmpty())
             <p class="admin-empty">Tidak ada penawaran pada daftar ini.</p>
@@ -66,29 +69,31 @@
                 </thead>
                 <tbody>
                     @foreach ($properties as $property)
+                        @php($title = $property->title ?? 'Draft tanpa judul')
                         <tr wire:key="admin-property-{{ $property->id }}" class="hover:bg-base-200">
                             <td>
                                 <div class="a02-property">
                                     <x-admin.property-thumbnail :$property />
-                                    <strong>{{ $property->title }}</strong>
+                                    <strong>{{ $title }}</strong>
                                 </div>
                             </td>
-                            <td>{{ $property->category->name }}</td>
+                            <td>{{ $property->category?->name ?? '—' }}</td>
                             <td>
-                                <span>{{ $property->village->name }}</span>
-                                <small class="admin-muted block">{{ $property->village->district->name }}</small>
+                                <span>{{ $property->village?->name ?? '—' }}</span>
+                                <small class="admin-muted block">{{ $property->village?->district->name }}</small>
                             </td>
-                            <td>{{ $property->owner->name }}</td>
+                            <td>{{ $property->owner?->name ?? '—' }}</td>
                             <td><x-admin.property-price :$property /></td>
                             <td><x-admin.property-status :status="$property->publication_status" /></td>
                             <td><x-admin.property-status :status="$property->availability_status" /></td>
                             <td>
                                 <x-dropdown right top no-x-anchor>
-                                    <x-slot:trigger class="btn btn-ghost btn-square" aria-label="Aksi {{ $property->title }}">
+                                    <x-slot:trigger class="btn btn-ghost btn-square" aria-label="Aksi {{ $title }}">
                                         <x-icon name="o-ellipsis-horizontal" class="size-5" />
                                     </x-slot:trigger>
                                     <li><x-button class="btn-ghost" label="Lihat Detail" icon="o-eye" wire:click="inspect({{ $property->id }})" /></li>
-                                    <li><x-button class="btn-ghost" label="Edit" icon="o-pencil-square" disabled /></li>
+                                    <li><x-button class="btn-ghost" label="Edit" icon="o-pencil-square"
+                                        :link="route('admin.properties.edit', $property)" wire:navigate /></li>
                                     @if ($property->publication_status === \App\Enums\PublicationStatus::Pending)
                                         <li><x-button class="btn-ghost" label="Periksa" icon="o-clipboard-document-check" :link="route('admin.reviews.show', $property)" wire:navigate /></li>
                                     @endif
@@ -109,15 +114,15 @@
         <div role="region" aria-label="Detail Penawaran">
             @if ($detail)
                 <x-admin.property-thumbnail :property="$detail" large />
-                <h2 class="a02-detail-title">{{ $detail->title }}</h2>
+                <h2 class="a02-detail-title">{{ $detail->title ?? 'Draft tanpa judul' }}</h2>
                 <dl class="admin-details">
                     <div><dt>Publikasi</dt><dd><x-admin.property-status :status="$detail->publication_status" /></dd></div>
                     <div><dt>Ketersediaan</dt><dd><x-admin.property-status :status="$detail->availability_status" /></dd></div>
                     <div><dt>Visibilitas Publik</dt><dd>{{ $detailVisible ? 'Sedang tayang' : 'Tidak tayang' }}</dd></div>
-                    <div><dt>Pemilik</dt><dd>{{ $detail->owner->name }}</dd></div>
-                    <div><dt>Kategori</dt><dd>{{ $detail->category->name }}</dd></div>
+                    <div><dt>Pemilik</dt><dd>{{ $detail->owner?->name ?? '—' }}</dd></div>
+                    <div><dt>Kategori</dt><dd>{{ $detail->category?->name ?? '—' }}</dd></div>
                     <div><dt>Harga Sewa</dt><dd><x-admin.property-price :property="$detail" /></dd></div>
-                    <div><dt>Lokasi</dt><dd>{{ $detail->address }}<br>{{ $detail->village->name }}, {{ $detail->village->district->name }}</dd></div>
+                    <div><dt>Lokasi</dt><dd>{{ $detail->address ?? '—' }}@if ($detail->village)<br>{{ $detail->village->name }}, {{ $detail->village->district->name }}@endif</dd></div>
                     <div><dt>Deskripsi</dt><dd>{{ $detail->description }}</dd></div>
                     @if ($detail->facilities->isNotEmpty())
                         <div><dt>Fasilitas</dt><dd>{{ $detail->facilities->pluck('name')->join(', ') }}</dd></div>
@@ -134,7 +139,7 @@
 
     <x-modal title="Hapus Penawaran" wire:model="deleteOpen" aria-label="Hapus Penawaran">
         @if ($deletion)
-            <p>Hapus <strong>{{ $deletion->title }}</strong>? Penawaran dan fotonya akan langsung disembunyikan dari situs publik. Riwayat dan foto tetap tersimpan.</p>
+            <p>Hapus <strong>{{ $deletion->title ?? 'Draft tanpa judul' }}</strong>? Penawaran dan fotonya akan langsung disembunyikan dari situs publik. Riwayat dan foto tetap tersimpan.</p>
         @else
             <p>Penawaran sudah tidak tersedia.</p>
         @endif

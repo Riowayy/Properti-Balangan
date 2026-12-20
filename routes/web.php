@@ -3,6 +3,7 @@
 use App\Http\Controllers\PropertyPhotoController;
 use App\Http\Controllers\PublicCatalogController;
 use App\Livewire\Admin\Dashboard;
+use App\Livewire\Admin\PropertyEditor;
 use App\Livewire\Admin\PropertyIndex;
 use App\Livewire\Admin\ReviewDetail;
 use App\Livewire\Admin\ReviewIndex;
@@ -24,6 +25,8 @@ Route::middleware(['auth:web', 'can:access-admin', 'cache.headers:private;no_sto
     ->prefix('admin')->name('admin.')->group(function () {
         Route::livewire('/dashboard', Dashboard::class)->name('dashboard');
         Route::livewire('/properti', PropertyIndex::class)->name('properties.index');
+        Route::livewire('/properti/tambah', PropertyEditor::class)->name('properties.create');
+        Route::livewire('/properti/{property}/edit', PropertyEditor::class)->whereNumber('property')->name('properties.edit');
         Route::livewire('/pemeriksaan', ReviewIndex::class)->name('reviews.index');
         Route::livewire('/pemeriksaan/riwayat', ReviewIndex::class)->name('reviews.history');
         Route::livewire('/pemeriksaan/riwayat/{review}', ReviewDetail::class)->whereNumber('review')->name('reviews.record');

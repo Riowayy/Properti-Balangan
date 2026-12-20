@@ -32,7 +32,11 @@
             ] as [$label, $icon, $route])
                 @php
                     $available = $route && Route::has($route);
-                    $active = $available && request()->routeIs($route === 'admin.reviews.index' ? 'admin.reviews.*' : $route);
+                    $active = $available && request()->routeIs(match ($route) {
+                        'admin.reviews.index' => 'admin.reviews.*',
+                        'admin.properties.index' => 'admin.properties.*',
+                        default => $route,
+                    });
                 @endphp
                 <x-menu-item :title="$label" :icon="$icon" :link="$available ? route($route) : null"
                     :active="$active" :aria-current="$active ? 'page' : null" :disabled="! $available"

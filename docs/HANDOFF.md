@@ -1,5 +1,15 @@
 # Handoff Properti Sewaan Balangan
 
+## M5.8.4 — A04 Modern Property Editor V2.0
+
+Tambah Penawaran dan Edit di A02 membuka satu editor lima tab. Foto diunggah ke penyimpanan privat, dikompresi, dan dapat diurutkan. Draft parsial disimpan tanpa mengisi data fiktif. Publikasi langsung mencatat persetujuan aktual dan keputusan `admin_direct`. Riwayat A03 tetap dapat dibuka jika penawaran terbit kemudian disimpan sebagai draft parsial. [Desain A04](../DESIGN.md#a04--modern-property-editor-v20) · [Implementasi](IMPLEMENTATION_PLAN.md#a04-modern-property-editor-m584)
+
+Migrasi draft berhasil di `properti_balangan_test`. Pada `properti_balangan`, akun aplikasi lokal ditolak saat menjalankan `ALTER TABLE` (MariaDB 1142). Penerapan lokal memerlukan akun migrasi berhak DDL sesuai prosedur M5.4.3.
+
+Playwright CLI di port 8000 memeriksa 1440 dan 390 px pada Light Mode serta Neutral Dark. Alur browser mencakup draft, edit A02, validasi tab, pemilik, koordinat, foto, publikasi, riwayat A03, visibilitas publik, dan pembatasan akses. Peta A04 baru dimuat saat tab Lokasi dibuka. P06 tetap memuat batas wilayah lokal, dengan tile OSM diintersepsi selama tes. Keempat siklus A01/A02/A03 memakai satu request navigasi per tujuan dengan median 285/320/289 ms pada fixture A04. Sampel memakai data yang berbeda dari audit sebelumnya.
+
+PHPUnit lulus 48 tes dengan 1.066 asersi. Pint, lint PHP/JavaScript, kompilasi Blade, dan build Vite lulus. Fixture browser dan server sementara telah dibersihkan.
+
 ## Status aplikasi per 21 Desember 2026
 
 A03 V2.3 memakai komponen dan token A02 untuk kartu navigasi, filter, daftar, pagination, dan keadaan kosong. Preview, panel detail, dan modal keputusan memakai palet admin. Alur pemeriksaan V2.2 tetap tersedia melalui antrean dan riwayat. [Baseline visual A03 V2.3](../DESIGN.md#a03-v23--konsistensi-visual-dengan-a02)

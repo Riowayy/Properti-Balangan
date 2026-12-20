@@ -376,19 +376,72 @@ function initPreview(frame) {
     setupBasemap(map, frame, true);
 }
 
+async function initEditor(frame, signal) {
+    const container = frame.querySelector('[data-property-map]');
+    const fields = frame.closest('[data-location-editor]');
+    const inputs = [...fields.querySelectorAll('[data-coordinate]')];
+    const map = createMap(container, { scrollWheelZoom: false }).setView([-2.31, 115.53], 10);
+    const readPoint = () => {
+        const values = inputs.map(input => input.value.trim());
+        const [lat, lng] = values.map(Number);
+        return values.every(Boolean) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 ? [lat, lng] : null;
+    };
+    let marker;
+    const updateMarker = () => {
+        const point = readPoint();
+        if (point) {
+            if (marker) marker.setLatLng(point);
+            else marker = L.marker(point, { icon: markerIcon, alt: 'Titik properti yang dipilih', keyboard: false }).addTo(map);
+        } else {
+            marker?.remove();
+            marker = null;
+        }
+    };
+    const observer = new ResizeObserver(() => map.invalidateSize({ pan: false }));
+    observer.observe(container);
+    signal.addEventListener('abort', () => observer.disconnect(), { once: true });
+    fields.addEventListener('input', event => {
+        if (event.target.matches('[data-coordinate]')) updateMarker();
+    }, { signal });
+    map.on('click', ({ latlng }) => {
+        [latlng.lat, latlng.lng].forEach((coordinate, index) => {
+            inputs[index].value = coordinate.toFixed(6);
+            inputs[index].dispatchEvent(new Event('input', { bubbles: true }));
+        });
+    });
+    updateMarker();
+    setupBasemap(map, frame);
+    if (marker) map.setView(marker.getLatLng(), 15);
+
+    try {
+        const data = await loadBoundary('regency', frame.dataset.boundaryUrl);
+        if (signal.aborted) return;
+        const accent = getComputedStyle(frame).getPropertyValue('--admin-accent').trim();
+        const boundary = L.geoJSON(data, { ...boundaryOptions, style: { color: accent, weight: 2, fill: false } }).addTo(map);
+        if (!marker) map.fitBounds(boundary.getBounds(), { padding: [12, 12] });
+    } catch {
+        if (signal.aborted) return;
+        const status = frame.querySelector('[data-map-status]');
+        status.textContent = 'Batas Balangan gagal dimuat. Koordinat tetap dapat diisi.';
+        status.hidden = false;
+    }
+}
+
 function initializePageMaps() {
     const root = document.querySelector('main');
     if (root === initializedPage) return;
     initializedPage = root;
     pageLifecycle = new AbortController();
     const preview = document.querySelector('[data-map-preview]');
-    if (preview) {
+    const editor = document.querySelector('[data-map-editor]');
+    if (preview || editor) {
         previewObserver = new IntersectionObserver(([entry]) => {
             if (!entry.isIntersecting) return;
             previewObserver.disconnect();
-            initPreview(preview);
+            if (preview) initPreview(preview);
+            else initEditor(editor, pageLifecycle.signal);
         }, { rootMargin: '160px' });
-        previewObserver.observe(preview);
+        previewObserver.observe(preview ?? editor);
     }
 
     const explorer = document.querySelector('[data-explorer]');

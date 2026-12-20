@@ -144,22 +144,22 @@ class ReviewDetail extends Component
     private function checks(Property $listing): array
     {
         $disk = Storage::disk('local');
-        $number = $listing->owner->whatsapp_number;
+        $number = $listing->owner?->whatsapp_number;
         $photos = $listing->images;
-        $roomsValid = $listing->category->name !== 'Tanah'
+        $roomsValid = $listing->category?->name !== 'Tanah'
             || ($listing->bedrooms === null && $listing->bathrooms === null);
 
         return [
-            'Informasi properti' => filled(trim($listing->title)) && filled(trim($listing->description))
-                && $listing->rental_price > 0 && $roomsValid,
-            'Alamat dan wilayah' => filled(trim($listing->address)) && $listing->village->is_active,
+            'Informasi properti' => filled(trim($listing->title ?? '')) && filled(trim($listing->description ?? ''))
+                && $listing->category !== null && $listing->rental_price > 0 && $roomsValid,
+            'Alamat dan wilayah' => filled(trim($listing->address ?? '')) && $listing->village?->is_active === true,
             'Foto properti' => $photos->isNotEmpty() && $photos->pluck('sort_order')->all() === range(1, $photos->count())
                 && $photos->every(fn ($photo) => $disk->exists($photo->image_path)
                     && in_array($disk->mimeType($photo->image_path), ['image/jpeg', 'image/png', 'image/webp'], true)),
             'Ketersediaan' => ($listing->requested_availability_status ?? $listing->availability_status) !== null,
             'Persetujuan Publikasi' => $listing->publication_consent_at !== null
                 && ! $listing->publication_consent_at->isFuture() && $listing->publication_consent_revoked_at === null,
-            'Persetujuan WhatsApp' => $listing->whatsapp_consent_at !== null
+            'Persetujuan WhatsApp' => $number !== null && $listing->whatsapp_consent_at !== null
                 && ! $listing->whatsapp_consent_at->isFuture() && $listing->whatsapp_consent_revoked_at === null
                 && $listing->whatsapp_consented_number === $number,
         ];

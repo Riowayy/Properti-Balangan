@@ -207,3 +207,12 @@ document.addEventListener('alpine:init', () => {
 document.addEventListener('livewire:navigated', () => {
     document.documentElement.dataset.theme = localStorage.getItem('mary-theme') === '"dark"' ? 'dark' : 'light';
 });
+
+document.addEventListener('property-editor-map', ({ target }) => {
+    import('./property-map.js').catch(() => {
+        const status = target.querySelector('[data-map-status]');
+        if (!status) return;
+        status.textContent = 'Peta tidak dapat dimuat. Koordinat tetap dapat diisi.';
+        status.hidden = false;
+    });
+});

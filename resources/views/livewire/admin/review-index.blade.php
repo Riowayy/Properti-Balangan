@@ -40,11 +40,12 @@
                 <tbody>
                     @foreach ($rows as $row)
                         @php($listing = $history ? $row->property : $row)
+                        @php($title = $listing->title ?? 'Draft tanpa judul')
                         <tr wire:key="a03-row-{{ $row->id }}" class="hover:bg-base-200">
-                            <td><strong>{{ $listing->title }}</strong><small class="admin-muted block">{{ $listing->owner->name }} · {{ $listing->village->district->name }} · {{ $listing->category->name }}</small></td>
+                            <td><strong>{{ $title }}</strong><small class="admin-muted block">{{ implode(' · ', array_filter([$listing->owner?->name, $listing->village?->district->name, $listing->category?->name])) }}</small></td>
                             <td data-label="Status"><x-badge :value="$history ? ($row->decision === 'approved' ? 'Disetujui' : 'Minta revisi') : 'Menunggu'" class="a02-badge a02-badge-neutral" /></td>
                             <td data-label="{{ $dateLabel }}">{{ ($history ? $row->created_at : $row->updated_at)->locale('id')->translatedFormat('d M Y') }}</td>
-                            <td><x-button label="Preview" icon="o-eye" class="btn-ghost" wire:click="preview({{ $row->id }})" :aria-label="'Preview '.$listing->title" /></td>
+                            <td><x-button label="Preview" icon="o-eye" class="btn-ghost" wire:click="preview({{ $row->id }})" :aria-label="'Preview '.$title" /></td>
                         </tr>
                     @endforeach
                 </tbody>
@@ -58,13 +59,15 @@
             @php($listing = $history ? $preview->property : $preview)
             <x-admin.property-thumbnail :property="$listing" large />
             <div class="a03-preview-title">
-                <h2>{{ $listing->title }}</h2>
-                <x-badge :value="$listing->category->name" class="a02-badge a02-badge-neutral" />
+                <h2>{{ $listing->title ?? 'Draft tanpa judul' }}</h2>
+                @if ($listing->category)
+                    <x-badge :value="$listing->category->name" class="a02-badge a02-badge-neutral" />
+                @endif
             </div>
             <p class="a03-price"><x-admin.property-price :property="$listing" /></p>
             <dl class="a03-preview-data">
-                <div><dt>Pemilik</dt><dd>{{ $listing->owner->name }}</dd></div>
-                <div><dt>Lokasi</dt><dd>{{ $listing->village->name }}, {{ $listing->village->district->name }}</dd></div>
+                <div><dt>Pemilik</dt><dd>{{ $listing->owner?->name ?? '—' }}</dd></div>
+                <div><dt>Lokasi</dt><dd>{{ $listing->village ? $listing->village->name.', '.$listing->village->district->name : '—' }}</dd></div>
                 <div><dt>{{ $history ? 'Tanggal keputusan' : 'Tanggal pengajuan' }}</dt><dd>{{ ($history ? $preview->created_at : $listing->updated_at)->locale('id')->translatedFormat('d M Y') }}</dd></div>
                 <div><dt>Status</dt><dd>{{ $history ? ($preview->decision === 'approved' ? 'Disetujui' : 'Minta revisi') : 'Menunggu' }}</dd></div>
             </dl>

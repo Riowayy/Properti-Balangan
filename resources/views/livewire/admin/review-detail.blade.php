@@ -1,8 +1,8 @@
 <div class="a03-page">
     <div class="admin-intro">
         <x-button label="Kembali" icon="o-arrow-left" class="btn-ghost" :link="route($record ? 'admin.reviews.history' : 'admin.reviews.index')" wire:navigate />
-        <h1>{{ $listing->title }}</h1>
-        <p class="admin-muted">{{ $listing->category->name }} · {{ $listing->village->district->name }}</p>
+        <h1>{{ $listing->title ?? 'Draft tanpa judul' }}</h1>
+        <p class="admin-muted">{{ implode(' · ', array_filter([$listing->category?->name, $listing->village?->district->name])) }}</p>
     </div>
     @if ($record)
         <p class="a02-notice">{{ $record->decision === 'approved' ? 'Disetujui' : 'Revisi diminta' }} · {{ $record->created_at->locale('id')->translatedFormat('d M Y') }}. Informasi properti mengikuti data terkini.</p>
@@ -38,7 +38,7 @@
                 <h2>Informasi Properti</h2>
                 <p class="a03-price"><x-admin.property-price :property="$listing" /></p>
                 <dl class="admin-details">
-                    <div><dt>Kategori</dt><dd>{{ $listing->category->name }}</dd></div>
+                    <div><dt>Kategori</dt><dd>{{ $listing->category?->name ?? '—' }}</dd></div>
                     @foreach ($listing->roomCounts() as $room => $count)
                         @if ($count !== null)
                             <div><dt>{{ $room === 'bedrooms' ? 'Kamar tidur' : 'Kamar mandi' }}</dt><dd>{{ $count }}</dd></div>
@@ -47,7 +47,7 @@
                     @if ($listing->payment_terms)<div><dt>Ketentuan pembayaran</dt><dd>{{ $listing->payment_terms }}</dd></div>@endif
                     <div><dt>Deskripsi</dt><dd class="whitespace-pre-line">{{ $listing->description }}</dd></div>
                     <div><dt>Fasilitas</dt><dd>{{ $listing->facilities->pluck('name')->join(', ') ?: 'Belum dicantumkan' }}</dd></div>
-                    <div><dt>Alamat</dt><dd>{{ $listing->address }}<br>{{ $listing->village->name }}, {{ $listing->village->district->name }}</dd></div>
+                    <div><dt>Alamat</dt><dd>{{ $listing->address ?? '—' }}@if ($listing->village)<br>{{ $listing->village->name }}, {{ $listing->village->district->name }}@endif</dd></div>
                     @if ($point = $listing->publicCoordinates())
                         <div><dt>Lokasi berizin</dt><dd>{{ implode(', ', $point) }}</dd></div>
                     @endif
@@ -58,8 +58,8 @@
             <x-card class="admin-panel">
                 <h2>Informasi Pemilik</h2>
                 <dl class="admin-details">
-                    <div><dt>Nama</dt><dd>{{ $listing->owner->name }}</dd></div>
-                    <div><dt>WhatsApp</dt><dd>{{ $listing->owner->whatsapp_number }}</dd></div>
+                    <div><dt>Nama</dt><dd>{{ $listing->owner?->name ?? '—' }}</dd></div>
+                    <div><dt>WhatsApp</dt><dd>{{ $listing->owner?->whatsapp_number ?? '—' }}</dd></div>
                     <div><dt>Ketersediaan yang diajukan</dt><dd><x-admin.property-status :status="$listing->requested_availability_status ?? $listing->availability_status" /></dd></div>
                 </dl>
             </x-card>

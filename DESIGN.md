@@ -171,7 +171,7 @@ Lihat Website berada di kiri bawah. Pengaturan Profil dan Keluar tersedia melalu
 
 Di area lebar, daftar memakai tabel dengan thumbnail utama. Di area sempit, baris tersusun menjadi panel ringkas dengan label kolom dan menu aksi yang tetap dapat dijangkau. Drawer kanan menampilkan detail baca saja, termasuk visibilitas publik sebagai nilai terpisah. Penghapusan memerlukan konfirmasi pada modal.
 
-Tambah dan Edit menunggu A04. Periksa membuka A03 untuk pengajuan pending. [Tabel maryUI](https://mary-ui.com/docs/components/table) · [Drawer maryUI](https://mary-ui.com/docs/components/drawer) · [Pagination Livewire](https://livewire.laravel.com/docs/4.x/pagination)
+Tambah Penawaran dan Edit membuka editor bersama A04. Periksa membuka A03 untuk pengajuan pending. [Tabel maryUI](https://mary-ui.com/docs/components/table) · [Drawer maryUI](https://mary-ui.com/docs/components/drawer) · [Pagination Livewire](https://livewire.laravel.com/docs/4.x/pagination)
 
 ## A03 — Pemeriksaan Penawaran V2.2
 
@@ -182,3 +182,9 @@ Detail memakai dua kolom 60:40 pada desktop dan satu kolom pada ponsel. Galeri m
 ### A03 V2.3 — Konsistensi visual dengan A02
 
 A02 Kelola Penawaran menjadi acuan kartu statistik, filter, tombol, tabel responsif, pagination, dan keadaan kosong. Kartu Menunggu dan Riwayat memakai satu permukaan per kartu dengan border serta latar ikon beraksen cokelat pada halaman aktif. Preview, detail, dan konfirmasi keputusan mengikuti token admin untuk permukaan, teks sekunder, fokus, dan aksen riwayat dalam Light Mode dan Neutral Dark Mode.
+
+## A04 — Modern Property Editor V2.0
+
+Editor Tambah dan Edit mengikuti [referensi V2.0](docs/design/a04-property-editor-v2.0.png) dan layout admin A02/A03. Bilah aksi memuat Batal, Simpan Draft, dan Publikasikan. Lima tab horizontal mempertahankan isian dan berpindah ke bagian pertama yang gagal divalidasi. Pada layar sempit, tab dapat digulir di dalam bilahnya dan panel panduan berpindah ke bawah form. Panduan menampilkan foto utama penawaran bila tersedia.
+
+Kartu ikon kategori dan fasilitas memakai pilihan radio atau checkbox native. Lokasi memakai dropdown wilayah bertingkat dan peta P06 yang dimuat saat tab Lokasi dibuka, dengan isian koordinat sebagai alternatif. Kontrol foto dapat dioperasikan tanpa drag dan posisi pertama menjadi foto utama. Persetujuan informasi properti, WhatsApp, dan koordinat masing-masing memiliki waktu WITA serta sumber.
