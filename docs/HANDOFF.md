@@ -1,5 +1,11 @@
 # Handoff Properti Sewaan Balangan
 
+## Status aplikasi per 21 Desember 2026
+
+A03 V2.3 memakai komponen dan token A02 untuk kartu navigasi, filter, daftar, pagination, dan keadaan kosong. Preview, panel detail, dan modal keputusan memakai palet admin. Alur pemeriksaan V2.2 tetap tersedia melalui antrean dan riwayat. [Baseline visual A03 V2.3](../DESIGN.md#a03-v23--konsistensi-visual-dengan-a02)
+
+Playwright CLI membandingkan A02 dan A03 pada port 8000 di 1440 dan 390 px dalam Light Mode serta Neutral Dark Mode dengan fixture MariaDB uji. Regresi meliputi navigasi keyboard, filter, pagination, hasil kosong, galeri, validasi keputusan, persetujuan, revisi, dan riwayat baca saja. Foto preview tetap dimuat saat dibuka, dan navigasi ke riwayat memakai satu request per perpindahan. Latensi tidak diukur ulang.
+
 ## Status aplikasi per 9 Desember 2026
 
 Commit aplikasi terbaru adalah `70023e1` (`fix(admin): enable A02 sidebar navigation`). Admin masuk ke Dashboard A01 (`/admin/dashboard`) dan dapat membuka Kelola Penawaran A02 (`/admin/properti`) melalui sidebar bersama V2.3. Kedua tautan memakai `wire:navigate` dan menandai halaman aktif berdasarkan named route. Pilihan sidebar ringkas bertahan dan drawer seluler menutup saat berpindah halaman. Grafik A01 diinisialisasi ketika dashboard dibuka dari A02 dan dilepas saat meninggalkannya.

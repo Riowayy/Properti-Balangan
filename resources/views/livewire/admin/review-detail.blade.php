@@ -24,7 +24,7 @@
                         @if ($listing->images->count() > 1)
                             <div class="a03-photo-controls" aria-label="Pilih foto">
                                 @foreach ($listing->images as $image)
-                                    <x-button :label="(string) $loop->iteration" :aria-label="'Foto '.$loop->iteration" class="btn-outline"
+                                    <x-button :label="(string) $loop->iteration" :aria-label="'Foto '.$loop->iteration" class="btn-ghost a02-tab"
                                         x-bind:aria-pressed="photo === {{ $loop->index }}" @click="photo = {{ $loop->index }}" />
                                 @endforeach
                             </div>
@@ -85,7 +85,7 @@
                     @endforeach
                 </ul>
             </x-card>
-            <x-card class="admin-panel">
+            <x-card class="admin-panel a03-timeline">
                 <h2>Riwayat Pengajuan</h2>
                 @forelse ($reviews as $entry)
                     <x-timeline-item :title="$entry->decision === 'approved' ? 'Disetujui' : 'Revisi diminta'"
@@ -103,7 +103,7 @@
     @endif
     @if ($editable)
         <div class="a03-action-bar">
-            <x-button label="Minta Revisi" class="btn-outline" wire:click="confirm(true)" />
+            <x-button label="Minta Revisi" class="btn-ghost" wire:click="confirm(true)" />
             <x-button label="Setujui Penawaran" class="a02-primary" wire:click="confirm(false)" />
         </div>
     @endif
@@ -115,7 +115,7 @@
                 @error('decision') <p class="a02-notice" role="alert">{{ $message }}</p> @enderror
             </form>
             <x-slot:actions>
-                <x-button label="Batal" class="btn-outline" @click="$wire.confirmation = false" />
+                <x-button label="Batal" class="btn-ghost" @click="$wire.confirmation = false" />
                 <x-button :label="$revision ? 'Kirim Revisi' : 'Ya, Setujui'" class="a02-primary" type="submit" form="review-decision" spinner="decide" />
             </x-slot:actions>
         </x-modal>

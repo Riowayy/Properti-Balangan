@@ -178,3 +178,7 @@ Tambah dan Edit menunggu A04. Periksa membuka A03 untuk pengajuan pending. [Tabe
 A03 memakai layout admin V2.3 dan [referensi antrean serta preview](docs/design/a03-pemeriksaan-v2.2.png). Kartu Menunggu dan Riwayat membuka daftar masing-masing dengan jumlah aktual. Pencarian mencocokkan judul dan pemilik, disertai filter kategori, pilihan urutan, dan pagination. Antrean memakai waktu pembaruan pengajuan dari terlama, sedangkan riwayat memakai waktu keputusan dari terbaru. Foto utama preview dimuat setelah modal dibuka. [Modal maryUI](https://mary-ui.com/docs/components/modal)
 
 Detail memakai dua kolom 60:40 pada desktop dan satu kolom pada ponsel. Galeri memuat foto aktif melalui rute privat. Panel kanan menampilkan pemilik, persetujuan yang tercatat, kelengkapan, dan riwayat. Aksi persetujuan dan revisi mengonfirmasi keputusan melalui modal. Riwayat menunjukkan keputusan tersimpan dan data properti terkini karena skema belum menyimpan salinan data per pengajuan.
+
+### A03 V2.3 — Konsistensi visual dengan A02
+
+A02 Kelola Penawaran menjadi acuan kartu statistik, filter, tombol, tabel responsif, pagination, dan keadaan kosong. Kartu Menunggu dan Riwayat memakai satu permukaan per kartu dengan border serta latar ikon beraksen cokelat pada halaman aktif. Preview, detail, dan konfirmasi keputusan mengikuti token admin untuk permukaan, teks sekunder, fokus, dan aksen riwayat dalam Light Mode dan Neutral Dark Mode.
