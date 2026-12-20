@@ -37,9 +37,9 @@ class AdminDashboardTest extends TestCase
             ->assertSee('admin-dashboard-');
         $this->get('/')->assertOk()->assertDontSee('admin-dashboard-');
 
-        Livewire::test(Dashboard::class)
-            ->assertSet('statistics', fn ($values) => array_values($values) === array_fill(0, 6, 0))
-            ->assertSet('charts.districts.data.datasets.0.data', array_fill(0, 8, 0));
+        $dashboard = Livewire::test(Dashboard::class);
+        $this->assertSame(array_fill(0, 6, 0), array_values($dashboard->viewData('statistics')));
+        $this->assertSame(array_fill(0, 8, 0), data_get($dashboard->viewData('charts'), 'districts.data.datasets.0.data'));
     }
 
     public function test_aggregates_and_inspection_use_real_status_and_visibility(): void
@@ -82,12 +82,16 @@ class AdminDashboardTest extends TestCase
 
         $this->actingAs($admin)->get(route('admin.dashboard'))->assertOk()
             ->assertSeeInOrder(['Pengajuan baru', 'Pengajuan lama']);
-        Livewire::test(Dashboard::class)
-            ->assertSet('statistics', fn ($values) => array_values($values) === [7, 2, 1, 1, 1, 1])
-            ->assertSet('charts.status.data.datasets.0.data', [3, 2, 1, 1])
-            ->assertSet('charts.trend.data.datasets.0.data', [0, 0, 0, 0, 0, 6])
-            ->assertSet('charts.categories.data.datasets.0.data', [7, 0, 0, 0])
-            ->assertSet('charts.districts.data.datasets.0.data', [7, 0, 0, 0, 0, 0, 0, 0])
+        $dashboard = Livewire::test(Dashboard::class);
+        $this->assertSame([7, 2, 1, 1, 1, 1], array_values($dashboard->viewData('statistics')));
+        $charts = $dashboard->viewData('charts');
+        $this->assertSame([3, 2, 1, 1], data_get($charts, 'status.data.datasets.0.data'));
+        $this->assertSame([0, 0, 0, 0, 0, 6], data_get($charts, 'trend.data.datasets.0.data'));
+        $this->assertSame([7, 0, 0, 0], data_get($charts, 'categories.data.datasets.0.data'));
+        $this->assertSame([7, 0, 0, 0, 0, 0, 0, 0], data_get($charts, 'districts.data.datasets.0.data'));
+        $this->assertArrayNotHasKey('charts', $dashboard->getData());
+        $this->assertArrayNotHasKey('statistics', $dashboard->getData());
+        $dashboard
             ->call('inspect', $pending->id)
             ->assertReturned(['title' => $pending->title, 'owner' => $owner->name, 'address' => $pending->address, 'description' => $pending->description])
             ->call('inspect', $visible->id)->assertForbidden();

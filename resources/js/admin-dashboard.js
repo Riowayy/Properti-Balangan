@@ -19,7 +19,6 @@ const dashboardStyle = {
         const plot = chart.canvas.closest('[data-chart]').dataset.chart;
 
         if (plot === 'status') {
-            dataset.backgroundColor = ['live', 'waiting', 'revision', 'draft'].map(name => color(chart, name));
             dataset.borderColor = () => color(chart, 'surface');
             return;
         }
@@ -82,28 +81,29 @@ const dashboardStyle = {
     },
 };
 
-// Keep Chart.js configuration mutations out of maryUI's entangled Livewire state.
-window.Chart = class extends Chart {
-    constructor(canvas, settings) {
-        const config = JSON.parse(JSON.stringify(settings));
-        config.plugins = [dashboardStyle];
-        super(canvas, config);
-    }
-};
-
 function registerAdminCharts() {
-    Alpine.data('adminChart', () => {
+    Alpine.data('adminCharts', () => {
+        const charts = [];
         let observer;
-        let canvas;
         return {
             init() {
-                canvas = this.$el.querySelector('canvas');
-                observer = new MutationObserver(() => Chart.getChart(canvas)?.update('none'));
-                observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+                const root = document.documentElement;
+                let theme = root.dataset.theme;
+                for (const canvas of this.$el.querySelectorAll('canvas[data-chart-config]')) {
+                    const config = JSON.parse(canvas.dataset.chartConfig);
+                    config.plugins = [dashboardStyle];
+                    charts.push(new Chart(canvas, config));
+                }
+                observer = new MutationObserver(() => {
+                    if (theme === root.dataset.theme) return;
+                    theme = root.dataset.theme;
+                    charts.forEach(chart => chart.update('none'));
+                });
+                observer.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
             },
             destroy() {
-                observer.disconnect();
-                Chart.getChart(canvas)?.destroy();
+                observer?.disconnect();
+                charts.forEach(chart => chart.destroy());
             },
         };
     });

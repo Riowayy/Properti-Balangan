@@ -13,7 +13,7 @@
         @endforeach
     </section>
 
-    <section class="admin-charts" aria-label="Grafik penawaran">
+    <section class="admin-charts" aria-label="Grafik penawaran" wire:ignore x-data="adminCharts">
         <div class="admin-chart-row admin-chart-row-first">
             <x-admin.chart-panel name="trend" :chart="$charts['trend']"
                 title="Tren Penawaran Baru" subtitle="Jumlah penawaran dibuat per bulan · 6 bulan terakhir" />

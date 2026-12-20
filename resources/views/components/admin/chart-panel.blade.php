@@ -10,9 +10,10 @@
     <h2>{{ $title }}</h2>
     <p class="admin-muted">{{ $subtitle }}</p>
     <div @class(['admin-status-layout' => $name === 'status'])>
-        <div class="admin-plot admin-plot-{{ $name }}" wire:ignore x-data="adminChart"
-            data-chart="{{ $name }}" aria-hidden="true">
-            <x-chart :id="$name" wire:model="charts.{{ $name }}" class="h-full" />
+        <div class="admin-plot admin-plot-{{ $name }}" data-chart="{{ $name }}" aria-hidden="true">
+            <div class="relative h-full">
+                <canvas data-chart-config="{{ Js::encode($chart) }}"></canvas>
+            </div>
             @if ($name === 'status')
                 <div @class(['admin-chart-center', 'admin-chart-empty-ring' => $total === 0])>
                     <strong>{{ number_format($total, 0, ',', '.') }}</strong>

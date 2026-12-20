@@ -50,58 +50,56 @@
             <p class="a02-notice" role="status">{{ $notice }}</p>
         @endif
 
-        @php
-            $headers = [
-                ['key' => 'title', 'label' => 'Properti'],
-                ['key' => 'category.name', 'label' => 'Kategori'],
-                ['key' => 'village.name', 'label' => 'Lokasi'],
-                ['key' => 'owner.name', 'label' => 'Pemilik'],
-                ['key' => 'rental_price', 'label' => 'Harga Sewa'],
-                ['key' => 'publication_status', 'label' => 'Publikasi'],
-                ['key' => 'availability_status', 'label' => 'Ketersediaan'],
-                ['key' => 'actions', 'label' => 'Aksi'],
-            ];
-        @endphp
         @if ($properties->isEmpty())
             <p class="admin-empty">Tidak ada penawaran pada daftar ini.</p>
         @else
-            <x-table :$headers :rows="$properties" container-class="overflow-visible" class="a02-table" role="table">
-                @scope('cell_title', $property)
-                    <div class="a02-property">
-                        <x-admin.property-thumbnail :$property />
-                        <strong>{{ $property->title }}</strong>
-                    </div>
-                @endscope
-                @scope('cell_village.name', $property)
-                    <span>{{ $property->village->name }}</span>
-                    <small class="admin-muted block">{{ $property->village->district->name }}</small>
-                @endscope
-                @scope('cell_rental_price', $property)
-                    <x-admin.property-price :$property />
-                @endscope
-                @scope('cell_publication_status', $property)
-                    <x-admin.property-status :status="$property->publication_status" />
-                @endscope
-                @scope('cell_availability_status', $property)
-                    <x-admin.property-status :status="$property->availability_status" />
-                @endscope
-                @scope('cell_actions', $property)
-                    <div x-data @keydown.escape.stop="$el.querySelector('details[open] summary')?.click()">
-                        <x-dropdown right top no-x-anchor>
-                            <x-slot:trigger class="btn btn-ghost btn-square" aria-label="Aksi {{ $property->title }}">
-                                <x-icon name="o-ellipsis-horizontal" class="size-5" />
-                            </x-slot:trigger>
-                            <li><x-button class="btn-ghost" label="Lihat Detail" icon="o-eye" wire:click="inspect({{ $property->id }})" /></li>
-                            <li><x-button class="btn-ghost" label="Edit" icon="o-pencil-square" disabled /></li>
-                            @if ($property->publication_status === \App\Enums\PublicationStatus::Pending)
-                                <li><x-button class="btn-ghost" label="Periksa" icon="o-clipboard-document-check" disabled /></li>
-                            @endif
-                            <li><x-button class="btn-ghost a02-danger-text" label="Hapus Penawaran" icon="o-trash"
-                                wire:click="requestDelete({{ $property->id }})" /></li>
-                        </x-dropdown>
-                    </div>
-                @endscope
-            </x-table>
+            <table class="table a02-table" role="table" x-data
+                @keydown.escape="if ($event.target.closest('details[open]')) {
+                    $event.stopPropagation(); $event.target.closest('details').querySelector('summary').click();
+                }">
+                <thead class="text-base-content">
+                    <tr>
+                        @foreach (['Properti', 'Kategori', 'Lokasi', 'Pemilik', 'Harga Sewa', 'Publikasi', 'Ketersediaan', 'Aksi'] as $label)
+                            <th scope="col">{{ $label }}</th>
+                        @endforeach
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($properties as $property)
+                        <tr wire:key="admin-property-{{ $property->id }}" class="hover:bg-base-200">
+                            <td>
+                                <div class="a02-property">
+                                    <x-admin.property-thumbnail :$property />
+                                    <strong>{{ $property->title }}</strong>
+                                </div>
+                            </td>
+                            <td>{{ $property->category->name }}</td>
+                            <td>
+                                <span>{{ $property->village->name }}</span>
+                                <small class="admin-muted block">{{ $property->village->district->name }}</small>
+                            </td>
+                            <td>{{ $property->owner->name }}</td>
+                            <td><x-admin.property-price :$property /></td>
+                            <td><x-admin.property-status :status="$property->publication_status" /></td>
+                            <td><x-admin.property-status :status="$property->availability_status" /></td>
+                            <td>
+                                <x-dropdown right top no-x-anchor>
+                                    <x-slot:trigger class="btn btn-ghost btn-square" aria-label="Aksi {{ $property->title }}">
+                                        <x-icon name="o-ellipsis-horizontal" class="size-5" />
+                                    </x-slot:trigger>
+                                    <li><x-button class="btn-ghost" label="Lihat Detail" icon="o-eye" wire:click="inspect({{ $property->id }})" /></li>
+                                    <li><x-button class="btn-ghost" label="Edit" icon="o-pencil-square" disabled /></li>
+                                    @if ($property->publication_status === \App\Enums\PublicationStatus::Pending)
+                                        <li><x-button class="btn-ghost" label="Periksa" icon="o-clipboard-document-check" disabled /></li>
+                                    @endif
+                                    <li><x-button class="btn-ghost a02-danger-text" label="Hapus Penawaran" icon="o-trash"
+                                        wire:click="requestDelete({{ $property->id }})" /></li>
+                                </x-dropdown>
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
         @endif
         {{ $properties->links(data: ['scrollTo' => '#a02-results']) }}
     </x-card>

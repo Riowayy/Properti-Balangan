@@ -7,6 +7,7 @@ use App\Enums\PublicationStatus;
 use App\Models\District;
 use App\Models\Property;
 use App\Models\PropertyCategory;
+use App\Queries\AdminPropertyTotals;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
@@ -146,9 +147,10 @@ class PropertyIndex extends Component
 
     public function render(): View
     {
-        $counts = Property::query()->selectRaw('publication_status, COUNT(*) AS total')
-            ->groupBy('publication_status')->pluck('total', 'publication_status');
-        $counts['all'] = $counts->sum();
+        $totals = AdminPropertyTotals::get();
+        $counts = ['all' => $totals['total']] + $totals['statuses'];
+        $unfiltered = $this->applied['search'] === '' && ! $this->applied['category']
+            && ! $this->applied['district'] && ! $this->applied['availability'];
         $detail = $this->detailOpen ? Property::with(['category', 'owner', 'village.district', 'primaryImage', 'facilities'])->find($this->detailId) : null;
         $deletion = $this->deleteOpen ? Property::find($this->deleteId) : null;
         if ($detail) {
@@ -160,15 +162,15 @@ class PropertyIndex extends Component
 
         return view('livewire.admin.property-index', [
             'stats' => [
-                'Total Penawaran' => $counts['all'],
-                'Sedang Tayang' => Property::visibleToPublic()->count(),
-                'Tersewa' => Property::where('availability_status', AvailabilityStatus::Rented)->count(),
+                'Total Penawaran' => $totals['total'],
+                'Sedang Tayang' => $totals['visible'],
+                'Tersewa' => $totals['rented'],
             ],
             'statuses' => self::STATUSES,
             'counts' => $counts,
             'categories' => PropertyCategory::orderBy('name')->get(['id', 'name']),
             'districts' => District::orderBy('name')->get(['id', 'name']),
-            'properties' => $this->listQuery()->paginate(10),
+            'properties' => $this->listQuery()->paginate(10, total: $unfiltered ? ($counts[$this->status] ?? 0) : null),
             'detail' => $detail,
             'detailVisible' => $detail && Property::visibleToPublic()->whereKey($detail->id)->exists(),
             'deletion' => $deletion,
@@ -177,7 +179,10 @@ class PropertyIndex extends Component
 
     private function listQuery(): Builder
     {
-        $query = Property::query()->with(['category', 'owner', 'village.district', 'primaryImage']);
+        $query = Property::query()
+            ->select(['id', 'title', 'property_category_id', 'property_owner_id', 'village_id',
+                'rental_price', 'rental_period', 'publication_status', 'availability_status'])
+            ->with(['category:id,name', 'owner:id,name', 'village:id,name,district_id', 'village.district:id,name', 'primaryImage:id,property_id']);
         if ($this->status !== 'all') {
             $query->where('publication_status', PublicationStatus::from($this->status));
         }
