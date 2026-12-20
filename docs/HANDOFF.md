@@ -1,22 +1,30 @@
 # Handoff Properti Sewaan Balangan
 
-## M5.8.4 — A04 Modern Property Editor V2.0
+## Status aplikasi per 21 Desember 2026
+
+Commit aplikasi terakhir adalah `a819781` (`feat(admin): add shared A04 property editor`). Saat diperiksa, `main` di remote `origin` berada di `d69f96d` (alur review A03). Dua commit lokal di atasnya adalah `e728324` (penyelarasan visual A03 dengan A02) dan `a819781` (editor A04).
+
+### M5.8.4 — A04 Modern Property Editor V2.0
 
 Tambah Penawaran dan Edit di A02 membuka satu editor lima tab. Foto diunggah ke penyimpanan privat, dikompresi, dan dapat diurutkan. Draft parsial disimpan tanpa mengisi data fiktif. Publikasi langsung mencatat persetujuan aktual dan keputusan `admin_direct`. Riwayat A03 tetap dapat dibuka jika penawaran terbit kemudian disimpan sebagai draft parsial. [Desain A04](../DESIGN.md#a04--modern-property-editor-v20) · [Implementasi](IMPLEMENTATION_PLAN.md#a04-modern-property-editor-m584)
 
-Migrasi draft berhasil di `properti_balangan_test`. Pada `properti_balangan`, akun aplikasi lokal ditolak saat menjalankan `ALTER TABLE` (MariaDB 1142). Penerapan lokal memerlukan akun migrasi berhak DDL sesuai prosedur M5.4.3.
+Migrasi `2026_12_21_000001_allow_incomplete_property_drafts` berstatus **Ran** pada batch 4 di `properti_balangan`. Delapan kolom penawaran menerima `NULL` agar draft parsial dapat disimpan. Constraint `properties_non_draft_fields_check` mewajibkan pemilik, kategori, desa, judul, deskripsi, alamat, harga, dan periode pada semua status selain draft. Sebelum migrasi, database berisi satu akun, data master, dan nol penawaran. Jumlah baris dan checksum 17 tabel data serta definisi 13 foreign key cocok sebelum dan sesudah migrasi.
+
+Backup SQL pra-migrasi dibuat dan diperiksa di `%LOCALAPPDATA%/Properti_Balangan/DatabaseBackups` di luar repo. Akun migrasi M5.4.3 dikunci kembali dan koneksi baru ditolak dengan MariaDB 4151. Akun aplikasi tetap memiliki `SELECT`, `INSERT`, `UPDATE`, dan `DELETE` pada database pengembangan.
+
+Verifikasi setelah migrasi memakai Playwright CLI pada port 8000. Database pengembangan melayani navigasi admin A01–A04, perpindahan tab A04 pada 390 px, validasi publikasi, dan pengalihan tamu ke login. P01/P02/P04/P05/P06 merespons 200 dan P03 untuk ID yang tidak ada merespons 404. Database uji terisolasi melayani simpan draft parsial, buka kembali lewat Edit, dan penolakan akses publik ke draft (404). Fixture uji dan sesi browser dibersihkan. PHPUnit kembali lulus 48 tes dan 1.066 asersi.
 
 Playwright CLI di port 8000 memeriksa 1440 dan 390 px pada Light Mode serta Neutral Dark. Alur browser mencakup draft, edit A02, validasi tab, pemilik, koordinat, foto, publikasi, riwayat A03, visibilitas publik, dan pembatasan akses. Peta A04 baru dimuat saat tab Lokasi dibuka. P06 tetap memuat batas wilayah lokal, dengan tile OSM diintersepsi selama tes. Keempat siklus A01/A02/A03 memakai satu request navigasi per tujuan dengan median 285/320/289 ms pada fixture A04. Sampel memakai data yang berbeda dari audit sebelumnya.
 
 PHPUnit lulus 48 tes dengan 1.066 asersi. Pint, lint PHP/JavaScript, kompilasi Blade, dan build Vite lulus. Fixture browser dan server sementara telah dibersihkan.
 
-## Status aplikasi per 21 Desember 2026
+### M5.8.3 — Pemeriksaan Penawaran A03 V2.3
 
 A03 V2.3 memakai komponen dan token A02 untuk kartu navigasi, filter, daftar, pagination, dan keadaan kosong. Preview, panel detail, dan modal keputusan memakai palet admin. Alur pemeriksaan V2.2 tetap tersedia melalui antrean dan riwayat. [Baseline visual A03 V2.3](../DESIGN.md#a03-v23--konsistensi-visual-dengan-a02)
 
 Playwright CLI membandingkan A02 dan A03 pada port 8000 di 1440 dan 390 px dalam Light Mode serta Neutral Dark Mode dengan fixture MariaDB uji. Regresi meliputi navigasi keyboard, filter, pagination, hasil kosong, galeri, validasi keputusan, persetujuan, revisi, dan riwayat baca saja. Foto preview tetap dimuat saat dibuka, dan navigasi ke riwayat memakai satu request per perpindahan. Latensi tidak diukur ulang.
 
-## Status aplikasi per 9 Desember 2026
+## Riwayat per 9 Desember 2026
 
 Commit aplikasi terbaru adalah `70023e1` (`fix(admin): enable A02 sidebar navigation`). Admin masuk ke Dashboard A01 (`/admin/dashboard`) dan dapat membuka Kelola Penawaran A02 (`/admin/properti`) melalui sidebar bersama V2.3. Kedua tautan memakai `wire:navigate` dan menandai halaman aktif berdasarkan named route. Pilihan sidebar ringkas bertahan dan drawer seluler menutup saat berpindah halaman. Grafik A01 diinisialisasi ketika dashboard dibuka dari A02 dan dilepas saat meninggalkannya.
 
@@ -102,7 +110,7 @@ P03/P06 memakai Leaflet dengan OSM dan MapTiler Satellite. Preview P03 memerluka
 - Lifecycle peta ada di `resources/js/property-map.js`: inisialisasi melalui `livewire:navigated`, pelepasan map/listener/observer melalui `livewire:navigating`, dan pengabaian hasil async dari halaman lama. Pertahankan mekanisme ini saat menambah alur navigasi.
 - Choices publik memakai `NavigationChoices`, `NavigationChoicesOffline`, dan trait `CleansChoicesNavigation`. Renderer turunan mengubah listener cleanup maryUI menjadi sekali jalan. Periksa kembali kompatibilitas template serta `PublicNavigationTest` saat upgrade maryUI.
 - Setelah perbaikan retensi Choices, node stabil sekitar 7.380 dan listener 452 pada enam putaran. Heap masih meningkat dari sekitar 6,19 menjadi 7,17 MB pada sampel pendek. Batas heap sesi produksi panjang dan P03 berdata produksi belum dipastikan. [Rincian retensi](AUDIT_PUBLIC.md)
-- Pekerjaan privat yang masih terbuka mencakup pengelolaan akun, pencabutan serentak sesi saat penonaktifan, pengajuan, review, dan pembaruan penawaran. Gunakan `auth:web`, Gate, dan Policies. Form A04/O02 harus memvalidasi spesifikasi kamar setelah kategori dipilih serta mengosongkan kedua field untuk Tanah. Tawarkan desa/kelurahan aktif dan pertahankan referensi historis Wonorejo. [Roadmap](IMPLEMENTATION_PLAN.md) · [Kebutuhan input](TRD.md#query-dan-ui)
+- Pekerjaan privat yang masih terbuka mencakup pengelolaan akun, pencabutan serentak sesi saat penonaktifan, serta pengajuan dan pembaruan penawaran dari sisi pemilik. Gunakan `auth:web`, Gate, dan Policies. Form O02 harus memvalidasi spesifikasi kamar setelah kategori dipilih serta mengosongkan kedua field untuk Tanah. Tawarkan desa/kelurahan aktif dan pertahankan referensi historis Wonorejo. [Roadmap](IMPLEMENTATION_PLAN.md) · [Kebutuhan input](TRD.md#query-dan-ui)
 - Catat hasil Black Box penelitian dari eksekusi aktual setelah alur terkait tersedia. Regresi teknis di atas mendukung pengujian tersebut. [Rencana tes](TEST_PLAN.md)
 - P04 Tentang Kami tersedia pada `/tentang-kami`; halaman memakai aset lokal Tugu Paringin dan tautan filter kategori/wilayah. [Baseline P04](../DESIGN.md#p04--tentang-kami).
 - P05 Panduan tersedia pada `/panduan`. Kontak admin memakai `ADMIN_WHATSAPP_NUMBER` di `.env` dalam format digit internasional tanpa tanda `+`. Jika nomor kosong atau tidak valid, CTA WhatsApp tidak tampil. Admin dan pemilik dapat membuka `/login` secara langsung. [Baseline P05](../DESIGN.md#p05--panduan)
