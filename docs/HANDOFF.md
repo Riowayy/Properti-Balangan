@@ -1,8 +1,14 @@
 # Handoff Properti Sewaan Balangan
 
+## Status aplikasi per 9 Desember 2026
+
+Commit aplikasi terbaru adalah `70023e1` (`fix(admin): enable A02 sidebar navigation`). Admin masuk ke Dashboard A01 (`/admin/dashboard`) dan dapat membuka Kelola Penawaran A02 (`/admin/properti`) melalui sidebar bersama V2.3. Kedua tautan memakai `wire:navigate` dan menandai halaman aktif berdasarkan named route. Pilihan sidebar ringkas bertahan dan drawer seluler menutup saat berpindah halaman. Grafik A01 diinisialisasi ketika dashboard dibuka dari A02 dan dilepas saat meninggalkannya.
+
+Regresi navigasi lulus di Playwright pada 1440 dan 390 px dalam kedua tema. PHPUnit terfokus lulus 6 tes dan 105 asersi. Pint, lint JavaScript, dan build Vite lulus. Regresi penuh A02 sebelumnya lulus 41 tes dan 864 asersi. Tambah dan Edit menunggu A04, sedangkan Periksa menunggu A03.
+
 ## Status per 6 Desember 2026
 
-Commit aplikasi terakhir yang tercatat di `main` adalah `3ae362a` (`perf(public): navigate without rebuilding the page runtime`, M5.7.10). Halaman publik yang tersedia mencakup Beranda (`/`), Katalog (`/katalog`), Detail Properti (`/katalog/{id}`), Tentang Kami (`/tentang-kami`), Panduan (`/panduan`), dan Wilayah (`/wilayah`). P01 mengambil maksimal enam penawaran terbaru dari `visibleToPublic()`, menyediakan filter kartu, dan membuka P03. Form pencarian meneruskan kata kunci, kategori, kecamatan, dan periode ke P02. P01/P02/P03/P06, foto, dan kontak memakai aturan visibilitas bersama. Fixture demo hanya publik pada `APP_ENV=local`. [Baseline P01–P06](../DESIGN.md)
+Baseline publik M5.7.10 tercatat pada commit `3ae362a` (`perf(public): navigate without rebuilding the page runtime`). Halaman publik yang tersedia mencakup Beranda (`/`), Katalog (`/katalog`), Detail Properti (`/katalog/{id}`), Tentang Kami (`/tentang-kami`), Panduan (`/panduan`), dan Wilayah (`/wilayah`). P01 mengambil maksimal enam penawaran terbaru dari `visibleToPublic()`, menyediakan filter kartu, dan membuka P03. Form pencarian meneruskan kata kunci, kategori, kecamatan, dan periode ke P02. P01/P02/P03/P06, foto, dan kontak memakai aturan visibilitas bersama. Fixture demo hanya publik pada `APP_ENV=local`. [Baseline P01–P06](../DESIGN.md)
 
 Quality gate lokal terakhir **PASS** dengan 35 tes PHPUnit/759 asersi. Navigasi internal publik memakai `wire:navigate`. Median klik sampai kontrol siap pada pembanding lokal setara turun dari 332 menjadi 169 ms, sekitar 49,1%. Detail metode, hasil, dan batas pengukuran tercatat di [audit publik](AUDIT_PUBLIC.md).
 
