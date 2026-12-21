@@ -1,5 +1,9 @@
 # Handoff Properti Sewaan Balangan
 
+## Baseline terkunci Admin Workspace V1.0
+
+Tag lokal `admin-workspace-v1.0` menandai baseline ini. Audit `8bb893b` dan commit dropdown Kecamatan `23e00a2` menjadi dasar Admin Workspace V1.0. Rincian verifikasi dan pembersihan ada di [audit akhir](AUDIT_ADMIN_FINAL.md#penguncian-admin-workspace-v10).
+
 ## M5.8.8 — Audit akhir admin dan autentikasi
 
 [Audit akhir](AUDIT_ADMIN_FINAL.md) mencatat perbandingan lokal dengan `d178986`, pemisahan aset Vite, penggunaan ulang komponen Blade, pemeriksaan izin dan foto, serta optimasi query. CSS dan JS turun 70.714 byte per halaman admin yang diukur dan 74.763 byte di S01. Daftar pemilik memakai 4 query dari sebelumnya 7. P01 dan detail A05 masing-masing mencatat satu request tambahan. Skema dan aturan bisnis tetap.

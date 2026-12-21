@@ -74,3 +74,11 @@ Pemeriksaan daftar mencakup relasi yang diakses dalam loop Blade, kolom kunci da
 - Hapus dua berkas di root, `e.src` dan `[e.outerHTML.slice(0`, yang hanya berisi pesan kesalahan Playwright. Hapus `public/fonts-manifest.dev.json` dari Git dan abaikan hasil generasi ulang Vite tersebut di `.gitignore`.
 - Bersihkan 43 PNG sementara, 137 snapshot YAML, 60 log konsol dan 7 keluaran JSON navigasi di `.playwright-cli`. Tidak ditemukan trace. Pertahankan skrip tes yang sudah ada, dua berkas HTML, fixture permanen, konfigurasi, executable, skill dan aset aktif.
 - Tutup dua sesi browser dan server uji. Hapus akun, penawaran dan WebP uji, skrip instrumentasi sementara, sesi uji, cache hasil PHPUnit, kompilasi Blade dan tiga sisa unggahan Livewire di disk tes. Log aplikasi bersama dan sesi pengguna tetap utuh.
+
+## Penguncian Admin Workspace V1.0
+
+Tag lokal `admin-workspace-v1.0` menetapkan baseline terkunci yang mencakup audit `8bb893b` dan commit dropdown Kecamatan `23e00a2`. Playwright CLI port 8000 memverifikasi posisi panel di bawah pemicu, pencarian, Enter, penerapan filter, Reset dan Escape di 1536 × 780 dan 390 × 720 pada Light Mode serta Neutral Dark.
+
+PHPUnit penuh lulus 56 tes dan 1.278 asersi pada MariaDB uji. Pint, lint 152 file PHP termasuk Blade, lint enam file JavaScript, dan build Vite lulus.
+
+Pembersihan lanjutan menghapus empat skrip pengukuran lokal (`navigation-bench.js`, `navigation-control.js`, `navigation-memory.js` dan `navigation-reload.js`), dua salinan HTML P03 dari data demo, serta artefak sesi verifikasi. Tujuh skrip pemeriksaan navigasi, peta dan halaman publik dipertahankan. `git check-ignore` mengonfirmasi perlindungan yang sudah ada untuk direktori CLI, cache, sesi autentikasi, laporan dan hasil Playwright, serta cache PHPUnit.
