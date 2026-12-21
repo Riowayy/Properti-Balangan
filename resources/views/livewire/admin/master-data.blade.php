@@ -10,10 +10,8 @@
         <p class="admin-muted">Kelola pilihan yang digunakan pada penawaran dan filter katalog.</p>
     </div>
 
-    <section class="admin-stat-grid a06-stats" aria-label="Statistik master data">
-        <x-stat title="Total Kategori" :value="number_format($stats[0], 0, ',', '.')" icon="o-rectangle-stack" class="admin-stat" />
-        <x-stat title="Total Fasilitas" :value="number_format($stats[1], 0, ',', '.')" icon="o-list-bullet" class="admin-stat" />
-    </section>
+    <x-admin.statistics :$stats class="a06-stats" aria-label="Statistik master data"
+        :icons="['o-rectangle-stack', 'o-list-bullet']" />
 
     <div class="a06-tools">
         <div class="a04-tabs a06-tabs" role="tablist" aria-label="Jenis master data" x-data

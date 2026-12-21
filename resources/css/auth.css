@@ -31,7 +31,6 @@
 }
 
 .auth-page .input svg { color: var(--auth-muted); opacity: 1; }
-.auth-page .input::placeholder,
 .auth-page .input input::placeholder { color: var(--auth-muted); opacity: 1; }
 .auth-page .fieldset-legend { font-size: .9375rem; }
 .auth-theme { position: relative; }

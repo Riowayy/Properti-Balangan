@@ -16,14 +16,8 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{{ $title }} | Properti Balangan</title>
-        <script>
-            const homeTheme = localStorage.getItem('mary-theme') === '"dark"' ? 'dark' : 'light';
-            localStorage.setItem('mary-theme', JSON.stringify(homeTheme));
-            localStorage.setItem('mary-class', JSON.stringify(homeTheme));
-            document.documentElement.dataset.theme = homeTheme;
-        </script>
-        @fonts('plus-jakarta-sans')
-        @vite('resources/js/app.js')
+        <x-theme-init />
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
         {{ $head ?? '' }}
         @livewireStyles
     </head>

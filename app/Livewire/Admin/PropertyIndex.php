@@ -187,9 +187,7 @@ class PropertyIndex extends Component
             $query->where('publication_status', PublicationStatus::from($this->status));
         }
         if ($this->applied['search'] !== '') {
-            $keyword = '%'.addcslashes($this->applied['search'], '\\%_').'%';
-            $query->where(fn (Builder $search) => $search->where('title', 'like', $keyword)
-                ->orWhereHas('owner', fn (Builder $owner) => $owner->where('name', 'like', $keyword)));
+            $query->matchingTitleOrOwner($this->applied['search']);
         }
         if ($this->applied['category']) {
             $query->where('property_category_id', $this->applied['category']);

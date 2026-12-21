@@ -1,11 +1,5 @@
 @import 'tailwindcss' source(none);
 @import './theme.css';
-@import './auth.css';
-@import './home.css';
-@import './catalog.css';
-@import './about.css';
-@import './guide.css';
-@import './region.css';
 
 @plugin 'daisyui';
 
@@ -17,6 +11,6 @@
 @source '../../vendor/robsontenorio/mary/src/View/Components/**/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }

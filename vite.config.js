@@ -9,15 +9,13 @@ export default defineConfig({
             input: [
                 'resources/js/app.js',
                 'resources/js/property-map.js',
-                'resources/css/admin.css',
+                'resources/css/app.css',
+                'resources/css/auth.css',
+                'resources/js/admin.js',
                 'resources/js/admin-dashboard.js',
             ],
             refresh: true,
             fonts: [
-                bunny('Instrument Sans', {
-                    weights: [400, 500, 600],
-                    optimizedFallbacks: false,
-                }),
                 bunny('Plus Jakarta Sans', {
                     weights: [400, 500, 600, 700, 800],
                     preload: false,

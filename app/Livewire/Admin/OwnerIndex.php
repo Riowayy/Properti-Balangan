@@ -78,8 +78,15 @@ class OwnerIndex extends Component
 
     public function render(): View
     {
-        $query = PropertyOwner::query()->with('user')->withCount('properties');
+        $stats = PropertyOwner::query()
+            ->leftJoin('users', 'users.id', '=', 'property_owners.user_id')
+            ->selectRaw('COUNT(*) AS total, COUNT(CASE WHEN users.is_active = 1 THEN 1 END) AS active,
+                COUNT(CASE WHEN users.is_active = 0 THEN 1 END) AS inactive')
+            ->toBase()->first();
+
+        $query = PropertyOwner::query()->with('user:id,email,is_active')->withCount('properties');
         $term = trim($this->filters['search'] ?? '');
+        $status = $this->filters['status'] ?? '';
         if ($term !== '') {
             $pattern = '%'.addcslashes($term, '\\%_').'%';
             $query->where(fn ($rows) => $rows->whereLike('name', $pattern)
@@ -87,7 +94,7 @@ class OwnerIndex extends Component
                 ->orWhereHas('user', fn ($users) => $users->whereLike('email', $pattern)));
         }
 
-        match ($this->filters['status'] ?? '') {
+        match ($status) {
             'active' => $query->whereRelation('user', 'is_active', true),
             'inactive' => $query->whereRelation('user', 'is_active', false),
             'unlinked' => $query->whereNull('user_id'),
@@ -95,11 +102,12 @@ class OwnerIndex extends Component
         };
 
         return view('livewire.admin.owner-index', [
-            'owners' => $query->orderBy('name')->orderBy('id')->paginate(10),
+            'owners' => $query->orderBy('name')->orderBy('id')
+                ->paginate(10, total: $term === '' && $status === '' ? $stats->total : null),
             'stats' => [
-                'Total Pemilik' => PropertyOwner::count(),
-                'Akun Aktif' => PropertyOwner::whereRelation('user', 'is_active', true)->count(),
-                'Akun Nonaktif' => PropertyOwner::whereRelation('user', 'is_active', false)->count(),
+                'Total Pemilik' => $stats->total,
+                'Akun Aktif' => $stats->active,
+                'Akun Nonaktif' => $stats->inactive,
             ],
         ])->layout('components.layouts.admin', ['title' => 'Kelola Pemilik']);
     }

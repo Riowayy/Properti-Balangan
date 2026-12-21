@@ -89,9 +89,9 @@ class PropertyEditor extends Component
         if ($property === null) {
             Gate::authorize('create', Property::class);
         } else {
-            $listing = Property::with(['owner', 'village', 'images', 'facilities'])->findOrFail($property);
-            Gate::authorize('update', $listing);
-            $this->propertyId = $listing->id;
+            abort_unless(ctype_digit($property) && (string) (int) $property === ltrim($property, '0'), 404);
+            $this->propertyId = (int) $property;
+            $listing = $this->listing->load(['owner:id,whatsapp_number', 'village:id,district_id']);
             $this->revision = $this->revisionOf($listing);
             $this->photos = $this->initialPhotos = $listing->images->modelKeys();
             $this->ownerNumber = $listing->owner?->whatsapp_number;
@@ -253,6 +253,7 @@ class PropertyEditor extends Component
 
                 $facilityIds = $this->validateMasterData($listing, $fields);
                 $oldOwner = $listing->property_owner_id;
+                $listing->setRelation('owner', $owner);
                 $listing->forceFill([
                     'property_owner_id' => $owner?->id, 'property_category_id' => $fields['category'],
                     'village_id' => $fields['village'], 'title' => $fields['title'], 'description' => $fields['description'],
@@ -454,23 +455,19 @@ class PropertyEditor extends Component
     {
         return match ($kind) {
             'location' => ! $listing->location_is_demo && $listing->publicCoordinates() !== null,
-            'whatsapp' => $listing->whatsapp_consent_at !== null && ! $listing->whatsapp_consent_at->isFuture()
-                && $listing->whatsapp_consent_revoked_at === null
-                && $listing->whatsapp_consented_number === $listing->owner?->whatsapp_number,
-            default => $listing->publication_consent_at !== null && ! $listing->publication_consent_at->isFuture()
-                && $listing->publication_consent_revoked_at === null,
+            'whatsapp' => $listing->hasWhatsappConsent(),
+            'publication' => $listing->hasPublicationConsent(),
         };
     }
 
     private function savePhotos(Property $listing, bool $publish, StorePropertyPhoto $store, array &$written): array
     {
-        $existing = $listing->images()->get()->keyBy('id');
+        $existing = $listing->images->keyBy('id');
         if (count($this->photos) > self::PHOTO_LIMIT || ($publish && $this->photos === [])) {
             throw ValidationException::withMessages(['photos' => 'Publikasi memerlukan satu sampai lima foto properti.']);
         }
 
         $ordered = [];
-        $disk = Storage::disk('local');
         foreach ($this->photos as $photo) {
             if ($photo instanceof TemporaryUploadedFile) {
                 validator(['photos' => $photo], ['photos' => $this->photoRules()])->validate();
@@ -479,8 +476,7 @@ class PropertyEditor extends Component
             } else {
                 $image = $existing->get($photo);
                 abort_unless($image, 404);
-                if ($publish && (! $disk->exists($image->image_path)
-                    || ! in_array($disk->mimeType($image->image_path), ['image/jpeg', 'image/png', 'image/webp'], true))) {
+                if ($publish && $image->storedMimeType() === null) {
                     throw ValidationException::withMessages(['photos' => 'Ganti foto tersimpan yang tidak tersedia atau tidak valid.']);
                 }
                 $ordered[] = $image->only(['id', 'image_path', 'created_at']);
@@ -516,7 +512,7 @@ class PropertyEditor extends Component
 
     private function photoRules(): array
     {
-        return ['required', 'file', 'image', 'mimetypes:image/jpeg,image/png,image/webp', 'max:2048'];
+        return ['required', 'file', 'image', 'mimetypes:'.implode(',', PropertyImage::MIME_TYPES), 'max:2048'];
     }
 
     private function discardUploads(array $photos): void
@@ -553,7 +549,7 @@ class PropertyEditor extends Component
             }
         }
 
-        $current = $listing->exists ? $listing->facilities()->pluck('facilities.id')->all() : [];
+        $current = $listing->exists ? $listing->facilities->modelKeys() : [];
         $selected = array_map('intval', $fields['facilities']);
         $entries = Facility::whereKey(array_unique(array_merge($current, $selected)))->orderBy('id')->sharedLock()->get();
         $allowed = $entries->filter(fn (Facility $entry) => $entry->is_active || in_array($entry->id, $current, true))->modelKeys();
@@ -568,7 +564,7 @@ class PropertyEditor extends Component
     {
         return hash('sha256', serialize([
             $listing->getRawOriginal(), $listing->images->modelKeys(),
-            $listing->facilities()->orderBy('facilities.id')->pluck('facilities.id')->all(),
+            $listing->facilities->sortBy('id')->values()->modelKeys(),
             $listing->reviews()->max('id'),
         ]));
     }

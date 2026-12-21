@@ -70,3 +70,20 @@ html[data-theme='light'] {
 :is(.admin-page, .home-page, .auth-page) :is(.input, .select) :is(input, select) {
     border: 0;
 }
+
+.home-skip {
+    position: fixed;
+    inset: 0 auto auto 1rem;
+    z-index: 5;
+    padding: .75rem 1rem;
+    transform: translateY(-130%);
+    background: var(--home-ink, var(--admin-text));
+    color: white;
+}
+
+.home-skip:focus { transform: translateY(.5rem); }
+
+html[data-theme='dark'] .home-skip {
+    background: var(--home-accent, var(--admin-accent));
+    color: var(--home-paper, var(--admin-ground));
+}

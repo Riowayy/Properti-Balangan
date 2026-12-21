@@ -49,7 +49,10 @@ class AdminOwnerManagementTest extends TestCase
         Mail::assertSent(OwnerPasswordLink::class, fn ($mail) => $mail->hasTo($account->email));
 
         $this->get(route('admin.owners.index'))->assertOk()->assertSeeText('Akun Nonaktif')->assertSeeText('Tanpa Akun');
-        $page->set('status', 'unlinked')->set('search', 'contact@')->call('applyFilters')
+        $page->assertViewHas('owners', fn ($owners) => $owners->total() === 2)
+            ->set('status', 'unlinked')->set('search', 'contact@')->call('applyFilters')
+            ->assertViewHas('owners', fn ($owners) => $owners->total() === 1)
+            ->assertViewHas('stats', ['Total Pemilik' => 2, 'Akun Aktif' => 1, 'Akun Nonaktif' => 0])
             ->assertSee('Ratna')->assertDontSee('Farid');
     }
 

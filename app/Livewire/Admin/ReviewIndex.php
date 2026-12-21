@@ -69,11 +69,12 @@ class ReviewIndex extends Component
         $pending = Property::where('publication_status', PublicationStatus::Pending);
         $history = ListingReview::query();
         $query = $this->history ? clone $history : clone $pending;
-        $relations = ['category:id,name', 'owner:id,name', 'village.district'];
+        $relations = ['category:id,name', 'owner:id,name', 'village:id,name,district_id', 'village.district:id,name'];
         $direction = $this->filters['sort'] ?? ($this->history ? 'desc' : 'asc');
 
         if ($this->history) {
-            $query->whereHas('property', fn (Builder $property) => $this->filter($property))
+            $query->select(['id', 'property_id', 'decision', 'created_at'])
+                ->whereHas('property', fn (Builder $property) => $this->filter($property))
                 ->with([
                     'property:id,title,property_owner_id,property_category_id,village_id',
                     ...array_map(fn (string $relation) => 'property.'.$relation, $relations),
@@ -91,11 +92,16 @@ class ReviewIndex extends Component
                 ->load([...$relations, 'primaryImage']);
         }
 
+        $pendingCount = $pending->count();
+        $historyCount = $history->whereHas('property')->count();
+        $unfiltered = blank($this->filters['search'] ?? null) && blank($this->filters['category'] ?? null);
+        $total = $this->history ? $historyCount : $pendingCount;
+
         return view('livewire.admin.review-index', [
             'rows' => $query->orderBy($this->history ? 'created_at' : 'updated_at', $direction)
-                ->orderBy('id', $direction)->paginate(10),
-            'pendingCount' => $pending->count(),
-            'historyCount' => $history->whereHas('property')->count(),
+                ->orderBy('id', $direction)->paginate(10, total: $unfiltered ? $total : null),
+            'pendingCount' => $pendingCount,
+            'historyCount' => $historyCount,
             'categories' => PropertyCategory::orderBy('name')->get(['id', 'name']),
             'preview' => $preview,
         ])->layout('components.layouts.admin', ['title' => 'Pemeriksaan']);
@@ -105,9 +111,7 @@ class ReviewIndex extends Component
     {
         $search = trim($this->filters['search'] ?? '');
         if ($search !== '') {
-            $pattern = '%'.addcslashes($search, '\\%_').'%';
-            $query->where(fn (Builder $match) => $match->where('title', 'like', $pattern)
-                ->orWhereHas('owner', fn (Builder $owner) => $owner->where('name', 'like', $pattern)));
+            $query->matchingTitleOrOwner($search);
         }
         if ($category = $this->filters['category'] ?? null) {
             $query->where('property_category_id', $category);

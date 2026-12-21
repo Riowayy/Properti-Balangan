@@ -7,12 +7,8 @@
         <x-button label="Tambah Pemilik" icon="o-plus" class="a02-primary" wire:click="startAdding" />
     </div>
 
-    <section class="admin-stat-grid a02-stats a05-stats" aria-label="Statistik pemilik">
-        @foreach ($stats as $label => $value)
-            <x-stat :title="$label" :value="number_format($value, 0, ',', '.')"
-                :icon="['o-users', 'o-user-plus', 'o-user-minus'][$loop->index]" class="admin-stat" />
-        @endforeach
-    </section>
+    <x-admin.statistics :$stats class="a02-stats a05-stats" aria-label="Statistik pemilik"
+        :icons="['o-users', 'o-user-plus', 'o-user-minus']" />
 
     @if ($notice)
         <p class="a02-notice" role="status">{{ $notice }}</p>

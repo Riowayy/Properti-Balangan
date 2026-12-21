@@ -31,18 +31,17 @@
                 ['Kategori & Fasilitas', 'o-squares-plus', 'admin.master-data.index'],
             ] as [$label, $icon, $route])
                 @php
-                    $available = $route && Route::has($route);
-                    $active = $available && request()->routeIs(match ($route) {
+                    $active = request()->routeIs(match ($route) {
                         'admin.reviews.index' => 'admin.reviews.*',
                         'admin.properties.index' => 'admin.properties.*',
                         'admin.owners.index' => 'admin.owners.*',
                         default => $route,
                     });
                 @endphp
-                <x-menu-item :title="$label" :icon="$icon" :link="$available ? route($route) : null"
-                    :active="$active" :aria-current="$active ? 'page' : null" :disabled="! $available"
-                    :aria-disabled="$available ? null : 'true'" :aria-label="$label" :data-tip="$label"
-                    x-bind:class="{{ $tooltipBinding }}" @click="{{ $mobile && $available ? 'close()' : '' }}" />
+                <x-menu-item :title="$label" :icon="$icon" :link="route($route)"
+                    :active="$active" :aria-current="$active ? 'page' : null"
+                    :aria-label="$label" :data-tip="$label"
+                    x-bind:class="{{ $tooltipBinding }}" @click="{{ $mobile ? 'close()' : '' }}" />
             @endforeach
         </x-menu>
     </nav>

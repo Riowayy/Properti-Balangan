@@ -157,16 +157,19 @@ class MasterData extends Component
         Gate::authorize('viewAny', $model);
         $search = trim($this->filters['search'] ?? '');
         $status = $this->filters['status'] ?? '';
+        $categoryCount = PropertyCategory::count();
+        $facilityCount = Facility::count();
+        $total = $this->tab === 'categories' ? $categoryCount : $facilityCount;
         $entries = $model::query()->withCount('properties')
             ->when($search !== '', fn ($query) => $query->whereLike('name', '%'.addcslashes($search, '\\%_').'%'))
             ->when($status !== '', fn ($query) => $query->where('is_active', $status === 'active'))
-            ->orderBy('id')->paginate(16);
+            ->orderBy('id')->paginate(16, total: $search === '' && $status === '' ? $total : null);
 
         return view('livewire.admin.master-data', [
             'entries' => $entries,
             'target' => $this->confirming ? $model::findOrFail($this->statusId) : null,
             'icons' => self::ICONS,
-            'stats' => [PropertyCategory::count(), Facility::count()],
+            'stats' => ['Total Kategori' => $categoryCount, 'Total Fasilitas' => $facilityCount],
         ])->layout('components.layouts.admin', ['title' => 'Kategori & Fasilitas']);
     }
 

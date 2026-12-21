@@ -6,16 +6,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $title }} | Properti Balangan</title>
-    <script>
-        (() => {
-            const theme = localStorage.getItem('mary-theme') === '"dark"' ? 'dark' : 'light';
-            localStorage.setItem('mary-theme', JSON.stringify(theme));
-            localStorage.setItem('mary-class', JSON.stringify(theme));
-            document.documentElement.dataset.theme = theme;
-        })();
-    </script>
-    @fonts('plus-jakarta-sans')
-    @vite(['resources/js/app.js', 'resources/css/admin.css'])
+    <x-theme-init />
+    @vite(['resources/css/app.css', 'resources/js/admin.js'])
     {{ $head ?? '' }}
     @if (request()->routeIs('admin.dashboard'))
         @vite('resources/js/admin-dashboard.js')

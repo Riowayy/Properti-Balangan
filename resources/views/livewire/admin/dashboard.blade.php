@@ -4,14 +4,8 @@
         <p class="admin-muted">Pantau aktivitas dan perkembangan penawaran properti sewaan.</p>
     </div>
 
-    <section class="admin-stat-grid" aria-label="Statistik penawaran dan pemilik">
-        @php
-            $icons = ['o-building-office-2', 'o-clock', 'o-eye', 'o-key', 'o-document-text', 'o-users'];
-        @endphp
-        @foreach ($statistics as $label => $count)
-            <x-stat :title="$label" :value="number_format($count, 0, ',', '.')" :icon="$icons[$loop->index]" class="admin-stat" />
-        @endforeach
-    </section>
+    <x-admin.statistics :stats="$statistics" aria-label="Statistik penawaran dan pemilik"
+        :icons="['o-building-office-2', 'o-clock', 'o-eye', 'o-key', 'o-document-text', 'o-users']" />
 
     <section class="admin-charts" aria-label="Grafik penawaran" wire:ignore x-data="adminCharts">
         <div class="admin-chart-row admin-chart-row-first">

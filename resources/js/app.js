@@ -1,8 +1,10 @@
-import '../css/app.css';
-import { registerAdminPopovers } from './admin-popovers.js';
+import '../css/home.css';
+import '../css/catalog.css';
+import '../css/about.css';
+import '../css/guide.css';
+import '../css/region.css';
 
 document.addEventListener('alpine:init', () => {
-    registerAdminPopovers(window.Alpine);
     window.Alpine.data('catalogFilters', (district, period, villages, sort, expanded) => ({
         district, period, villages, sort, expanded,
         pendingSort: null,
@@ -204,18 +206,4 @@ document.addEventListener('alpine:init', () => {
         },
 
     }));
-});
-
-
-document.addEventListener('livewire:navigated', () => {
-    document.documentElement.dataset.theme = localStorage.getItem('mary-theme') === '"dark"' ? 'dark' : 'light';
-});
-
-document.addEventListener('property-editor-map', ({ target }) => {
-    import('./property-map.js').catch(() => {
-        const status = target.querySelector('[data-map-status]');
-        if (!status) return;
-        status.textContent = 'Peta tidak dapat dimuat. Koordinat tetap dapat diisi.';
-        status.hidden = false;
-    });
-});
+}, { once: true });

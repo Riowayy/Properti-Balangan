@@ -29,12 +29,10 @@ class PropertyPhotoController extends Controller
 
     private function stream(PropertyImage $photo): StreamedResponse
     {
-        $disk = Storage::disk('local');
-        abort_unless($disk->exists($photo->image_path), 404);
-        $mime = $disk->mimeType($photo->image_path);
-        abort_unless(in_array($mime, ['image/jpeg', 'image/png', 'image/webp'], true), 404);
+        $mime = $photo->storedMimeType();
+        abort_if($mime === null, 404);
 
-        return $disk->response($photo->image_path, null, [
+        return Storage::disk('local')->response($photo->image_path, null, [
             'Content-Type' => $mime,
             'Cache-Control' => 'private, no-store',
             'X-Content-Type-Options' => 'nosniff',

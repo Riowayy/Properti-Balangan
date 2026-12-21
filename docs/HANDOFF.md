@@ -1,5 +1,11 @@
 # Handoff Properti Sewaan Balangan
 
+## M5.8.8 — Audit akhir admin dan autentikasi
+
+[Audit akhir](AUDIT_ADMIN_FINAL.md) mencatat perbandingan lokal dengan `d178986`, pemisahan aset Vite, penggunaan ulang komponen Blade, pemeriksaan izin dan foto, serta optimasi query. CSS dan JS turun 70.714 byte per halaman admin yang diukur dan 74.763 byte di S01. Daftar pemilik memakai 4 query dari sebelumnya 7. P01 dan detail A05 masing-masing mencatat satu request tambahan. Skema dan aturan bisnis tetap.
+
+Playwright CLI port 8000 memeriksa A01–A06, S01 dan P01–P06 di 1440 dan 390 px dalam kedua tema. Lima putaran A01–A02 menunjukkan jumlah listener stabil. PHPUnit lulus 56 tes dengan 1.278 asersi. Pint, lint PHP dan JS, kompilasi Blade, build Vite serta audit Composer dan npm lulus. Sesi browser ditutup dan data uji dibersihkan.
+
 ## S01 — Modern Architectural Login V2.1
 
 `/login` dan halaman pengaturan/reset kata sandi pemilik berbagi layout S01. Desktop menampilkan formulir dan foto properti dari aset yang diberikan. Seluler menampilkan formulir penuh. Logo resmi disalin dari portal Pemkab Balangan karena belum tersedia di repo. Tema tersimpan bersama halaman publik dan admin, dan tombol mata bekerja lewat keyboard. [Desain S01](../DESIGN.md#s01--modern-architectural-login-v21)

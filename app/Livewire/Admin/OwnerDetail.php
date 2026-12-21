@@ -115,7 +115,11 @@ class OwnerDetail extends Component
         return view('livewire.admin.owner-detail', [
             'owner' => $owner,
             'properties' => $this->tab === 'properties'
-                ? $owner->properties()->with(['primaryImage', 'village.district'])->latest('id')->paginate(8)
+                ? $owner->properties()
+                    ->with(['primaryImage:id,property_id', 'village:id,district_id', 'village.district:id,name'])
+                    ->latest('id')->paginate(8, [
+                        'id', 'title', 'village_id', 'rental_price', 'rental_period', 'publication_status', 'availability_status',
+                    ], total: $owner->properties_count)
                 : null,
         ])->layout('components.layouts.admin', ['title' => 'Detail Pemilik']);
     }

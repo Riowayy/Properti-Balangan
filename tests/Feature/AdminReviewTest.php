@@ -47,6 +47,19 @@ class AdminReviewTest extends TestCase
         $this->get(route('admin.reviews.record', $listing->reviews()->sole()))->assertOk()->assertDontSeeText('Setujui Penawaran');
     }
 
+    public function test_review_search_treats_wildcards_literally_and_keeps_the_queue_total(): void
+    {
+        $listing = $this->pending();
+
+        Livewire::test(ReviewIndex::class)
+            ->assertViewHas('rows', fn ($rows) => $rows->total() === 1)
+            ->set('search', '%')->call('applyFilters')
+            ->assertViewHas('rows', fn ($rows) => $rows->total() === 0)
+            ->assertViewHas('pendingCount', 1)
+            ->set('search', 'Pemilik')->call('applyFilters')
+            ->assertViewHas('rows', fn ($rows) => $rows->sole()->is($listing));
+    }
+
     public function test_revision_rejects_stale_versions_and_missing_reasons(): void
     {
         $listing = $this->pending();

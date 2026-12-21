@@ -6,14 +6,8 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{{ $title }} | Properti Balangan</title>
-        <script>
-            const authTheme = localStorage.getItem('mary-theme') === '"dark"' ? 'dark' : 'light';
-            localStorage.setItem('mary-theme', JSON.stringify(authTheme));
-            localStorage.setItem('mary-class', JSON.stringify(authTheme));
-            document.documentElement.dataset.theme = authTheme;
-        </script>
-        @fonts('plus-jakarta-sans')
-        @vite('resources/js/app.js')
+        <x-theme-init />
+        @vite(['resources/css/app.css', 'resources/css/auth.css'])
         @livewireStyles
     </head>
     <body class="auth-page text-base-content">

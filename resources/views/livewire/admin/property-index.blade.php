@@ -7,14 +7,8 @@
         <x-button label="Tambah Penawaran" icon="o-plus" class="a02-primary" :link="route('admin.properties.create')" wire:navigate />
     </div>
 
-    <section class="admin-stat-grid a02-stats" aria-label="Statistik penawaran">
-        @php
-            $icons = ['o-building-office-2', 'o-eye', 'o-key'];
-        @endphp
-        @foreach ($stats as $label => $value)
-            <x-stat :title="$label" :value="number_format($value, 0, ',', '.')" :icon="$icons[$loop->index]" class="admin-stat" />
-        @endforeach
-    </section>
+    <x-admin.statistics :$stats class="a02-stats" aria-label="Statistik penawaran"
+        :icons="['o-building-office-2', 'o-eye', 'o-key']" />
 
     <x-card class="admin-panel a02-list">
         <div class="a02-status-tabs" role="group" aria-label="Status publikasi">
@@ -56,10 +50,7 @@
         @if ($properties->isEmpty())
             <p class="admin-empty">Tidak ada penawaran pada daftar ini.</p>
         @else
-            <table class="table a02-table" role="table" x-data
-                @keydown.escape="if ($event.target.closest('details[open]')) {
-                    $event.stopPropagation(); $event.target.closest('details').querySelector('summary').click();
-                }">
+            <table class="table a02-table" role="table">
                 <thead class="text-base-content">
                     <tr>
                         @foreach (['Properti', 'Kategori', 'Lokasi', 'Pemilik', 'Harga Sewa', 'Publikasi', 'Ketersediaan', 'Aksi'] as $label)

@@ -142,6 +142,27 @@ class Property extends Model
         return ['latitude' => (float) $this->latitude, 'longitude' => (float) $this->longitude];
     }
 
+    public function hasPublicationConsent(): bool
+    {
+        return $this->publication_consent_at !== null && ! $this->publication_consent_at->isFuture()
+            && $this->publication_consent_revoked_at === null;
+    }
+
+    public function hasWhatsappConsent(): bool
+    {
+        return $this->whatsapp_consent_at !== null && ! $this->whatsapp_consent_at->isFuture()
+            && $this->whatsapp_consent_revoked_at === null && $this->whatsapp_consented_number !== null
+            && $this->whatsapp_consented_number === $this->owner?->whatsapp_number;
+    }
+
+    public function scopeMatchingTitleOrOwner(Builder $query, string $term): Builder
+    {
+        $pattern = '%'.addcslashes($term, '\\%_').'%';
+
+        return $query->where(fn (Builder $match) => $match->where('title', 'like', $pattern)
+            ->orWhereHas('owner', fn (Builder $owner) => $owner->where('name', 'like', $pattern)));
+    }
+
     public function scopeVisibleToPublic(Builder $query): Builder
     {
         $now = now();

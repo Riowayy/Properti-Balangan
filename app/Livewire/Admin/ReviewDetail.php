@@ -7,7 +7,6 @@ use App\Models\ListingReview;
 use App\Models\Property;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use Livewire\Attributes\Locked;
@@ -143,8 +142,6 @@ class ReviewDetail extends Component
 
     private function checks(Property $listing): array
     {
-        $disk = Storage::disk('local');
-        $number = $listing->owner?->whatsapp_number;
         $photos = $listing->images;
         $roomsValid = $listing->category?->supportsRooms()
             || ($listing->bedrooms === null && $listing->bathrooms === null);
@@ -154,14 +151,10 @@ class ReviewDetail extends Component
                 && $listing->category !== null && $listing->rental_price > 0 && $roomsValid,
             'Alamat dan wilayah' => filled(trim($listing->address ?? '')) && $listing->village?->is_active === true,
             'Foto properti' => $photos->isNotEmpty() && $photos->pluck('sort_order')->all() === range(1, $photos->count())
-                && $photos->every(fn ($photo) => $disk->exists($photo->image_path)
-                    && in_array($disk->mimeType($photo->image_path), ['image/jpeg', 'image/png', 'image/webp'], true)),
+                && $photos->every(fn ($photo) => $photo->storedMimeType() !== null),
             'Ketersediaan' => ($listing->requested_availability_status ?? $listing->availability_status) !== null,
-            'Persetujuan Publikasi' => $listing->publication_consent_at !== null
-                && ! $listing->publication_consent_at->isFuture() && $listing->publication_consent_revoked_at === null,
-            'Persetujuan WhatsApp' => $number !== null && $listing->whatsapp_consent_at !== null
-                && ! $listing->whatsapp_consent_at->isFuture() && $listing->whatsapp_consent_revoked_at === null
-                && $listing->whatsapp_consented_number === $number,
+            'Persetujuan Publikasi' => $listing->hasPublicationConsent(),
+            'Persetujuan WhatsApp' => $listing->hasWhatsappConsent(),
         ];
     }
 }
