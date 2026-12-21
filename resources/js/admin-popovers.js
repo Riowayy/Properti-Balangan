@@ -52,7 +52,8 @@ function popup() {
             menu.style.width = `${menuWidth}px`;
             menu.style.maxHeight = '288px';
             const desired = menu.scrollHeight || 288;
-            const flip = below < desired && above > below;
+            const minimumBelow = menu.hasAttribute('data-prefer-below') ? Math.min(desired, 144) : desired;
+            const flip = below < minimumBelow && above > below;
 
             Object.assign(menu.style, {
                 left: `${Math.max(left, Math.min(action ? rect.right - menuWidth : rect.left, left + width - menuWidth))}px`,

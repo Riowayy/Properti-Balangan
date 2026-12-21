@@ -1,4 +1,4 @@
-@props(['label' => null, 'placeholder' => null, 'options', 'searchable' => false, 'required' => false, 'disabled' => false])
+@props(['label' => null, 'placeholder' => null, 'options', 'searchable' => false, 'required' => false, 'disabled' => false, 'preferBelow' => false])
 
 @php
     $model = $attributes->wire('model')->value();
@@ -31,7 +31,7 @@
         <span :id="$id('admin-value')" x-text="selection || @js($placeholder ?? $name)"></span>
         <x-icon name="o-chevron-down" class="size-4" aria-hidden="true" />
     </button>
-    <div popover="auto" wire:ignore.self x-ref="menu" class="admin-popover admin-select-menu" @toggle="syncPopup()">
+    <div popover="auto" wire:ignore.self x-ref="menu" class="admin-popover admin-select-menu" @if ($preferBelow) data-prefer-below @endif @toggle="syncPopup()">
         @if ($searchable)
             <input type="search" x-ref="search" class="admin-select-search" placeholder="Cari pilihan"
                 aria-label="Cari {{ strtolower($name) }}" role="combobox" aria-autocomplete="list"

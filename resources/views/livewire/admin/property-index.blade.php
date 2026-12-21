@@ -25,7 +25,7 @@
             <x-admin.input label="Cari penawaran" aria-label="Cari penawaran" icon="o-magnifying-glass" placeholder="Judul atau pemilik"
                 wire:model="filters.search" maxlength="100" />
             <x-admin.select label="Kategori" aria-label="Kategori" placeholder="Semua" :options="$categories" wire:model="filters.category" />
-            <x-admin.select searchable label="Kecamatan" aria-label="Kecamatan" placeholder="Semua" :options="$districts" wire:model="filters.district" />
+            <x-admin.select searchable prefer-below label="Kecamatan" aria-label="Kecamatan" placeholder="Semua" :options="$districts" wire:model="filters.district" />
             <x-admin.select label="Ketersediaan" aria-label="Ketersediaan" placeholder="Semua" wire:model="filters.availability"
                 :options="[['id' => 'available', 'name' => 'Tersedia'], ['id' => 'rented', 'name' => 'Tersewa']]" />
             <x-admin.select label="Urutkan" aria-label="Urutkan" wire:model="filters.sort"

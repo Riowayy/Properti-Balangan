@@ -12,6 +12,12 @@ Playwright CLI port 8000 memeriksa A01–A06, S01 dan P01–P06 di 1440 dan 390 
 
 Playwright CLI pada port 8000 memeriksa login dan pengaturan kata sandi pada 1440 dan 390 px dalam kedua tema, termasuk fokus, validasi, dan visibilitas kata sandi. Pada MariaDB uji, alur login admin/pemilik, logout, penolakan akun nonaktif dan akses silang, CSRF 419, pembatasan login 429, registrasi 404, reset kata sandi, serta penolakan token terpakai dan kata sandi lama terverifikasi. PHPUnit lulus 55 tes dengan 1.266 asersi. Pint, lint JavaScript, kompilasi Blade, dan build Vite lulus.
 
+## Penyesuaian dropdown Kecamatan di Kelola Penawaran
+
+Di atas baseline `ea448a8`, filter Kecamatan di `/admin/properti` mengutamakan posisi di bawah pemicu saat tersedia sedikitnya 144 px atau seluruh daftar yang lebih pendek dapat muat. Daftar bergulir di dalam panel. Jika ruang bawah kurang dan ruang atas lebih besar, panel membuka ke atas. Opsi ini hanya dipakai oleh filter Kecamatan di Kelola Penawaran.
+
+Playwright CLI port 8000 memverifikasi posisi di bawah pemicu pada 1536 × 780 dan 390 × 720 px dalam Light Mode dan Neutral Dark. Keempat kombinasi lulus pencarian, pemilihan dengan Enter, penerapan filter, Reset, dan penutupan dengan Escape. Fixture admin uji dibersihkan dan sesi browser ditutup.
+
 ## Global Form & Dropdown Refinement V2.1
 
 [DESIGN.md](../DESIGN.md#global-form--dropdown-refinement-v21) mencatat satu ring fokus pada kontainer input, nama aksesibel untuk input admin, dan pola menu bersama untuk A01–A06. Pilihan admin memakai select native untuk `wire:model` dan panel Popover untuk pilihan yang terlihat. Choices P01 dipertahankan sebagai acuan visual dan perilaku. Pencarian pemilik serta wilayah berjalan lokal, dan perubahan kecamatan tetap menyegarkan opsi desa melalui Livewire.
