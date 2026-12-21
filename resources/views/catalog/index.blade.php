@@ -8,11 +8,6 @@
     $returnFilters = array_filter($filters, fn ($value) => $value !== null && $value !== '' && $value !== []);
     $priceError = $filterErrors->first('min_price') ?: $filterErrors->first('max_price') ?: $filterErrors->first('period');
     $sortOptions = ['latest' => 'Terbaru', 'price_asc' => 'Harga Terendah', 'price_desc' => 'Harga Tertinggi'];
-    $facilityIcons = [
-        'Garasi' => 'o-home-modern', 'Wi-Fi' => 'o-wifi', 'Dapur' => 'o-fire',
-        'AC' => 'o-sun', 'Furniture' => 'o-archive-box', 'Akses Jalan' => 'o-map',
-        'Security' => 'o-shield-check', 'Angkutan Sampah' => 'o-trash',
-    ];
 @endphp
 
 <x-layouts.public title="Katalog">
@@ -47,7 +42,7 @@
                     <div class="catalog-category-options">
                         @foreach (['' => 'Semua'] + array_combine($categories, $categories) as $value => $label)
                             <label>
-                                <input class="sr-only" type="radio" name="category" value="{{ $value }}" @checked($filters['category'] === $value)>
+                                <input class="sr-only" type="radio" name="category" value="{{ $value }}" @checked($filters['category'] === (string) $value)>
                                 <span>{{ $label }}</span>
                             </label>
                         @endforeach
@@ -123,9 +118,9 @@
                     <div class="catalog-facility-options">
                         @foreach ($facilities as $facility)
                             <label class="catalog-check">
-                                <input type="checkbox" name="facilities[]" value="{{ $facility }}" @checked(in_array($facility, $filters['facilities'], true))>
-                                <x-icon :name="$facilityIcons[$facility]" aria-hidden="true" />
-                                {{ $facility }}
+                                <input type="checkbox" name="facilities[]" value="{{ $facility->name }}" @checked(in_array($facility->name, $filters['facilities'], true))>
+                                <x-icon :name="$facility->icon ?? 'o-check-circle'" aria-hidden="true" />
+                                {{ $facility->name }}
                             </label>
                         @endforeach
                     </div>
@@ -215,8 +210,8 @@
                                 @php($rooms = $property->roomCounts())
                                 <x-property-rooms :bedrooms="$rooms['bedrooms']" :bathrooms="$rooms['bathrooms']" />
                                 <ul class="catalog-card-facilities" aria-label="Fasilitas">
-                                    @foreach ($property->facilities->sortBy(fn ($facility) => array_search($facility->name, $facilities, true))->take(3) as $facility)
-                                        <li><x-icon :name="$facilityIcons[$facility->name] ?? 'o-check'" aria-hidden="true" /> {{ $facility->name }}</li>
+                                    @foreach ($property->facilities->sortBy('id')->take(3) as $facility)
+                                        <li><x-icon :name="$facility->icon ?? 'o-check'" aria-hidden="true" /> {{ $facility->name }}</li>
                                     @endforeach
                                 </ul>
                             </div>

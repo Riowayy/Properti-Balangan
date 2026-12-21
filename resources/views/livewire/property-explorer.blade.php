@@ -1,7 +1,8 @@
 @php
     $results = $this->results;
     $summary = $results['summary'];
-    $categories = \App\Models\PropertyCategory::PUBLIC_ICONS;
+    $legend = $this->categories->map(fn ($category) => ['category' => $category->name, 'category_key' => $category->catalog_key])
+        ->concat($results['listings'])->unique('category');
     $regionName = $this->districts->firstWhere('code', $applied['districtCode'] ?? null);
     $regionName = $regionName?->villages->firstWhere('code', $applied['villageCode'] ?? null)?->name ?? $regionName?->name ?? 'Kabupaten Balangan';
 @endphp
@@ -46,7 +47,7 @@
                             @if ($listing['photo'])
                                 <img src="{{ $listing['photo'] }}" alt="" width="80" height="80" loading="lazy">
                             @else
-                                <span class="region-photo-fallback" aria-hidden="true"><x-icon :name="$categories[$listing['category']] ?? 'o-home'" class="size-6" /></span>
+                                <span class="region-photo-fallback" aria-hidden="true"><x-icon :name="$listing['category_icon'] ?? 'o-home'" class="size-6" /></span>
                             @endif
                             <div>
                                 <span class="region-result-type">{{ $listing['category'] }}</span>
@@ -95,8 +96,9 @@
                 <strong>{{ $summary['total'] }} properti</strong><span>{{ $summary['mapped'] }} dengan titik di peta</span>
             </div>
             <ul class="region-legend" aria-label="Kategori dan jumlah properti">
-                @foreach ($categories as $name => $icon)
-                    <li data-kind="{{ $name }}"><span><i aria-hidden="true">{{ $name === 'Ruko' ? 'U' : $name[0] }}</i> {{ $name }}</span><strong>{{ $summary['by_category'][$name] ?? 0 }}</strong></li>
+                @foreach ($legend as $category)
+                    @php($kind = $category['category_key'])
+                    <li data-kind="{{ $kind }}"><span><i aria-hidden="true">{{ $kind === 'Ruko' ? 'U' : (mb_substr($kind ?? $category['category'], 0, 1)) }}</i> {{ $category['category'] }}</span><strong>{{ $summary['by_category'][$category['category']] ?? 0 }}</strong></li>
                 @endforeach
             </ul>
         </div>

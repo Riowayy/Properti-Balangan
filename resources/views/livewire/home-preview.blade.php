@@ -1,10 +1,10 @@
 @php
-    $categories = \App\Models\PropertyCategory::PUBLIC_ICONS;
+    $categoryNames = $categories->pluck('name')->all();
     $districts = ['Awayan', 'Batu Mandi', 'Halong', 'Juai', 'Lampihong', 'Paringin', 'Paringin Selatan', 'Tebing Tinggi'];
     $periods = ['bulan' => 'Bulanan', 'tahun' => 'Tahunan'];
     $filters = [
         ['district', 'Kecamatan', 'o-map-pin', array_combine($districts, $districts)],
-        ['category', 'Kategori', 'o-home', array_combine(array_keys($categories), array_keys($categories))],
+        ['category', 'Kategori', 'o-home', array_combine($categoryNames, $categoryNames)],
         ['period', 'Periode', 'o-calendar-days', $periods],
     ];
 @endphp
@@ -50,10 +50,10 @@
         </div>
 
         <div class="home-categories" x-ref="categories">
-            @foreach ($categories as $category => $icon)
-                <button class="home-category" type="button" data-category="{{ $category }}" x-on:click="chooseCategory($el.dataset.category)" x-bind:aria-pressed="filters.category === $el.dataset.category">
-                    <span><x-icon :name="$icon" class="size-8" aria-hidden="true" /></span>
-                    {{ $category }}
+            @foreach ($categories as $category)
+                <button class="home-category" type="button" data-category="{{ $category->name }}" x-on:click="chooseCategory($el.dataset.category)" x-bind:aria-pressed="filters.category === $el.dataset.category">
+                    <span><x-icon :name="$category->icon ?? 'o-building-office-2'" class="size-8" aria-hidden="true" /></span>
+                    {{ $category->name }}
                 </button>
             @endforeach
         </div>

@@ -146,7 +146,7 @@ class ReviewDetail extends Component
         $disk = Storage::disk('local');
         $number = $listing->owner?->whatsapp_number;
         $photos = $listing->images;
-        $roomsValid = $listing->category?->name !== 'Tanah'
+        $roomsValid = $listing->category?->supportsRooms()
             || ($listing->bedrooms === null && $listing->bathrooms === null);
 
         return [

@@ -4,6 +4,7 @@ use App\Http\Controllers\OwnerPasswordController;
 use App\Http\Controllers\PropertyPhotoController;
 use App\Http\Controllers\PublicCatalogController;
 use App\Livewire\Admin\Dashboard;
+use App\Livewire\Admin\MasterData;
 use App\Livewire\Admin\OwnerDetail;
 use App\Livewire\Admin\OwnerIndex;
 use App\Livewire\Admin\PropertyEditor;
@@ -27,6 +28,7 @@ Route::get('/katalog/{property}/kontak', [PublicCatalogController::class, 'conta
 Route::middleware(['auth:web', 'can:access-admin', 'cache.headers:private;no_store'])
     ->prefix('admin')->name('admin.')->group(function () {
         Route::livewire('/dashboard', Dashboard::class)->name('dashboard');
+        Route::livewire('/master-data', MasterData::class)->name('master-data.index');
         Route::livewire('/pemilik', OwnerIndex::class)->name('owners.index');
         Route::livewire('/pemilik/{owner}', OwnerDetail::class)->whereNumber('owner')->name('owners.show');
         Route::livewire('/properti', PropertyIndex::class)->name('properties.index');

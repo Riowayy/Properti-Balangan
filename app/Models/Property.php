@@ -90,7 +90,7 @@ class Property extends Model
             $this->unsetRelation('category');
         }
 
-        return in_array($this->category?->name, ['Rumah', 'Kos', 'Ruko'], true);
+        return $this->category?->supportsRooms() ?? false;
     }
 
     public function setLocationCoordinates(mixed $latitude, mixed $longitude): void

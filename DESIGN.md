@@ -194,3 +194,9 @@ Kartu ikon kategori dan fasilitas memakai pilihan radio atau checkbox native. Lo
 [Referensi A05 V2.1](docs/design/a05-owner-management-v2.1.png) menggunakan layout admin V2.3, aksen cokelat, dan permukaan Neutral Dark. Daftar menampilkan tiga statistik, pencarian nama/email/WhatsApp, filter status termasuk Tanpa Akun, serta pagination. Baris menjadi kelompok dua kolom pada area sempit sehingga identitas, status, dan aksi Detail tetap terlihat.
 
 Detail memakai satu bidang identitas dan kontak, tab Daftar Properti dan Pengaturan Akun, serta ringkasan properti di sisi kanan pada desktop. Ringkasan turun ke bawah pada ponsel. Modal Tambah Pemilik ditampilkan di tengah dan menjelaskan pengiriman email saat toggle akun aktif. Komponen berupa statistik, tabel, avatar, modal, input, dan toggle maryUI. [Komponen maryUI](https://mary-ui.com/docs/components/table)
+
+## A06 — Pengelolaan Kategori dan Fasilitas V2.0
+
+[Referensi A06 V2.0](docs/design/a06-master-data-v2.0.png) memakai dua statistik dan tab Kategori Properti serta Fasilitas Properti. Kategori bawaan memakai foto P01, kategori baru memakai ikon yang dipilih, dan fasilitas memakai kartu ikon ringkas. Grid empat kolom pada desktop menyesuaikan lebar layar. Label status tetap terbaca tanpa mengandalkan warna.
+
+Pencarian dan filter berada bersama aksi tambah. Tambah dan edit memakai modal tengah dengan pilihan ikon berlabel. Perubahan status memakai modal konfirmasi dengan keterangan dampak terhadap pilihan baru dan relasi lama. [Card maryUI](https://mary-ui.com/docs/components/card) · [Modal maryUI](https://mary-ui.com/docs/components/modal)

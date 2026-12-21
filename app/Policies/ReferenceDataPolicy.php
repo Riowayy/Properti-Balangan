@@ -8,6 +8,11 @@ use App\Models\User;
 
 class ReferenceDataPolicy
 {
+    public function viewAny(User $user): bool
+    {
+        return $user->can('access-admin');
+    }
+
     public function create(User $user): bool
     {
         return $user->can('access-admin');
@@ -20,6 +25,6 @@ class ReferenceDataPolicy
 
     public function delete(User $user, Facility|PropertyCategory $entry): bool
     {
-        return $user->can('access-admin');
+        return false;
     }
 }

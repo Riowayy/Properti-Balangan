@@ -176,10 +176,10 @@ class RentalPolicyTest extends TestCase
         foreach ([$this->category, Facility::create(['name' => 'Parkir'])] as $entry) {
             $this->assertTrue($admin->allows('create', $entry::class));
             $this->assertTrue($owner->denies('create', $entry::class));
-            foreach (['update', 'delete'] as $ability) {
-                $this->assertTrue($admin->allows($ability, $entry));
-                $this->assertTrue($owner->denies($ability, $entry));
-            }
+            $this->assertTrue($admin->allows('update', $entry));
+            $this->assertTrue($admin->denies('delete', $entry));
+            $this->assertTrue($owner->denies('update', $entry));
+            $this->assertTrue($owner->denies('delete', $entry));
         }
     }
 

@@ -4,10 +4,13 @@ namespace Tests\Feature;
 
 use App\View\Components\NavigationChoices;
 use App\View\Components\NavigationChoicesOffline;
+use Tests\Concerns\RefreshesIsolatedMariaDb;
 use Tests\TestCase;
 
 class PublicNavigationTest extends TestCase
 {
+    use RefreshesIsolatedMariaDb;
+
     public function test_choices_navigation_cleanup_is_registered_once(): void
     {
         foreach ([new NavigationChoices, new NavigationChoicesOffline] as $component) {

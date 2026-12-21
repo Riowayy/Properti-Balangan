@@ -12,11 +12,7 @@
             'photos' => ['Foto Properti', 'o-photo'],
             'publication' => ['Publikasi', 'o-document-text'],
         ];
-        $categoryIcons = ['Rumah' => 'o-home', 'Kos' => 'o-building-office', 'Tanah' => 'o-map', 'Ruko' => 'o-building-storefront'];
-        $facilityIcons = array_combine(\App\Models\Facility::CATALOG_NAMES, [
-            'o-truck', 'o-wifi', 'o-fire', 'o-sun', 'o-archive-box', 'o-map', 'o-shield-check', 'o-trash',
-        ]);
-        $categoryName = $categories->firstWhere('id', $form['category'])?->name;
+        $selectedCategory = $categories->firstWhere('id', $form['category']);
         $existing = $this->listing?->images->keyBy('id');
         $firstPhoto = $photos[0] ?? null;
     @endphp
@@ -73,8 +69,8 @@
                     <legend class="a04-legend">Kategori properti <span aria-hidden="true">*</span></legend>
                     <div class="a04-choices">
                         @foreach ($categories as $category)
-                            <x-admin.editor-choice name="category" :value="$category->id" :label="$category->name"
-                                :icon="$categoryIcons[$category->name] ?? 'o-building-office'" wire:model.live="form.category" />
+                            <x-admin.editor-choice name="category" :value="$category->id" :label="$category->name.($category->is_active ? '' : ' (nonaktif)')"
+                                :icon="$category->icon ?? 'o-building-office-2'" wire:model.live="form.category" />
                         @endforeach
                     </div>
                     @error('form.category') <p class="a04-error" role="alert">{{ $message }}</p> @enderror
@@ -148,12 +144,12 @@
                     <span class="a04-heading-icon"><x-icon name="o-squares-2x2" class="size-6" /></span>
                     <div><h2>Spesifikasi & Fasilitas</h2><p class="admin-muted">Isi spesifikasi yang tersedia dan pilih fasilitas properti.</p></div>
                 </div>
-                @if (in_array($categoryName, ['Rumah', 'Kos', 'Ruko'], true))
+                @if ($selectedCategory?->supportsRooms())
                     <div class="a04-two">
                         <x-input type="number" label="Kamar tidur" wire:model="form.bedrooms" min="0" max="65535" />
                         <x-input type="number" label="Kamar mandi" wire:model="form.bathrooms" min="0" max="65535" />
                     </div>
-                @elseif ($categoryName !== 'Tanah')
+                @elseif (! $selectedCategory)
                     <p class="admin-muted">Pilih kategori pada Informasi Umum untuk menentukan spesifikasi kamar.</p>
                 @endif
                 <fieldset>
@@ -161,10 +157,13 @@
                     <div class="a04-choices">
                         @foreach ($facilities as $facility)
                             <x-admin.editor-choice type="checkbox" :value="$facility->id" :label="$facility->name"
-                                :icon="$facilityIcons[$facility->name]" wire:model="form.facilities" />
+                                :icon="$facility->icon ?? 'o-check-circle'" wire:model="form.facilities" />
                         @endforeach
                     </div>
                     @error('form.facilities') <p class="a04-error" role="alert">{{ $message }}</p> @enderror
+                    @if ($historicalFacilities->isNotEmpty())
+                        <p class="admin-muted mt-2">Fasilitas nonaktif yang tetap tercatat: {{ $historicalFacilities->pluck('name')->implode(', ') }}.</p>
+                    @endif
                 </fieldset>
             </section>
 

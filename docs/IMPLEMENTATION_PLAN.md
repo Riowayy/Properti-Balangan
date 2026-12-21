@@ -154,3 +154,11 @@ Foto dikompresi menjadi WebP dengan GD pada disk privat. Dekoder membatasi sumbe
 Pembuatan akun mengirim tautan pengaturan kata sandi secara otomatis setelah transaksi selesai. Admin dapat mengirim ulang pemberitahuan atau tautan reset. Password Broker menyimpan token sekali pakai selama 60 menit dan membatasi pengiriman ulang sekali per menit. Penonaktifan dan reset mencabut sesi lama menggunakan `users.session_version`, termasuk saat penyimpanan sesi menggunakan file. Penonaktifan juga membatalkan token pengaturan kata sandi. [Password Broker Laravel](https://laravel.com/docs/13.x/passwords)
 
 Atur `APP_URL` ke alamat yang dapat dijangkau penerima. Untuk pengiriman SMTP, isi `MAIL_MAILER=smtp`, `MAIL_SCHEME`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, dan alamat pengirim `MAIL_FROM_ADDRESS` sesuai penyedia pada `.env`. Lingkungan browser uji memakai `MAIL_MAILER=array`. Kegagalan transport SMTP memberi status gagal dan opsi kirim ulang setelah jeda, dengan akun tetap tersimpan. [Laravel Mail](https://laravel.com/docs/13.x/mail)
+
+## A06 Pengelolaan Kategori dan Fasilitas M5.8.6
+
+`/admin/master-data` memakai Gate admin dan Policy master data. Nama unik di masing-masing tabel dan ikon dipilih dari koleksi tetap. Perubahan status mempertahankan ID, seluruh relasi, serta publikasi yang sudah berlaku. Statistik total mencakup entri nonaktif sehingga data historis dapat ditemukan melalui filter.
+
+A04 memeriksa kembali status pilihan di transaksi simpan. Kategori nonaktif yang sudah terhubung dapat tetap dipakai pada penawaran tersebut. Fasilitas nonaktif yang sudah terhubung tetap tersimpan ketika penawaran disunting. Katalog dan peta memakai pilihan aktif untuk filter, dengan label historis tetap tampil pada penawaran lama. Scope `active()` tersedia untuk form pemilik O02 ketika diimplementasikan.
+
+Migrasi mengisi status aktif dan ikon untuk empat kategori serta delapan fasilitas bawaan berdasarkan nama yang ada. Empat fasilitas historis pada database pengembangan tetap nonaktif. `catalog_key` mengikat aset foto dan aturan kamar kategori bawaan, serta memungkinkan seeder menemukan entri yang sudah berganti nama tanpa membuat duplikat atau mengaktifkannya kembali.

@@ -72,8 +72,8 @@ class TemporaryDemoSeeder extends Seeder
                 $owners[] = $owner;
             }
 
-            $categories = PropertyCategory::query()->pluck('id', 'name');
-            $facilities = Facility::query()->whereIn('name', Facility::CATALOG_NAMES)->pluck('id', 'name');
+            $categories = PropertyCategory::query()->whereNotNull('catalog_key')->pluck('id', 'catalog_key');
+            $facilities = Facility::query()->whereNotNull('catalog_key')->pluck('id', 'catalog_key');
             $imageDisk = Storage::disk('local');
 
             foreach (self::LISTINGS as $index => [$category, $title, $image, $price, $period, $facilityNames]) {

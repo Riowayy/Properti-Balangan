@@ -107,7 +107,7 @@ class PropertyEditor extends Component
             ] as $field => $value) {
                 $this->form[$field] = (string) $value;
             }
-            $this->form['facilities'] = $listing->facilities->whereIn('name', Facility::CATALOG_NAMES)->modelKeys();
+            $this->form['facilities'] = $listing->facilities->where('is_active', true)->modelKeys();
 
             foreach (self::CONSENTS as $kind) {
                 if ($this->hasConsent($listing, $kind)) {
@@ -130,7 +130,7 @@ class PropertyEditor extends Component
             return null;
         }
 
-        $listing = Property::with('images')->findOrFail($this->propertyId);
+        $listing = Property::with(['images', 'facilities'])->findOrFail($this->propertyId);
         Gate::authorize('update', $listing);
 
         return $listing;
@@ -251,6 +251,7 @@ class PropertyEditor extends Component
                     throw ValidationException::withMessages(['form.whatsapp.at' => 'Nomor pemilik telah berubah. Buka ulang editor dan konfirmasikan nomor terkini.']);
                 }
 
+                $facilityIds = $this->validateMasterData($listing, $fields);
                 $oldOwner = $listing->property_owner_id;
                 $listing->forceFill([
                     'property_owner_id' => $owner?->id, 'property_category_id' => $fields['category'],
@@ -278,9 +279,7 @@ class PropertyEditor extends Component
                     $listing->created_by = auth()->id();
                 }
                 $listing->save();
-                $legacyFacilities = $creating ? [] : $listing->facilities()
-                    ->whereNotIn('facilities.name', Facility::CATALOG_NAMES)->pluck('facilities.id')->all();
-                $listing->facilities()->sync(array_merge($fields['facilities'], $legacyFacilities));
+                $listing->facilities()->sync($facilityIds);
                 $obsolete = $this->savePhotos($listing, $publish, $store, $written);
 
                 if ($publish) {
@@ -322,9 +321,11 @@ class PropertyEditor extends Component
 
         return view('livewire.admin.property-editor', [
             'districts' => District::orderBy('name')->get(['id', 'name']),
-            'categories' => PropertyCategory::orderBy('id')->get(['id', 'name']),
+            'categories' => PropertyCategory::where(fn ($query) => $query->active()
+                ->orWhere('id', $this->listing?->property_category_id))->orderBy('id')->get(),
             'owners' => PropertyOwner::orderBy('name')->get(['id', 'name']),
-            'facilities' => Facility::whereIn('name', Facility::CATALOG_NAMES)->orderBy('id')->get(['id', 'name']),
+            'facilities' => Facility::active()->orderBy('id')->get(),
+            'historicalFacilities' => $this->listing?->facilities->where('is_active', false) ?? collect(),
             'draftAllowed' => $this->listing === null || self::canSaveDraft($this->listing),
             'photoLimit' => self::PHOTO_LIMIT,
         ])->layout('components.layouts.admin', ['title' => $this->propertyId ? 'Edit Penawaran' : 'Tambah Penawaran']);
@@ -340,8 +341,8 @@ class PropertyEditor extends Component
             }
         }
         $district = is_numeric($fields['district']) ? $fields['district'] : null;
-        $category = is_numeric($fields['category']) ? PropertyCategory::whereKey($fields['category'])->value('name') : null;
-        $rooms = in_array($category, ['Rumah', 'Kos', 'Ruko'], true) ? ['nullable', 'integer', 'min:0', 'max:65535'] : ['prohibited'];
+        $category = is_numeric($fields['category']) ? PropertyCategory::find($fields['category']) : null;
+        $rooms = $category?->supportsRooms() ? ['nullable', 'integer', 'min:0', 'max:65535'] : ['prohibited'];
         $rules = [
             'title' => [$required, 'string', 'max:150'],
             'category' => [$required, 'integer', 'exists:property_categories,id'],
@@ -360,8 +361,8 @@ class PropertyEditor extends Component
             'longitude' => ['nullable', 'required_with:form.latitude', 'numeric', 'decimal:0,6', 'between:-180,180'],
             'bedrooms' => $rooms,
             'bathrooms' => $rooms,
-            'facilities' => ['array', 'max:8'],
-            'facilities.*' => ['integer', 'distinct', Rule::exists('facilities', 'id')->whereIn('name', Facility::CATALOG_NAMES)],
+            'facilities' => ['array', 'list'],
+            'facilities.*' => ['integer', 'distinct'],
         ];
 
         foreach (self::CONSENTS as $kind) {
@@ -537,9 +538,30 @@ class PropertyEditor extends Component
 
     private function clearUnsupportedRooms(): void
     {
-        if (is_numeric($this->form['category']) && PropertyCategory::whereKey($this->form['category'])->value('name') === 'Tanah') {
+        $category = is_numeric($this->form['category']) ? PropertyCategory::find($this->form['category']) : null;
+        if (! $category?->supportsRooms()) {
             $this->form['bedrooms'] = $this->form['bathrooms'] = '';
         }
+    }
+
+    private function validateMasterData(Property $listing, array $fields): array
+    {
+        if ($fields['category'] !== null) {
+            $category = PropertyCategory::whereKey($fields['category'])->sharedLock()->first();
+            if (! $category || (! $category->is_active && $category->id !== $listing->property_category_id)) {
+                throw ValidationException::withMessages(['form.category' => 'Pilih kategori yang masih aktif.']);
+            }
+        }
+
+        $current = $listing->exists ? $listing->facilities()->pluck('facilities.id')->all() : [];
+        $selected = array_map('intval', $fields['facilities']);
+        $entries = Facility::whereKey(array_unique(array_merge($current, $selected)))->orderBy('id')->sharedLock()->get();
+        $allowed = $entries->filter(fn (Facility $entry) => $entry->is_active || in_array($entry->id, $current, true))->modelKeys();
+        if (array_diff($selected, $allowed)) {
+            throw ValidationException::withMessages(['form.facilities' => 'Pilih fasilitas yang masih aktif.']);
+        }
+
+        return array_merge($selected, $entries->where('is_active', false)->modelKeys());
     }
 
     private function revisionOf(Property $listing): string

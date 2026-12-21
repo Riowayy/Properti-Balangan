@@ -46,10 +46,12 @@ Saat pending, pemilik tidak dapat mengubah pengajuan. Admin mengembalikan revisi
 
 - Akun nonaktif kehilangan akses login dan akses privat dari sesi lama. Penawaran tetap mengikuti status dan persetujuannya. Identitas pemilik tetap tercatat.
 - Soft delete merupakan tindakan admin di luar transisi publikasi. Penawaran dan fotonya langsung dikeluarkan dari akses publik, termasuk URL langsung. Riwayat dan metadata dipertahankan.
-- Admin mengelola kategori dan fasilitas. Pilihan fasilitas P02 adalah Garasi, Wi-Fi, Dapur, AC, Furniture, Akses Jalan, Security, dan Angkutan Sampah. Filter gabungan mencocokkan semua fasilitas yang dipilih. Entri historis tetap tersimpan agar relasi penawaran lama terjaga.
+- Admin mengelola kategori dan fasilitas tanpa aksi hapus. Pilihan awal fasilitas P02 adalah Garasi, Wi-Fi, Dapur, AC, Furniture, Akses Jalan, Security, dan Angkutan Sampah. Pilihan baru dan filter publik memakai master data aktif. Filter gabungan mencocokkan semua fasilitas yang dipilih. Penonaktifan mempertahankan relasi dan informasi penawaran lama.
 
 Keputusan A01–A06 menjadi acuan rancangan. Penerapan skema menunggu otorisasi fase implementasi.
 
 ### Spesifikasi kamar P03 V1.2
 
 Rumah, Kos, dan Ruko dapat mencantumkan jumlah kamar tidur dan kamar mandi secara opsional. Nilai harus bilangan bulat nonnegatif. Nilai 0 menyatakan kamar memang tidak ada, sedangkan NULL menyatakan belum dicatat dan tidak ditampilkan. Tanah tidak menerima kedua spesifikasi. Form input admin A04 dan pemilik O02 harus menyembunyikan serta mengosongkan kedua field ketika kategori berubah menjadi Tanah. Input dan perubahan dari pemilik mengikuti aturan review A05.
+
+Aturan kamar melekat pada identitas tetap kategori bawaan, termasuk jika namanya diedit. Kategori tambahan belum memiliki aturan kamar, sehingga A04 dan fondasi O02 memperlakukannya sebagai kategori tanpa spesifikasi kamar.

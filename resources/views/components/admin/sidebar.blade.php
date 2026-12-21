@@ -28,7 +28,7 @@
                 ['Kelola Penawaran', 'o-building-office-2', 'admin.properties.index'],
                 ['Pemeriksaan', 'o-clipboard-document-check', 'admin.reviews.index'],
                 ['Kelola Pemilik', 'o-users', 'admin.owners.index'],
-                ['Kategori & Fasilitas', 'o-squares-plus', null],
+                ['Kategori & Fasilitas', 'o-squares-plus', 'admin.master-data.index'],
             ] as [$label, $icon, $route])
                 @php
                     $available = $route && Route::has($route);

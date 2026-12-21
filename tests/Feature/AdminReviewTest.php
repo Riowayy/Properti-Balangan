@@ -69,6 +69,27 @@ class AdminReviewTest extends TestCase
         Livewire::test(ReviewIndex::class)->assertForbidden();
     }
 
+    public function test_review_checks_room_counts_using_the_category_key(): void
+    {
+        $listing = $this->pending();
+        $listing->category->forceFill(['name' => 'Hunian'])->save();
+        $listing->forceFill(['bedrooms' => 2])->save();
+
+        Livewire::test(ReviewDetail::class, ['property' => (string) $listing->id])
+            ->assertViewHas('checks', fn (array $checks) => $checks['Informasi properti']);
+
+        $land = PropertyCategory::where('catalog_key', 'Tanah')->sole();
+        $land->forceFill(['name' => 'Lahan'])->save();
+        $listing->forceFill(['property_category_id' => $land->id])->save();
+
+        Livewire::test(ReviewDetail::class, ['property' => (string) $listing->id])
+            ->assertViewHas('checks', fn (array $checks) => ! $checks['Informasi properti']);
+
+        $listing->forceFill(['bedrooms' => null])->save();
+        Livewire::test(ReviewDetail::class, ['property' => (string) $listing->id])
+            ->assertViewHas('checks', fn (array $checks) => $checks['Informasi properti']);
+    }
+
     private function pending(): Property
     {
         $this->seed();

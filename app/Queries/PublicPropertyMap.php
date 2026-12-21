@@ -11,7 +11,7 @@ class PublicPropertyMap
     public function get(?string $districtCode = null, ?string $villageCode = null, ?int $categoryId = null, ?RentalPeriod $period = null, ?int $minimum = null, ?int $maximum = null): array
     {
         $properties = Property::visibleToPublic()
-            ->with(['category:id,name', 'village:id,district_id,code,name', 'village.district:id,code,name', 'primaryImage:id,property_id'])
+            ->with(['category:id,name,catalog_key,icon', 'village:id,district_id,code,name', 'village.district:id,code,name', 'primaryImage:id,property_id'])
             ->when($districtCode !== null, fn (Builder $query) => $query
                 ->whereHas('village.district', fn (Builder $district) => $district->where('code', $districtCode)))
             ->when($villageCode !== null, fn (Builder $query) => $query
@@ -36,6 +36,8 @@ class PublicPropertyMap
                 'id' => $property->id,
                 'title' => $property->title,
                 'category' => $property->category->name,
+                'category_key' => $property->category->catalog_key,
+                'category_icon' => $property->category->icon,
                 'place' => $property->village->name.', '.$property->village->district->name,
                 'price' => 'Rp '.number_format((int) $property->rental_price, 0, ',', '.').' / '.($property->rental_period === RentalPeriod::Monthly ? 'bulan' : 'tahun'),
                 'photo' => $property->primaryImage ? route('catalog.photo', [$property, $property->primaryImage]) : null,

@@ -23,12 +23,12 @@ Rancangan mencakup 10 tabel domain termasuk `users` yang sudah ada di scaffold L
 |---|---|
 | users | id PK; name VARCHAR(150); email VARCHAR(255) UNIQUE, dinormalisasi; password VARCHAR(255) hash; role VARCHAR(20) `admin`/`owner`; is_active BOOLEAN default true; session_version BIGINT UNSIGNED default 0; kolom auth dan timestamps bawaan Laravel |
 | property_owners | id PK; user_id FK users UNIQUE nullable; name VARCHAR(150); whatsapp_number VARCHAR(20) dinormalisasi; email VARCHAR(255) nullable; timestamps |
-| property_categories | id PK; name VARCHAR(100) UNIQUE; timestamps |
+| property_categories | id PK; name VARCHAR(100) UNIQUE; catalog_key VARCHAR(30) UNIQUE nullable; icon VARCHAR(40) nullable; is_active BOOLEAN default false; timestamps |
 | districts | id PK; code VARCHAR(20) UNIQUE dari data resmi Balangan; name VARCHAR(100); timestamps |
 | villages | id PK; district_id FK districts; code VARCHAR(20) UNIQUE dari data resmi; name VARCHAR(100); type VARCHAR(10) `desa`/`kelurahan`; is_active BOOLEAN default true; timestamps |
 | properties | id PK; property_owner_id FK property_owners; property_category_id FK property_categories; village_id FK villages; title VARCHAR(150); description TEXT; address TEXT; rental_price DECIMAL(15,0); rental_period VARCHAR(10) `monthly`/`yearly`; payment_terms TEXT nullable (informasi saja); publication_status VARCHAR(24) default `draft`; availability_status dan requested_availability_status VARCHAR(20) nullable; submission_version BIGINT UNSIGNED default 0; created_by dan updated_by FK users; published_at TIMESTAMP nullable; deleted_at TIMESTAMP nullable; deleted_by FK users nullable; timestamps |
 | property_images | id PK; property_id FK properties; image_path VARCHAR(255) pada disk privat; sort_order TINYINT UNSIGNED; UNIQUE(property_id, sort_order); timestamps |
-| facilities | id PK; name VARCHAR(100) UNIQUE; timestamps |
+| facilities | id PK; name VARCHAR(100) UNIQUE; catalog_key VARCHAR(30) UNIQUE nullable; icon VARCHAR(40) nullable; is_active BOOLEAN default false; timestamps |
 | facility_property | property_id FK properties; facility_id FK facilities; PK gabungan (property_id, facility_id) |
 | listing_reviews | id PK; property_id FK properties; reviewed_by FK users; review_type VARCHAR(24) `owner_submission`/`admin_direct`; decision VARCHAR(24) `approved`/`revision_required`; submission_version BIGINT UNSIGNED nullable; UNIQUE(property_id, submission_version); notes TEXT nullable; previous_availability dan proposed_availability VARCHAR(20) nullable; created_at TIMESTAMP |
 

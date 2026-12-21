@@ -20,7 +20,8 @@ class PublicCatalogController extends Controller
 
     public function index(Request $request): Response
     {
-        $categories = array_keys(PropertyCategory::PUBLIC_ICONS);
+        $categories = PropertyCategory::publicOptions()->pluck('name')->all();
+        $facilities = Facility::active()->orderBy('id')->get(['id', 'name', 'icon']);
         $districts = District::query()->orderBy('name')->with([
             'villages' => fn ($query) => $query->where('is_active', true)->orderBy('name'),
         ])->get();
@@ -36,8 +37,8 @@ class PublicCatalogController extends Controller
             'period' => ['nullable', 'string', Rule::in(array_keys(self::PERIODS))],
             'min_price' => ['nullable', 'integer', 'min:0', 'max:999999999999999'],
             'max_price' => ['nullable', 'integer', 'min:0', 'max:999999999999999'],
-            'facilities' => ['array', 'list', 'max:8'],
-            'facilities.*' => ['required', 'string', 'distinct', Rule::in(Facility::CATALOG_NAMES)],
+            'facilities' => ['array', 'list', 'max:'.$facilities->count()],
+            'facilities.*' => ['required', 'string', 'distinct', Rule::in($facilities->pluck('name')->all())],
             'sort' => ['nullable', 'string', Rule::in(['latest', 'price_asc', 'price_desc'])],
             'page' => ['nullable', 'integer', 'min:1', 'max:1000000'],
         ], [
@@ -71,7 +72,7 @@ class PublicCatalogController extends Controller
         return response()->view('catalog.index', [
             'districts' => $districts,
             'categories' => $categories,
-            'facilities' => Facility::CATALOG_NAMES,
+            'facilities' => $facilities,
             'filters' => $filters,
             'priceInputs' => array_map(
                 fn ($value) => is_numeric($value) ? (string) $value : '',
@@ -86,7 +87,7 @@ class PublicCatalogController extends Controller
     {
         $listing = Property::visibleToPublic()->with([
             'owner', 'category', 'village.district', 'images',
-            'facilities' => fn ($facilities) => $facilities->whereIn('facilities.name', Facility::CATALOG_NAMES),
+            'facilities' => fn ($facilities) => $facilities->whereNotNull('facilities.icon'),
         ])->findOrFail($property);
 
         return response()->view('catalog.show', ['property' => $listing])->header('Cache-Control', 'private, no-store');
@@ -104,7 +105,7 @@ class PublicCatalogController extends Controller
     {
         $query = Property::visibleToPublic()->with([
             'category', 'village.district', 'primaryImage',
-            'facilities' => fn ($facilities) => $facilities->whereIn('facilities.name', Facility::CATALOG_NAMES),
+            'facilities' => fn ($facilities) => $facilities->whereNotNull('facilities.icon'),
         ]);
 
         if ($filters['q'] !== '') {

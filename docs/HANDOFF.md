@@ -1,5 +1,17 @@
 # Handoff Properti Sewaan Balangan
 
+## M5.8.6 — A06 Pengelolaan Kategori dan Fasilitas V2.0
+
+`/admin/master-data` memakai dua statistik dan tab kategori serta fasilitas. Admin dapat mencari, memfilter, menambah, mengedit nama dan ikon, serta mengubah status dengan konfirmasi. Filter publik dan pilihan baru memakai entri aktif. Relasi lama tetap tersimpan dan status publikasi penawaran tetap ditentukan oleh aturan sebelumnya. Aturan kamar dan foto kategori bawaan mengikuti identitas tetap ketika nama diubah. [Desain A06](../DESIGN.md#a06--pengelolaan-kategori-dan-fasilitas-v20) · [Implementasi](IMPLEMENTATION_PLAN.md#a06-pengelolaan-kategori-dan-fasilitas-m586)
+
+Migrasi A06 berstatus **Ran** pada batch 6 di `properti_balangan`. Backup pra-migrasi tersimpan di `%LOCALAPPDATA%/Properti_Balangan/DatabaseBackups`. Data lama pada 14 tabel dan 13 foreign key cocok. Empat kategori dan delapan fasilitas aktif memakai ID asal, empat fasilitas historis tetap nonaktif, dan akun migrasi dikunci kembali (4151). Hak akun aplikasi tetap DML.
+
+Playwright CLI port 8000 memeriksa A06 pada 1440 dan 390 px dalam tema terang serta Neutral Dark, termasuk modal, validasi nama, ikon, perubahan status, dan akses tamu serta pemilik. Perpindahan admin yang diuji memakai satu fetch per tujuan. Smoke test mencakup A01–A05 dan P01–P06, termasuk P03 yang tetap tampil saat kategori dan fasilitasnya nonaktif. Tile eksternal diintersepsi. Fixture browser dibersihkan dan sesi ditutup.
+
+Verifikasi akhir Playwright CLI di port 8106 memakai MariaDB uji. Checklist A03 menampilkan **Lengkap** untuk Rumah yang berganti nama menjadi Hunian dengan isian kamar pada 1440 px, serta **Belum lengkap** untuk Tanah yang berganti nama menjadi Lahan dengan isian kamar pada 390 px. Setelah Hunian dinonaktifkan melalui A06, URL filter katalog mengembalikan HTTP 422. Pilihan kategori dibaca ulang dari database agar validasi mengikuti status terkini. Fixture akhir dibersihkan dan sesi ditutup.
+
+Regresi penuh awal meluluskan 54 dari 55 tes. Satu kegagalan berasal dari pilihan filter kategori yang masih tersimpan setelah perubahan status. Setelah perbaikan, 16 tes terkait A03, A06, katalog, dan navigasi publik lulus dengan 365 asersi. Pint, lint PHP dan JavaScript, kompilasi Blade, serta build Vite lulus. Vite melaporkan peringatan dependensi opsional `fontaine`.
+
 ## M5.8.5 — A05 Pengelolaan Pemilik dan Akun V2.1
 
 Admin dapat mencari dan membuka detail pemilik, mengedit kontak, membuat akun untuk identitas baru atau lama, mengaktifkan atau menonaktifkan akun, dan mengirim tautan pengaturan kata sandi. Form A05 memakai aksi pembuatan identitas yang sama dengan A04. Perubahan WhatsApp yang dikonfirmasi pemilik mencabut persetujuan nomor lama per penawaran. Penonaktifan dan reset mencabut sesi lama tanpa mengubah status penawaran. [Desain A05](../DESIGN.md#a05--pengelolaan-pemilik-dan-akun-v21) · [Konfigurasi SMTP](IMPLEMENTATION_PLAN.md#a05-pengelolaan-pemilik-dan-akun-m585)

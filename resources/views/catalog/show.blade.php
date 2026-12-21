@@ -16,11 +16,6 @@
             : $property->address.', '.$location;
         $mapsUrl = 'https://www.google.com/maps/search/?api=1&query='.rawurlencode($mapsQuery);
         $period = $property->rental_period === \App\Enums\RentalPeriod::Monthly ? 'bulan' : 'tahun';
-        $facilityIcons = [
-            'Garasi' => 'o-home-modern', 'Wi-Fi' => 'o-wifi', 'Dapur' => 'o-fire',
-            'AC' => 'o-sun', 'Furniture' => 'o-archive-box', 'Akses Jalan' => 'o-map',
-            'Security' => 'o-shield-check', 'Angkutan Sampah' => 'o-trash',
-        ];
         $breadcrumbs = [
             ['label' => 'Katalog', 'link' => $catalogUrl],
             ['label' => 'Detail Properti'],
@@ -104,7 +99,7 @@
                     @if ($property->facilities->isNotEmpty())
                         <ul>
                             @foreach ($property->facilities as $facility)
-                                <li><x-icon :name="$facilityIcons[$facility->name] ?? 'o-check'" aria-hidden="true" /> {{ $facility->name }}</li>
+                                <li><x-icon :name="$facility->icon ?? 'o-check'" aria-hidden="true" /> {{ $facility->name }}</li>
                             @endforeach
                         </ul>
                     @else

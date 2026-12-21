@@ -278,7 +278,8 @@ async function initExplorer(explorer) {
         cluster.clearLayers();
         markerIndex.clear();
         for (const property of markers) {
-            const kind = Object.hasOwn(symbols, property.category) ? property.category : '';
+            const categoryKey = property.category_key ?? property.category;
+            const kind = Object.hasOwn(symbols, categoryKey) ? categoryKey : '';
             const icon = kind ? L.divIcon({
                 className: 'region-marker', iconSize: [32, 32], iconAnchor: [16, 29], popupAnchor: [0, -24],
                 html: '<span data-kind="' + kind + '">' + symbols[kind] + '</span>',

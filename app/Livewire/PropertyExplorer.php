@@ -45,7 +45,7 @@ class PropertyExplorer extends Component
     #[Computed]
     public function categories()
     {
-        return PropertyCategory::whereIn('name', array_keys(PropertyCategory::PUBLIC_ICONS))->orderBy('name')->get();
+        return PropertyCategory::publicOptions();
     }
 
     #[Computed]

@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\PropertyCategory;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -35,7 +36,7 @@ class DatabaseSeeder extends Seeder
             ] + $timestamps;
         }
 
-        DB::transaction(function () use ($districts, $villages, $timestamps): void {
+        DB::transaction(function () use ($districts, $villages): void {
             DB::table('districts')->upsert($districts, ['code'], ['name']);
             $districtIds = DB::table('districts')->pluck('id', 'code');
 
@@ -46,8 +47,9 @@ class DatabaseSeeder extends Seeder
             }, $villages);
             DB::table('villages')->upsert($villages, ['code'], ['district_id', 'name', 'type', 'is_active']);
 
-            $categories = array_map(fn (string $name): array => ['name' => $name] + $timestamps, ['Rumah', 'Kos', 'Tanah', 'Ruko']);
-            DB::table('property_categories')->upsert($categories, ['name'], ['name']);
+            foreach (PropertyCategory::DEFAULT_ICONS as $name => $icon) {
+                PropertyCategory::firstOrCreate(['catalog_key' => $name], ['name' => $name, 'icon' => $icon, 'is_active' => true]);
+            }
             $this->call(FacilitySeeder::class);
         });
     }

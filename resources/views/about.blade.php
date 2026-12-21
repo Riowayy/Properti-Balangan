@@ -1,10 +1,10 @@
 <x-layouts.public title="Tentang Kami">
     @php
-        $categories = [
-            ['name' => 'Rumah', 'description' => 'Sewa rumah tinggal untuk keluarga.', 'icon' => 'o-home-modern'],
-            ['name' => 'Kos', 'description' => 'Sewa kamar kos dengan berbagai fasilitas.', 'icon' => 'o-building-office-2'],
-            ['name' => 'Tanah', 'description' => 'Sewa lahan untuk usaha atau keperluan lainnya.', 'icon' => 'o-map'],
-            ['name' => 'Ruko', 'description' => 'Sewa ruko untuk kebutuhan usaha.', 'icon' => 'o-building-storefront'],
+        $descriptions = [
+            'Rumah' => 'Sewa rumah tinggal untuk keluarga.',
+            'Kos' => 'Sewa kamar kos dengan berbagai fasilitas.',
+            'Tanah' => 'Sewa lahan untuk usaha atau keperluan lainnya.',
+            'Ruko' => 'Sewa ruko untuk kebutuhan usaha.',
         ];
         $districts = ['Awayan', 'Batu Mandi', 'Halong', 'Juai', 'Lampihong', 'Paringin', 'Paringin Selatan', 'Tebing Tinggi'];
     @endphp
@@ -65,11 +65,13 @@
                     <p>Jelajahi informasi sewa untuk beragam jenis properti di Kabupaten Balangan.</p>
                 </div>
                 <div class="about-category-grid">
-                    @foreach ($categories as $category)
-                        <a wire:navigate class="about-category" href="{{ route('catalog.index', ['category' => $category['name']]) }}">
-                            <x-icon :name="$category['icon']" aria-hidden="true" />
-                            <h3>{{ $category['name'] }}</h3>
-                            <p>{{ $category['description'] }}</p>
+                    @foreach (\App\Models\PropertyCategory::publicOptions() as $category)
+                        <a wire:navigate class="about-category" href="{{ route('catalog.index', ['category' => $category->name]) }}">
+                            <x-icon :name="$category->icon ?? 'o-building-office-2'" aria-hidden="true" />
+                            <h3>{{ $category->name }}</h3>
+                            @if (isset($descriptions[$category->catalog_key]))
+                                <p>{{ $descriptions[$category->catalog_key] }}</p>
+                            @endif
                             <span>Lihat penawaran <x-icon name="o-arrow-right" aria-hidden="true" /></span>
                         </a>
                     @endforeach
