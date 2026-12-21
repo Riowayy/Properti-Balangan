@@ -46,6 +46,55 @@ html[data-theme='dark'] .home-page {
     --color-primary-content: #fff;
 }
 
+html[data-theme='light'] .home-page {
+    --home-paper: var(--light-ground);
+    --home-surface: var(--light-surface);
+    --home-ink: var(--light-text);
+    --home-brown: var(--light-primary);
+    --home-brown-hover: var(--light-primary-hover);
+    --home-accent: var(--light-accent);
+    --home-header: var(--light-header);
+    --home-brand: var(--light-sidebar);
+    --home-tint: var(--light-sidebar);
+    --home-hover: var(--light-hover);
+    --home-line: var(--light-border);
+    --home-control-line: var(--light-control-border);
+    --home-link: var(--light-primary-hover);
+    --home-muted: var(--light-muted);
+    --home-icon: var(--light-primary);
+}
+
+html[data-theme='light'] .home-header {
+    border-bottom: 1px solid var(--home-line);
+}
+
+html[data-theme='light'] :is(.home-category, .home-card, .catalog-card, .catalog-detail-card, .guide-step-card, .about-category, .region-map-frame) {
+    box-shadow: var(--light-elevation);
+}
+
+html[data-theme='light'] .home-choice-options > [aria-selected='true'] {
+    border-color: var(--home-brown);
+    color: var(--home-link);
+}
+
+html[data-theme='light'] .region-result:is(:hover, .is-selected) {
+    --home-muted: var(--light-muted-on-hover);
+}
+
+html[data-theme='light'] .home-page .home-detail {
+    --btn-bg: var(--home-brand);
+    --btn-fg: var(--home-link);
+    --btn-border: var(--home-control-line);
+}
+
+html[data-theme='light'] .home-page .home-detail:hover {
+    --btn-bg: var(--home-hover);
+}
+
+html[data-theme='light'] .home-card-media span {
+    background: var(--home-brown);
+}
+
 html[data-theme='dark'] .home-page :focus-visible { outline-color: var(--home-accent); }
 html[data-theme='dark'] .home-skip { background: var(--home-accent); color: var(--home-paper); }
 

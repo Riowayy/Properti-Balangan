@@ -1,5 +1,18 @@
 # Baseline visual Properti Sewaan Balangan
 
+## Global Light Theme Refinement V2.0
+
+Token Light Mode berikut menjadi acuan warna A01–A06 dan P01–P06. Spesifikasi komposisi, tipografi, aset, dan perilaku halaman tetap mengikuti baseline masing-masing.
+
+| Peran | Warna |
+|---|---|
+| Latar utama, sidebar, header, kartu | `#EAE4DB`, `#F3ECE2`, `#F8F4ED`, `#FFFCF7` |
+| Primer/aktif, aksen | `#795548`, `#B77948` |
+| Border struktur, border kontrol | `#D6C9B9`, `#897463` |
+| Teks utama, teks sekunder, hover | `#302A25`, `#6D6258`, `#E5D8C8` |
+
+`resources/css/theme.css` menghubungkan token terang ke warna dasar daisyUI yang dipakai komponen maryUI. Sidebar aktif serta tab dan pagination terpilih memakai cokelat dengan teks putih. Pilihan formulir memakai latar tint dan border primer, dengan fokus yang jelas. Kartu dan panel diagram memakai border struktural serta bayangan tipis. Warna ikon statistik mengikuti makna status; diagram memakai grid, legenda, dan tooltip yang membaca warna tema. Publik mempertahankan foto hero, aksen hangat, dan footer cokelat. Neutral Dark memakai konfigurasi yang sama dengan baseline. [daisyUI](https://daisyui.com/docs/themes/) · [Tailwind CSS](https://tailwindcss.com/docs/theme) · [maryUI](https://mary-ui.com/docs) · [Chart.js](https://www.chartjs.org/docs/latest/) · [Livewire Navigate](https://livewire.laravel.com/docs/4.x/navigate)
+
 ## Layout publik P01–P06
 
 `components/layouts/public.blade.php` memakai komponen header dan footer di `components/public` dengan satu daftar navigasi. Header mempertahankan status aktif berdasarkan route, menu seluler, aksi Mulai Cari, dan pilihan tema. Slot head memuat aset halaman seperti peta P06.

@@ -1,0 +1,56 @@
+html[data-theme='light'] {
+    --light-ground: #eae4db;
+    --light-sidebar: #f3ece2;
+    --light-header: #f8f4ed;
+    --light-surface: #fffcf7;
+    --light-primary: #795548;
+    --light-primary-hover: #624235;
+    --light-accent: #b77948;
+    --light-border: #d6c9b9;
+    --light-text: #302a25;
+    --light-muted: #6d6258;
+    --light-muted-on-hover: #60544a;
+    --light-hover: #e5d8c8;
+    --light-control-border: #897463;
+    --light-elevation: 0 2px 5px #302a2510;
+
+    --color-base-100: var(--light-surface);
+    --color-base-200: var(--light-header);
+    --color-base-300: var(--light-border);
+    --color-base-content: var(--light-text);
+    --color-primary: var(--light-primary);
+    --color-primary-content: #fff;
+    --color-accent: var(--light-accent);
+    --color-accent-content: #211810;
+}
+
+[data-theme='light'] :is(.admin-page, .home-page) {
+    :is(.input, .select, .textarea, .file-input):not(:disabled) {
+        border-color: var(--light-control-border);
+    }
+
+    select:has(option[value='']):not(:disabled, :has(option[value='']:checked)) {
+        border-color: var(--light-primary);
+        background-color: var(--light-sidebar);
+    }
+
+    :is(.input, .select, .textarea, .file-input):is(.input-error, .select-error, .textarea-error, .file-input-error, [aria-invalid='true'], :has([aria-invalid='true'])) {
+        border-color: #a23f2d;
+    }
+
+    :is(input, textarea)::placeholder {
+        color: var(--light-muted);
+        opacity: 1;
+    }
+
+    :is(.input, .textarea, .file-input):focus-within, :is(.select, .btn, a, summary):focus-visible {
+        outline: 2px solid var(--light-primary);
+        outline-offset: 2px;
+    }
+
+    :is(.dropdown-content.menu, .modal-box) {
+        border: 1px solid var(--light-border);
+        background-color: var(--light-surface);
+        color: var(--light-text);
+    }
+}

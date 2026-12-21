@@ -7,8 +7,8 @@ Chart.register(ArcElement, BarController, BarElement, CategoryScale, DoughnutCon
     LineController, LineElement, LinearScale, PointElement, Tooltip);
 Chart.defaults.font.family = 'Plus Jakarta Sans, sans-serif';
 
-function color(chart, name) {
-    return getComputedStyle(chart.canvas).getPropertyValue(`--admin-${name}`).trim();
+function color(chart, name, fallback = '') {
+    return getComputedStyle(chart.canvas).getPropertyValue(`--admin-${name}`).trim() || fallback;
 }
 
 const dashboardStyle = {
@@ -17,6 +17,10 @@ const dashboardStyle = {
         const options = chart.config.options;
         const dataset = chart.data.datasets[0];
         const plot = chart.canvas.closest('[data-chart]').dataset.chart;
+        options.plugins.tooltip = {
+            ...options.plugins.tooltip,
+            backgroundColor: () => color(chart, 'chart-tooltip', Tooltip.defaults.backgroundColor),
+        };
 
         if (plot === 'status') {
             dataset.borderColor = () => color(chart, 'surface');
@@ -33,7 +37,7 @@ const dashboardStyle = {
             beginAtZero: true,
             suggestedMax: Math.max(1, ...dataset.data) * 1.12,
             display: !horizontal,
-            grid: { color: () => color(chart, 'border') },
+            grid: { color: () => color(chart, 'chart-grid') },
             border: { display: false, dash: [4, 4] },
             ticks: { color: () => color(chart, 'muted'), precision: 0, maxTicksLimit: 5 },
         };
@@ -44,7 +48,10 @@ const dashboardStyle = {
             dataset.pointBackgroundColor = () => color(chart, 'surface');
             dataset.backgroundColor = () => color(chart, 'area');
         } else {
-            dataset.backgroundColor = horizontal ? '#b18b6c' : ['#765346', '#b77b4d', '#cba582', '#a69380'];
+            const categoryColors = ['#765346', '#b77b4d', '#cba582', '#a69380'];
+            dataset.backgroundColor = ({ dataIndex }) => horizontal
+                ? color(chart, 'chart-district', '#b18b6c')
+                : color(chart, `chart-category-${dataIndex + 1}`, categoryColors[dataIndex % categoryColors.length]);
         }
     },
     beforeUpdate(chart) {

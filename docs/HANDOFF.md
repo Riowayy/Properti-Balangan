@@ -1,5 +1,13 @@
 # Handoff Properti Sewaan Balangan
 
+## Global Light Theme Refinement V2.0
+
+[DESIGN.md](../DESIGN.md#global-light-theme-refinement-v20) mencatat palet Light Mode bersama, termasuk border kontrol terpisah dari border struktural. Admin memakai sidebar aktif cokelat dengan teks dan ikon putih, tint semantik untuk statistik, serta grid, legenda, dan tooltip diagram yang mengikuti tema. P01–P06 memakai permukaan dan kontrol baru sambil mempertahankan foto dan footer cokelat. Tab A05/A06 mempunyai ID nyata yang dirujuk oleh panelnya. Teks subjudul diagram A01 sudah dikoreksi.
+
+Playwright pada port 8000 memeriksa 12 rute A01–A06 dan P01–P06 pada 1440/390 px di kedua tema. Latar, teks, border, bayangan, dan radius Neutral Dark pada komponen sampel cocok dengan baseline `0126a02`. Kontras Light Mode yang diukur mencakup teks sekunder terhadap latar utama 4,70:1, teks/ikon sidebar aktif 6,55:1, dan border kontrol terhadap kartu 4,33:1. Pemeriksaan mencakup empat diagram, tooltip, tabel, pagination, tab keyboard, modal, fokus form, filter HTTP 422, serta satu fetch pada perpindahan A01 → A02.
+
+Regresi PHPUnit terkait lulus 36 tes dengan 896 asersi. Pint, lint JavaScript, kompilasi Blade, dan build Vite lulus. Detektor gaya menandai Plus Jakarta Sans, yang dipertahankan sebagai tipografi baseline. Fixture dan sesi browser sudah dibersihkan.
+
 ## M5.8.7 — Audit akhir admin
 
 [Audit admin](AUDIT_ADMIN.md) merangkum A01–A06 dan integrasi P01–P06. Patch dependensi meningkatkan Laravel ke 13.48.0 dan Fortify ke 1.45.0 tanpa paket baru. Limiter login sekarang memakai kunci Fortify. Composer dan npm melaporkan nol advisory setelah pembaruan, dan build Vite berjalan tanpa peringatan Fontaine.

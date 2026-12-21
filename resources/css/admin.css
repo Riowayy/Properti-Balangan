@@ -3,6 +3,7 @@
     --admin-surface: #fffefd;
     --admin-subtle: #f6f2ee;
     --admin-border: #e3d8cc;
+    --admin-chart-grid: var(--admin-border);
     --admin-text: #302923;
     --admin-muted: #6c6056;
     --admin-accent: #765346;
@@ -36,6 +37,76 @@
     --admin-revision: #e49685;
     --admin-rented: #8cb5dc;
     --admin-owners: #baa1d0;
+}
+
+[data-theme='light'] .admin-page {
+    --admin-ground: var(--light-ground);
+    --admin-surface: var(--light-surface);
+    --admin-subtle: var(--light-header);
+    --admin-border: var(--light-border);
+    --admin-text: var(--light-text);
+    --admin-muted: var(--light-muted);
+    --admin-accent: var(--light-primary);
+    --admin-active: var(--light-hover);
+    --admin-area: color-mix(in srgb, var(--light-accent) 23%, transparent);
+    --admin-sidebar-surface: var(--light-sidebar);
+    --admin-header-surface: var(--light-header);
+    --admin-control-border: var(--light-control-border);
+    --admin-shadow: var(--light-elevation);
+    --admin-chart-grid: #c4b4a2;
+    --admin-chart-tooltip: var(--light-text);
+    --admin-chart-district: var(--light-primary);
+    --admin-chart-category-1: var(--light-primary);
+    --admin-chart-category-2: var(--light-accent);
+    --admin-chart-category-3: #82704c;
+    --admin-chart-category-4: #96735e;
+    --admin-draft: #82746a;
+    --admin-live: #316b55;
+    --admin-rented: #3b6088;
+}
+
+[data-theme='light'] .admin-menu a:not(.mary-active-menu):hover {
+    background: var(--light-hover);
+}
+
+[data-theme='light'] .admin-menu a.mary-active-menu {
+    background: var(--light-primary);
+    color: #fff;
+    box-shadow: none;
+}
+
+[data-theme='light'] .admin-stat > div > :first-child {
+    background: color-mix(in srgb, currentColor 13%, var(--admin-surface));
+}
+
+[data-theme='light'] :is(.a02-tab, .a04-tabs .btn):is([aria-pressed='true'], [aria-selected='true']),
+[data-theme='light'] .admin-page nav[role='navigation'] [aria-current='page'] > span {
+    background: var(--light-primary);
+    color: #fff;
+    border-color: var(--light-primary);
+}
+
+[data-theme='light'] .admin-page :is(.a02-primary.btn, .admin-brand-mark, .admin-avatar) {
+    background: var(--light-primary);
+}
+
+[data-theme='light'] .admin-page .a02-primary.btn:hover {
+    background: var(--light-primary-hover);
+}
+
+[data-theme='light'] .admin-table tbody tr:hover,
+[data-theme='light'] .a02-table tbody tr:hover {
+    --admin-muted: var(--light-muted-on-hover);
+    background: var(--light-header);
+}
+
+[data-theme='light'] .admin-legend { color: var(--admin-text); }
+[data-theme='light'] .admin-chart-empty-ring { border-color: var(--admin-border); }
+[data-theme='light'] .admin-empty {
+    border-block-start: 1px solid var(--admin-border);
+    background: var(--admin-subtle);
+    margin-block-start: .65rem;
+    padding: .85rem;
 }
 
 .admin-page :focus-visible,
@@ -121,7 +192,7 @@
     height: 100dvh;
     overflow-y: auto;
     padding: 0;
-    background: var(--admin-surface);
+    background: var(--admin-sidebar-surface, var(--admin-surface));
 }
 
 .admin-header {
@@ -134,7 +205,7 @@
     min-height: 4.65rem;
     padding: .5rem clamp(.75rem, 2vw, 2rem);
     border-bottom: 1px solid var(--admin-border);
-    background: var(--admin-surface);
+    background: var(--admin-header-surface, var(--admin-surface));
 }
 .admin-header-title, .admin-header-actions, .admin-account-trigger {
     display: flex;
@@ -174,7 +245,7 @@
     border: 1px solid var(--admin-border);
     border-radius: .85rem;
     background: var(--admin-surface);
-    box-shadow: none;
+    box-shadow: var(--admin-shadow, none);
 }
 .admin-stat { padding: .85rem; }
 .admin-stat > div { flex-direction: column; align-items: flex-start; gap: .65rem; }
@@ -257,7 +328,7 @@
         height: 100%;
         min-width: 0;
         border-inline-end: 1px solid var(--admin-border);
-        background: var(--admin-surface);
+        background: var(--admin-sidebar-surface, var(--admin-surface));
     }
     .admin-sidebar .menu-disabled, .admin-sidebar .menu-disabled > a { pointer-events: auto; }
     .admin-sidebar .menu-disabled > a { cursor: default; }
@@ -333,7 +404,7 @@
 .a03-modal .textarea,
 .a04-page :is(.input, .select, .textarea, .file-input) {
     min-height: 2.75rem;
-    border-color: var(--admin-border);
+    border-color: var(--admin-control-border, var(--admin-border));
     background-color: var(--admin-surface);
     color: var(--admin-text);
 }

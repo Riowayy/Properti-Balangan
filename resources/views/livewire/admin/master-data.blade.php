@@ -20,9 +20,12 @@
             @keydown.arrow-left.prevent="$el.querySelector('[aria-selected=false]').focus(); $el.querySelector('[aria-selected=false]').click()"
             @keydown.arrow-right.prevent="$el.querySelector('[aria-selected=false]').focus(); $el.querySelector('[aria-selected=false]').click()">
             @foreach (['categories' => ['Kategori Properti', 'o-rectangle-stack'], 'facilities' => ['Fasilitas Properti', 'o-list-bullet']] as $key => [$tabLabel, $tabIcon])
-                <x-button :label="$tabLabel" :icon="$tabIcon" class="btn-ghost" role="tab" id="a06-tab-{{ $key }}"
-                    :aria-selected="$tab === $key ? 'true' : 'false'" :tabindex="$tab === $key ? '0' : '-1'"
-                    aria-controls="a06-results" wire:click="selectTab('{{ $key }}')" />
+                <button type="button" class="btn btn-ghost" role="tab" id="a06-tab-{{ $key }}" wire:key="a06-tab-{{ $key }}"
+                    aria-selected="{{ $tab === $key ? 'true' : 'false' }}" tabindex="{{ $tab === $key ? '0' : '-1' }}"
+                    aria-controls="a06-results" wire:click="selectTab('{{ $key }}')">
+                    <span class="block"><x-icon :name="$tabIcon" /></span>
+                    <span>{{ $tabLabel }}</span>
+                </button>
             @endforeach
         </div>
         <div class="a06-toolbar">

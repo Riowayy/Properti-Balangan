@@ -33,9 +33,12 @@
                 @keydown.arrow-left.prevent="$el.querySelector('[aria-selected=false]').focus(); $el.querySelector('[aria-selected=false]').click()"
                 @keydown.arrow-right.prevent="$el.querySelector('[aria-selected=false]').focus(); $el.querySelector('[aria-selected=false]').click()">
                 @foreach (['properties' => ['Daftar Properti', 'o-home'], 'account' => ['Pengaturan Akun', 'o-user-circle']] as $key => [$label, $icon])
-                    <x-button :$label :$icon class="btn-ghost" role="tab" id="owner-tab-{{ $key }}"
-                        :aria-selected="$tab === $key ? 'true' : 'false'" :tabindex="$tab === $key ? '0' : '-1'"
-                        aria-controls="owner-panel-{{ $key }}" wire:click="selectTab('{{ $key }}')" />
+                    <button type="button" class="btn btn-ghost" role="tab" id="owner-tab-{{ $key }}" wire:key="owner-tab-{{ $key }}"
+                        aria-selected="{{ $tab === $key ? 'true' : 'false' }}" tabindex="{{ $tab === $key ? '0' : '-1' }}"
+                        aria-controls="owner-panel-{{ $key }}" wire:click="selectTab('{{ $key }}')">
+                        <span class="block"><x-icon :name="$icon" /></span>
+                        <span>{{ $label }}</span>
+                    </button>
                 @endforeach
             </div>
 
