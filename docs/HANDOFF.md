@@ -1,5 +1,13 @@
 # Handoff Properti Sewaan Balangan
 
+## M5.8.7 — Audit akhir admin
+
+[Audit admin](AUDIT_ADMIN.md) merangkum A01–A06 dan integrasi P01–P06. Patch dependensi meningkatkan Laravel ke 13.48.0 dan Fortify ke 1.45.0 tanpa paket baru. Limiter login sekarang memakai kunci Fortify. Composer dan npm melaporkan nol advisory setelah pembaruan, dan build Vite berjalan tanpa peringatan Fontaine.
+
+Playwright CLI memeriksa 14 rute pada 1440 dan 390 px dalam kedua tema di port 8000. Perpindahan A01 ke A02 menghasilkan satu fetch per kombinasi. Target A06 menolak akun pemilik dan P02 menolak filter master data nonaktif dengan HTTP 422. Jumlah query tetap pada sampel dua dan delapan penawaran. Fixture browser telah dibersihkan dan sesi ditutup. SMTP nyata menunggu integrasi akhir.
+
+PHPUnit penuh lulus 55 tes dengan 1.266 asersi. Pint, lint PHP/JavaScript, kompilasi Blade, dan build lulus.
+
 ## M5.8.6 — A06 Pengelolaan Kategori dan Fasilitas V2.0
 
 `/admin/master-data` memakai dua statistik dan tab kategori serta fasilitas. Admin dapat mencari, memfilter, menambah, mengedit nama dan ikon, serta mengubah status dengan konfirmasi. Filter publik dan pilihan baru memakai entri aktif. Relasi lama tetap tersimpan dan status publikasi penawaran tetap ditentukan oleh aturan sebelumnya. Aturan kamar dan foto kategori bawaan mengikuti identitas tetap ketika nama diubah. [Desain A06](../DESIGN.md#a06--pengelolaan-kategori-dan-fasilitas-v20) · [Implementasi](IMPLEMENTATION_PLAN.md#a06-pengelolaan-kategori-dan-fasilitas-m586)

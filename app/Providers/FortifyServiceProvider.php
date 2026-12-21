@@ -12,10 +12,10 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Support\Str;
 use Laravel\Fortify\Contracts\LoginResponse as LoginResponseContract;
 use Laravel\Fortify\Fortify;
 use Laravel\Fortify\Http\Responses\LoginResponse;
+use Laravel\Fortify\LoginRateLimiter;
 
 class FortifyServiceProvider extends ServiceProvider
 {
@@ -64,11 +64,7 @@ class FortifyServiceProvider extends ServiceProvider
             return $user;
         });
 
-        RateLimiter::for('login', function (Request $request): Limit {
-            $email = $request->input(Fortify::username());
-            $email = is_string($email) ? Str::transliterate(Str::lower($email)) : '';
-
-            return Limit::perMinute(5)->by($email.'|'.$request->ip());
-        });
+        RateLimiter::for('login', fn (Request $request): Limit => Limit::perMinute(5)
+            ->by(app(LoginRateLimiter::class)->throttleKeyFor($request)));
     }
 }
