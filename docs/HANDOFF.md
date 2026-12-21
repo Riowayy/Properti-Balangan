@@ -1,5 +1,11 @@
 # Handoff Properti Sewaan Balangan
 
+## S01 — Modern Architectural Login V2.1
+
+`/login` dan halaman pengaturan/reset kata sandi pemilik berbagi layout S01. Desktop menampilkan formulir dan foto properti dari aset yang diberikan. Seluler menampilkan formulir penuh. Logo resmi disalin dari portal Pemkab Balangan karena belum tersedia di repo. Tema tersimpan bersama halaman publik dan admin, dan tombol mata bekerja lewat keyboard. [Desain S01](../DESIGN.md#s01--modern-architectural-login-v21)
+
+Playwright CLI pada port 8000 memeriksa login dan pengaturan kata sandi pada 1440 dan 390 px dalam kedua tema, termasuk fokus, validasi, dan visibilitas kata sandi. Pada MariaDB uji, alur login admin/pemilik, logout, penolakan akun nonaktif dan akses silang, CSRF 419, pembatasan login 429, registrasi 404, reset kata sandi, serta penolakan token terpakai dan kata sandi lama terverifikasi. PHPUnit lulus 55 tes dengan 1.266 asersi. Pint, lint JavaScript, kompilasi Blade, dan build Vite lulus.
+
 ## Global Form & Dropdown Refinement V2.1
 
 [DESIGN.md](../DESIGN.md#global-form--dropdown-refinement-v21) mencatat satu ring fokus pada kontainer input, nama aksesibel untuk input admin, dan pola menu bersama untuk A01–A06. Pilihan admin memakai select native untuk `wire:model` dan panel Popover untuk pilihan yang terlihat. Choices P01 dipertahankan sebagai acuan visual dan perilaku. Pencarian pemilik serta wilayah berjalan lokal, dan perubahan kecamatan tetap menyegarkan opsi desa melalui Livewire.

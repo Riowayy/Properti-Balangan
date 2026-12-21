@@ -1,25 +1,29 @@
-<!DOCTYPE html>
-<html lang="id">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Atur Kata Sandi | Properti Balangan</title>
-        @vite('resources/js/app.js')
-    </head>
-    <body class="bg-base-200 text-base-content">
-        <main class="mx-auto grid min-h-dvh max-w-md content-center px-5 py-8">
-            <section class="rounded-box border border-base-300 bg-base-100 p-6 sm:p-8">
-                <h1 class="mb-2 text-2xl font-semibold">Atur Kata Sandi</h1>
-                <p class="mb-5 text-sm">Gunakan minimal 6 karakter untuk akun pemilik Anda.</p>
-                <form class="space-y-4" method="POST" action="{{ route('owner.password.update') }}">
-                    @csrf
-                    <input type="hidden" name="token" value="{{ $token }}">
-                    <x-input label="Email akun" name="email" type="email" autocomplete="username" :value="$email" readonly />
-                    <x-input label="Kata sandi baru" name="password" type="password" autocomplete="new-password" minlength="6" required />
-                    <x-input label="Konfirmasi kata sandi" name="password_confirmation" type="password" autocomplete="new-password" minlength="6" required />
-                    <x-button label="Simpan Kata Sandi" type="submit" class="btn-primary w-full" />
-                </form>
-            </section>
-        </main>
-    </body>
-</html>
+<x-layouts.auth title="Atur Kata Sandi">
+    <h1 id="auth-title" class="text-[2rem] leading-tight font-bold tracking-tight">Atur kata sandi</h1>
+    <p class="mt-2.5 text-base leading-relaxed text-[var(--auth-muted)] sm:text-lg">
+        Gunakan minimal 6 karakter untuk akun pemilik Anda.
+    </p>
+
+    @if ($errors->any())
+        <ul id="password-errors" role="alert" class="mt-5 space-y-1 text-sm font-semibold text-[var(--auth-error)]">
+            @foreach ($errors->all() as $message)
+                <li>{{ $message }}</li>
+            @endforeach
+        </ul>
+    @endif
+
+    <form class="mt-7 space-y-4" method="POST" action="{{ route('owner.password.update') }}">
+        @csrf
+        <input type="hidden" name="token" value="{{ $token }}">
+        <x-input label="Email akun" name="email" type="email" autocomplete="username" aria-label="Email akun"
+            icon="o-envelope" class="text-base" :value="$email"
+            :aria-invalid="$errors->has('email') ? 'true' : 'false'"
+            :aria-describedby="$errors->has('email') ? 'password-errors' : null" readonly />
+        <x-auth.password-input label="Kata sandi baru" autocomplete="new-password" minlength="6"
+            :aria-invalid="$errors->has('password') ? 'true' : 'false'"
+            :aria-describedby="$errors->has('password') ? 'password-errors' : null" required />
+        <x-auth.password-input name="password_confirmation" label="Konfirmasi kata sandi"
+            autocomplete="new-password" minlength="6" required />
+        <x-button label="Simpan Kata Sandi" type="submit" class="btn-primary mt-4 h-14 w-full text-base" />
+    </form>
+</x-layouts.auth>

@@ -1,5 +1,6 @@
 @import 'tailwindcss' source(none);
 @import './theme.css';
+@import './auth.css';
 @import './home.css';
 @import './catalog.css';
 @import './about.css';

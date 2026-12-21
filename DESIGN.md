@@ -1,5 +1,13 @@
 # Baseline visual Properti Sewaan Balangan
 
+## S01 — Modern Architectural Login V2.1
+
+[Referensi S01](docs/design/s01-login-v2.1.png) menetapkan formulir tanpa kartu di kiri dan panel foto properti di kanan. Header kiri memuat lambang resmi Kabupaten Balangan dan sakelar tema. Formulir dibatasi sekitar 422 px, dengan hak cipta rata tengah di bawahnya. Panel kanan memakai `images/auth/login-house.png` dengan rasio asli dan crop mengikuti ukuran panel. Caption **Ruang baru, peluang baru.** berada pada bidang warna sendiri. Di bawah 1024 px, panel foto disembunyikan dan formulir mengisi panel tunggal.
+
+Login dan halaman pengaturan/reset kata sandi pemilik berbagi layout Plus Jakarta Sans, Heroicons, palet Warm Minimalist V2.0 dan Neutral Dark, serta preferensi tema yang sama dengan situs publik dan admin. Fokus V2.1 memberi satu ring pada kontainer input. Tombol mata dapat dioperasikan lewat keyboard dan mempertahankan isian saat visibilitas berubah. Pesan validasi tampil bersama formulir. Login menyediakan bantuan melalui admin, tanpa breadcrumb, tautan kembali ke beranda, atau registrasi publik.
+
+Lambang disimpan lokal dari [portal resmi Pemerintah Kabupaten Balangan](https://balangankab.go.id/pages/lambang-daerah). Komponen mengikuti [maryUI Input](https://mary-ui.com/docs/components/input), [maryUI Button](https://mary-ui.com/docs/components/button), [tema daisyUI](https://daisyui.com/docs/themes/), dan [token Tailwind](https://tailwindcss.com/docs/theme). Alur yang sudah ada tetap mengikuti [Fortify](https://laravel.com/docs/13.x/fortify), [autentikasi Laravel](https://laravel.com/docs/13.x/authentication), dan [Password Broker](https://laravel.com/docs/13.x/passwords).
+
 ## Global Form & Dropdown Refinement V2.1
 
 Input maryUI dan kolom pencarian memakai satu ring fokus pada kontainer. Ikon, prefiks, dan input berada dalam bidang yang sama. Kontrol tunggal seperti textarea tetap memiliki ring fokus sendiri. Nama aksesibel input dan textarea admin mengikuti label yang terlihat. Warna mengikuti Light Mode V2.0 dan Neutral Dark.
