@@ -109,6 +109,7 @@
     padding: .85rem;
 }
 
+.admin-page [x-cloak] { display: none !important; }
 .admin-page :focus-visible,
 .admin-theme:focus-within {
     outline: 2px solid var(--admin-accent);
@@ -218,6 +219,63 @@
 .admin-account { border-inline-start: 1px solid var(--admin-border); padding-inline-start: .65rem; }
 .admin-account-trigger { cursor: pointer; min-height: 2.75rem; }
 .admin-account-trigger::-webkit-details-marker { display: none; }
+
+.admin-select-field { min-width: 0; }
+.admin-select-trigger, .admin-select-search {
+    min-height: 2.75rem;
+    width: 100%;
+    min-width: 0;
+    padding: .5rem .7rem;
+    border: 1px solid var(--admin-control-border, var(--home-control-line, #888891));
+    border-radius: .5rem;
+    background: var(--admin-surface);
+    color: var(--admin-text);
+}
+.admin-select-trigger { display: flex; align-items: center; justify-content: space-between; gap: .5rem; text-align: start; }
+.admin-select-trigger span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.admin-select-trigger svg { flex: none; color: var(--admin-accent); }
+.admin-select-trigger[data-selected='true'] { border-color: var(--admin-accent); }
+.admin-select-trigger:enabled:hover { background: var(--admin-subtle); }
+.admin-select-trigger:disabled { opacity: .65; cursor: not-allowed; }
+.admin-select-trigger[aria-invalid='true'] { border-color: var(--admin-revision); }
+.admin-popover {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    padding: .25rem;
+    border: 1px solid var(--admin-border);
+    border-radius: .6rem;
+    background: var(--admin-surface);
+    color: var(--admin-text);
+    box-shadow: 0 4px 12px #0002;
+    text-align: start;
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+.admin-select-menu:popover-open { display: flex; flex-direction: column; }
+.admin-select-menu ul { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 2px; }
+.admin-select-menu ul:focus { outline: none; }
+.admin-select-menu [role='option'], .admin-select-empty {
+    padding: .55rem .65rem;
+    border-radius: .35rem;
+    overflow-wrap: anywhere;
+}
+.admin-select-menu [role='option'] { cursor: pointer; }
+.admin-select-menu [role='option'][aria-disabled='true'] { opacity: .65; cursor: not-allowed; }
+.admin-select-menu [role='option'][data-active='true'] { background: var(--admin-subtle); outline: 1px solid var(--admin-accent); }
+.admin-select-menu [role='option'][aria-selected='true'] { background: var(--admin-active); color: var(--admin-accent); font-weight: 700; }
+.admin-select-search { flex: none; margin-bottom: .25rem; }
+.admin-select-search:focus { outline: 2px solid var(--admin-accent); outline-offset: -2px; }
+.admin-select-empty { color: var(--admin-muted); }
+.admin-action-menu .btn, .admin-action-menu li > form > button {
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+    min-height: 2.75rem;
+    text-align: start;
+    white-space: normal;
+}
+.admin-action-menu :is(a, button):focus-visible { outline-offset: -2px; }
 .admin-account-name { display: none; max-width: 11rem; overflow-wrap: anywhere; }
 .admin-account-name small { display: block; color: var(--admin-muted); }
 .admin-avatar { background: #765346; color: white; width: 2.65rem; }
@@ -439,13 +497,6 @@
 .a02-table :is(td, th) { padding: .6rem .45rem; overflow-wrap: anywhere; }
 .a02-table tr { border-color: var(--admin-border); }
 .a02-table td:last-child { text-align: end; }
-.a02-table .dropdown[open] { z-index: 5; }
-.a02-table .dropdown-content {
-    background: var(--admin-surface);
-    border-color: var(--admin-border);
-    color: var(--admin-text);
-}
-.a02-table .dropdown-content .btn { justify-content: flex-start; min-height: 2.75rem; width: 100%; }
 .a02-property {
     display: flex;
     gap: .55rem;
@@ -706,7 +757,6 @@
     .a05-property-row > :last-child { grid-column: 3; grid-row: 1; }
     .a05-list table .btn { min-height: 2.75rem; }
 }
-.a04-page [x-cloak] { display: none !important; }
 .a04-layout, .a04-fields, .a04-two, .a04-photos, .a04-choices, .a04-owner {
     display: grid;
     gap: .8rem;

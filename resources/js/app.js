@@ -1,5 +1,8 @@
 import '../css/app.css';
+import { registerAdminPopovers } from './admin-popovers.js';
+
 document.addEventListener('alpine:init', () => {
+    registerAdminPopovers(window.Alpine);
     window.Alpine.data('catalogFilters', (district, period, villages, sort, expanded) => ({
         district, period, villages, sort, expanded,
         pendingSort: null,

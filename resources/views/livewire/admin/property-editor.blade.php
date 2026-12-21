@@ -64,7 +64,7 @@
                     <span class="a04-heading-icon"><x-icon name="o-home" class="size-6" /></span>
                     <div><h2>Informasi Properti</h2><p class="admin-muted">Informasi utama yang akan ditampilkan pada katalog.</p></div>
                 </div>
-                <x-input label="Judul penawaran" placeholder="Contoh: Rumah minimalis di Paringin" wire:model="form.title" maxlength="150" required />
+                <x-admin.input label="Judul penawaran" placeholder="Contoh: Rumah minimalis di Paringin" wire:model="form.title" maxlength="150" required />
                 <fieldset>
                     <legend class="a04-legend">Kategori properti <span aria-hidden="true">*</span></legend>
                     <div class="a04-choices">
@@ -75,12 +75,12 @@
                     </div>
                     @error('form.category') <p class="a04-error" role="alert">{{ $message }}</p> @enderror
                 </fieldset>
-                <x-textarea label="Deskripsi properti" wire:model="form.description" rows="3" maxlength="10000"
+                <x-admin.textarea label="Deskripsi properti" wire:model="form.description" rows="3" maxlength="10000"
                     placeholder="Tuliskan informasi yang membantu calon penyewa memahami properti." required />
                 <div class="a04-two a04-section">
                     <div class="a04-fields">
                         <h3><x-icon name="o-wallet" class="size-5" /> Harga & Periode Sewa</h3>
-                        <x-input label="Harga sewa" prefix="Rp" wire:model="form.price" inputmode="numeric" maxlength="15" required />
+                        <x-admin.input label="Harga sewa" prefix="Rp" wire:model="form.price" inputmode="numeric" maxlength="15" required />
                         <fieldset>
                             <legend class="a04-legend">Periode sewa <span aria-hidden="true">*</span></legend>
                             <div class="a04-two">
@@ -102,7 +102,7 @@
                 <div class="a04-section">
                     <h3><x-icon name="o-users" class="size-5" /> Informasi Pemilik</h3>
                     <div class="a04-owner">
-                        <x-select label="Pemilik properti" placeholder="Pilih pemilik" :options="$owners" wire:model.live="form.owner" required />
+                        <x-admin.select searchable label="Pemilik properti" placeholder="Pilih pemilik" :options="$owners" wire:model.live="form.owner" required />
                         <x-button label="Tambah pemilik baru" icon="o-plus" class="btn-ghost a04-secondary"
                             @click="$wire.ownerOpen = true" />
                     </div>
@@ -115,13 +115,13 @@
                     <div><h2>Lokasi Properti</h2><p class="admin-muted">Pilih wilayah dan isi alamat lengkap.</p></div>
                 </div>
                 <div class="a04-two">
-                    <x-select label="Kecamatan" placeholder="Pilih kecamatan" :options="$districts" wire:model.live="form.district" required />
+                    <x-admin.select searchable label="Kecamatan" placeholder="Pilih kecamatan" :options="$districts" wire:model.live="form.district" required />
                     <div wire:key="a04-village-{{ $form['district'] }}">
-                        <x-select label="Desa/kelurahan" placeholder="Pilih desa atau kelurahan" :options="$this->villages"
+                        <x-admin.select searchable label="Desa/kelurahan" placeholder="Pilih desa atau kelurahan" :options="$this->villages"
                             wire:model="form.village" :disabled="! $form['district']" required />
                     </div>
                 </div>
-                <x-textarea label="Alamat lengkap" wire:model="form.address" rows="3" maxlength="5000" required />
+                <x-admin.textarea label="Alamat lengkap" wire:model="form.address" rows="3" maxlength="5000" required />
                 <div class="a04-section a04-fields" data-location-editor>
                     <h3>Titik lokasi <span class="admin-muted font-normal">(opsional)</span></h3>
                     <p class="admin-muted">Pilih titik yang diberikan pemilik lewat peta atau masukkan koordinatnya.</p>
@@ -131,8 +131,8 @@
                         <p data-map-status class="admin-muted" role="status" hidden></p>
                     </div>
                     <div class="a04-two" @input="$wire.form.location = { allowed: false, at: '', note: '' }">
-                        <x-input label="Lintang" data-coordinate="latitude" wire:model="form.latitude" inputmode="decimal" />
-                        <x-input label="Bujur" data-coordinate="longitude" wire:model="form.longitude" inputmode="decimal" />
+                        <x-admin.input label="Lintang" data-coordinate="latitude" wire:model="form.latitude" inputmode="decimal" />
+                        <x-admin.input label="Bujur" data-coordinate="longitude" wire:model="form.longitude" inputmode="decimal" />
                     </div>
                     <x-admin.editor-consent kind="location" label="Persetujuan koordinat"
                         description="Titik hanya ditampilkan kepada publik untuk pasangan koordinat yang disetujui pemilik." />
@@ -146,8 +146,8 @@
                 </div>
                 @if ($selectedCategory?->supportsRooms())
                     <div class="a04-two">
-                        <x-input type="number" label="Kamar tidur" wire:model="form.bedrooms" min="0" max="65535" />
-                        <x-input type="number" label="Kamar mandi" wire:model="form.bathrooms" min="0" max="65535" />
+                        <x-admin.input type="number" label="Kamar tidur" wire:model="form.bedrooms" min="0" max="65535" />
+                        <x-admin.input type="number" label="Kamar mandi" wire:model="form.bathrooms" min="0" max="65535" />
                     </div>
                 @elseif (! $selectedCategory)
                     <p class="admin-muted">Pilih kategori pada Informasi Umum untuk menentukan spesifikasi kamar.</p>
@@ -252,8 +252,8 @@
 
     <x-modal wire:model="ownerOpen" title="Tambah Pemilik" aria-label="Tambah Pemilik">
         <form wire:submit="addOwner" id="a04-owner-form" class="a04-fields">
-            <x-input label="Nama lengkap" wire:model="newOwner.name" error-field="name" maxlength="150" required />
-            <x-input label="Nomor WhatsApp" wire:model="newOwner.whatsapp_number" inputmode="tel" maxlength="15"
+            <x-admin.input label="Nama lengkap" wire:model="newOwner.name" error-field="name" maxlength="150" required />
+            <x-admin.input label="Nomor WhatsApp" wire:model="newOwner.whatsapp_number" inputmode="tel" maxlength="15"
                 error-field="whatsapp_number" placeholder="628123456789" required />
             <p class="admin-muted">Identitas pemilik disimpan terpisah dari penawaran. Akses akun dapat ditambahkan kemudian.</p>
         </form>

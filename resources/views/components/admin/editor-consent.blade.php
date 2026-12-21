@@ -9,7 +9,7 @@
     </label>
     @error("form.$kind.allowed") <p class="a04-error" role="alert">{{ $message }}</p> @enderror
     <div x-show="$wire.form.{{ $kind }}.allowed" x-cloak class="a04-two">
-        <x-input type="datetime-local" label="Waktu persetujuan (WITA)" wire:model="form.{{ $kind }}.at" />
-        <x-input label="Sumber persetujuan" placeholder="Contoh: Pesan WhatsApp pemilik" wire:model="form.{{ $kind }}.note" maxlength="1000" />
+        <x-admin.input type="datetime-local" label="Waktu persetujuan (WITA)" wire:model="form.{{ $kind }}.at" />
+        <x-admin.input label="Sumber persetujuan" placeholder="Contoh: Pesan WhatsApp pemilik" wire:model="form.{{ $kind }}.note" maxlength="1000" />
     </div>
 </fieldset>

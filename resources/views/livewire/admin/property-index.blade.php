@@ -28,13 +28,13 @@
         </div>
 
         <form wire:submit="applyFilters" class="a02-filters">
-            <x-input label="Cari penawaran" aria-label="Cari penawaran" icon="o-magnifying-glass" placeholder="Judul atau pemilik"
+            <x-admin.input label="Cari penawaran" aria-label="Cari penawaran" icon="o-magnifying-glass" placeholder="Judul atau pemilik"
                 wire:model="filters.search" maxlength="100" />
-            <x-select label="Kategori" aria-label="Kategori" placeholder="Semua" :options="$categories" wire:model="filters.category" />
-            <x-select label="Kecamatan" aria-label="Kecamatan" placeholder="Semua" :options="$districts" wire:model="filters.district" />
-            <x-select label="Ketersediaan" aria-label="Ketersediaan" placeholder="Semua" wire:model="filters.availability"
+            <x-admin.select label="Kategori" aria-label="Kategori" placeholder="Semua" :options="$categories" wire:model="filters.category" />
+            <x-admin.select searchable label="Kecamatan" aria-label="Kecamatan" placeholder="Semua" :options="$districts" wire:model="filters.district" />
+            <x-admin.select label="Ketersediaan" aria-label="Ketersediaan" placeholder="Semua" wire:model="filters.availability"
                 :options="[['id' => 'available', 'name' => 'Tersedia'], ['id' => 'rented', 'name' => 'Tersewa']]" />
-            <x-select label="Urutkan" aria-label="Urutkan" wire:model="filters.sort"
+            <x-admin.select label="Urutkan" aria-label="Urutkan" wire:model="filters.sort"
                 :options="[['id' => 'latest', 'name' => 'Terbaru'], ['id' => 'oldest', 'name' => 'Terlama']]" />
             <div class="a02-filter-actions">
                 <x-button label="Reset" class="btn-ghost" wire:click="resetFilters" />
@@ -87,7 +87,7 @@
                             <td><x-admin.property-status :status="$property->publication_status" /></td>
                             <td><x-admin.property-status :status="$property->availability_status" /></td>
                             <td>
-                                <x-dropdown right top no-x-anchor>
+                                <x-admin.action-dropdown>
                                     <x-slot:trigger class="btn btn-ghost btn-square" aria-label="Aksi {{ $title }}">
                                         <x-icon name="o-ellipsis-horizontal" class="size-5" />
                                     </x-slot:trigger>
@@ -99,7 +99,7 @@
                                     @endif
                                     <li><x-button class="btn-ghost a02-danger-text" label="Hapus Penawaran" icon="o-trash"
                                         wire:click="requestDelete({{ $property->id }})" /></li>
-                                </x-dropdown>
+                                </x-admin.action-dropdown>
                             </td>
                         </tr>
                     @endforeach

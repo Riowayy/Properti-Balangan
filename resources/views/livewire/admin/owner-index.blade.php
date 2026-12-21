@@ -22,9 +22,9 @@
         <div class="a05-list-heading">
             <h2 class="font-semibold text-base">Daftar Pemilik</h2>
             <form wire:submit="applyFilters" class="a05-filters">
-                <x-input aria-label="Cari pemilik" placeholder="Nama, email, atau WhatsApp"
+                <x-admin.input aria-label="Cari pemilik" placeholder="Nama, email, atau WhatsApp"
                     icon="o-magnifying-glass" wire:model="search" maxlength="100" />
-                <x-select aria-label="Status akun" placeholder="Semua status" wire:model="status"
+                <x-admin.select aria-label="Status akun" placeholder="Semua status" wire:model="status"
                     :options="collect(\App\Livewire\Admin\OwnerIndex::STATUSES)->map(fn ($name, $id) => compact('id', 'name'))->values()->all()" />
                 <x-button label="Terapkan" type="submit" class="a04-secondary" spinner="applyFilters" />
             </form>

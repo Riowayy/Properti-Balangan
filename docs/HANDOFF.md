@@ -1,5 +1,13 @@
 # Handoff Properti Sewaan Balangan
 
+## Global Form & Dropdown Refinement V2.1
+
+[DESIGN.md](../DESIGN.md#global-form--dropdown-refinement-v21) mencatat satu ring fokus pada kontainer input, nama aksesibel untuk input admin, dan pola menu bersama untuk A01–A06. Pilihan admin memakai select native untuk `wire:model` dan panel Popover untuk pilihan yang terlihat. Choices P01 dipertahankan sebagai acuan visual dan perilaku. Pencarian pemilik serta wilayah berjalan lokal, dan perubahan kecamatan tetap menyegarkan opsi desa melalui Livewire.
+
+Playwright port 8000 memeriksa A01–A06 dan P01–P06 pada 1440/390 px di Light Mode dan Neutral Dark. Pengujian mencakup lebar panel, buka ke bawah, fallback ke atas, gulir daftar, klik ulang, klik luar, Escape, pilihan keyboard, filter, reset desa, pemilik yang ditambah lewat modal, dan satu fetch A01 → A02 per kombinasi. Pemeriksaan tepi mencakup 18 pengukuran fokus di editor dan modal serta menu yang tetap dapat diklik di luar kontainer gulir.
+
+Regresi PHPUnit terkait lulus 37 tes dengan 904 asersi. Pint, lint JavaScript, kompilasi Blade, dan build Vite lulus. Fixture MariaDB uji telah dibersihkan dan sesi browser ditutup.
+
 ## Global Light Theme Refinement V2.0
 
 [DESIGN.md](../DESIGN.md#global-light-theme-refinement-v20) mencatat palet Light Mode bersama, termasuk border kontrol terpisah dari border struktural. Admin memakai sidebar aktif cokelat dengan teks dan ikon putih, tint semantik untuk statistik, serta grid, legenda, dan tooltip diagram yang mengikuti tema. P01–P06 memakai permukaan dan kontrol baru sambil mempertahankan foto dan footer cokelat. Tab A05/A06 mempunyai ID nyata yang dirujuk oleh panelnya. Teks subjudul diagram A01 sudah dikoreksi.

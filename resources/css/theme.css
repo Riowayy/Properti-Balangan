@@ -43,7 +43,7 @@ html[data-theme='light'] {
         opacity: 1;
     }
 
-    :is(.input, .textarea, .file-input):focus-within, :is(.select, .btn, a, summary):focus-visible {
+    :is(.btn, a, summary):focus-visible {
         outline: 2px solid var(--light-primary);
         outline-offset: 2px;
     }
@@ -53,4 +53,20 @@ html[data-theme='light'] {
         background-color: var(--light-surface);
         color: var(--light-text);
     }
+}
+
+:is(.admin-page, .home-page) :is(.input, .select, .textarea, .file-input, .home-keyword, .catalog-search-field):focus-within {
+    outline: 2px solid var(--admin-accent, var(--home-icon));
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+:is(.admin-page, .home-page) :is(.input, .select, .home-keyword, .catalog-search-field) :is(input, select):is(:focus, :focus-visible),
+.admin-page .a04-choice :is(input[type='checkbox'], input[type='radio']):focus-visible {
+    outline: none;
+    box-shadow: none;
+}
+
+:is(.admin-page, .home-page) :is(.input, .select) :is(input, select) {
+    border: 0;
 }

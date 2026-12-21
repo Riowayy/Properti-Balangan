@@ -132,7 +132,7 @@
 
     <x-modal wire:model="creating" title="Buat Akun Pemilik" aria-label="Buat Akun Pemilik" box-class="a05-modal" separator>
         <form wire:submit="createAccount" class="space-y-4">
-            <x-input label="Email akun" wire:model="email" type="email" maxlength="255" required />
+            <x-admin.input label="Email akun" wire:model="email" type="email" maxlength="255" required />
             <p class="admin-muted text-sm">Tautan pengaturan kata sandi dikirim ke email ini.</p>
             <div class="a05-form-actions">
                 <x-button label="Batal" class="a04-secondary" wire:click="$set('creating', false)" />

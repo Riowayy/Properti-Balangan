@@ -110,7 +110,7 @@
     @if (! $record)
         <x-modal wire:model="confirmation" :title="$revision ? 'Minta Revisi' : 'Setujui Penawaran'" class="a03-modal" aria-label="Konfirmasi keputusan">
             <form wire:submit="decide" id="review-decision">
-                <x-textarea :label="$revision ? 'Alasan revisi' : 'Catatan persetujuan (opsional)'"
+                <x-admin.textarea :label="$revision ? 'Alasan revisi' : 'Catatan persetujuan (opsional)'"
                     :aria-label="$revision ? 'Alasan revisi' : 'Catatan persetujuan (opsional)'" wire:model="notes" rows="4" maxlength="2000" :required="$revision" />
                 @error('decision') <p class="a02-notice" role="alert">{{ $message }}</p> @enderror
             </form>

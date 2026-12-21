@@ -20,9 +20,9 @@
     <x-card class="admin-panel a02-list">
         <h2>{{ $history ? 'Riwayat Keputusan' : 'Antrean Pengajuan' }}</h2>
         <form wire:submit="applyFilters" class="a02-filters a03-filters">
-            <x-input label="Cari pengajuan" aria-label="Cari pengajuan" placeholder="Nama properti atau pemilik" icon="o-magnifying-glass" wire:model="search" maxlength="100" />
-            <x-select label="Kategori" aria-label="Kategori" placeholder="Semua" :options="$categories" wire:model="category" />
-            <x-select label="Urutan" aria-label="Urutan" :options="[['id'=>'asc','name'=>'Terlama'],['id'=>'desc','name'=>'Terbaru']]" wire:model="sort" />
+            <x-admin.input label="Cari pengajuan" aria-label="Cari pengajuan" placeholder="Nama properti atau pemilik" icon="o-magnifying-glass" wire:model="search" maxlength="100" />
+            <x-admin.select label="Kategori" aria-label="Kategori" placeholder="Semua" :options="$categories" wire:model="category" />
+            <x-admin.select label="Urutan" aria-label="Urutan" :options="[['id'=>'asc','name'=>'Terlama'],['id'=>'desc','name'=>'Terbaru']]" wire:model="sort" />
             <div class="a02-filter-actions">
                 <x-button type="submit" label="Terapkan" class="a02-primary" spinner="applyFilters" />
             </div>

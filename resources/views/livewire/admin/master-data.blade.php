@@ -30,9 +30,9 @@
         </div>
         <div class="a06-toolbar">
             <form wire:submit="applyFilters" class="a06-filters">
-                <x-input :aria-label="'Cari '.strtolower($label)" :placeholder="'Cari '.strtolower($label)"
+                <x-admin.input :aria-label="'Cari '.strtolower($label)" :placeholder="'Cari '.strtolower($label)"
                     wire:model="search" maxlength="100" icon="o-magnifying-glass" />
-                <x-select aria-label="Filter status" wire:model="status" placeholder="Semua status"
+                <x-admin.select aria-label="Filter status" wire:model="status" placeholder="Semua status"
                     :options="[['id' => 'active', 'name' => 'Aktif'], ['id' => 'inactive', 'name' => 'Nonaktif']]" />
                 <x-button label="Terapkan" type="submit" class="a04-secondary" spinner="applyFilters" />
             </form>
@@ -92,7 +92,7 @@
 
     <x-modal wire:model="editing" :title="$editorTitle" :aria-label="$editorTitle" box-class="a05-modal a06-modal" separator>
         <form wire:submit="save" class="space-y-4">
-            <x-input :label="'Nama '.$label" wire:model="name" maxlength="100" required />
+            <x-admin.input :label="'Nama '.$label" wire:model="name" maxlength="100" required />
             <fieldset>
                 <legend class="mb-2 font-semibold">Ikon</legend>
                 <div class="a06-icon-picker">

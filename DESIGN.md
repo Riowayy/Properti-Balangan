@@ -1,5 +1,13 @@
 # Baseline visual Properti Sewaan Balangan
 
+## Global Form & Dropdown Refinement V2.1
+
+Input maryUI dan kolom pencarian memakai satu ring fokus pada kontainer. Ikon, prefiks, dan input berada dalam bidang yang sama. Kontrol tunggal seperti textarea tetap memiliki ring fokus sendiri. Nama aksesibel input dan textarea admin mengikuti label yang terlihat. Warna mengikuti Light Mode V2.0 dan Neutral Dark.
+
+`x-admin.select` mengikuti perilaku Choices P01 dan mempertahankan `select` native sebagai sumber binding Livewire, termasuk saat opsi desa berubah setelah kecamatan dipilih. Daftar pemilik dan wilayah dapat dicari secara lokal. Menu pemilihan selebar trigger, membuka ke bawah selama ruang cukup, dan menggulir di dalam daftar. Menu pemilihan dan menu aksi admin memakai Popover API agar dapat melampaui batas kontainer yang bergulir. Escape, klik di luar, klik ulang trigger, dan pemilihan menutup menu. Pilihan dapat dioperasikan dengan panah, Enter, dan Tab. [maryUI Input](https://mary-ui.com/docs/components/input) · [maryUI Select](https://mary-ui.com/docs/components/select) · [maryUI Choices](https://mary-ui.com/docs/components/choices) · [maryUI Dropdown](https://mary-ui.com/docs/components/dropdown) · [Livewire Forms](https://livewire.laravel.com/docs/4.x/forms) · [Tailwind Focus](https://tailwindcss.com/docs/hover-focus-and-other-states)
+
+Posisi panel diatur browser dan bertahan saat Livewire memperbarui opsi. Listener viewport tersedia selama panel terbuka dan dilepas saat panel ditutup atau komponennya ditinggalkan. [Livewire Navigate](https://livewire.laravel.com/docs/4.x/navigate)
+
 ## Global Light Theme Refinement V2.0
 
 Token Light Mode berikut menjadi acuan warna A01–A06 dan P01–P06. Spesifikasi komposisi, tipografi, aset, dan perilaku halaman tetap mengikuti baseline masing-masing.
