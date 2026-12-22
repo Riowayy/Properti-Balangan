@@ -17,7 +17,7 @@ class PropertyPhotoController extends Controller
         return $this->stream($listing->images()->findOrFail($image));
     }
 
-    public function admin(Property $property, string $image): StreamedResponse
+    public function workspace(Property $property, string $image): StreamedResponse
     {
         Gate::authorize('view', $property);
         $photo = $property->images()->findOrFail($image);

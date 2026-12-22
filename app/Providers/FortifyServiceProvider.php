@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Enums\UserRole;
 use App\Http\Middleware\EnsureActiveAccount;
+use App\Models\Property;
 use App\Models\User;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -30,6 +31,10 @@ class FortifyServiceProvider extends ServiceProvider
                 {
                     if (! $request->wantsJson() && $request->user()->can('access-admin')) {
                         return redirect()->intended(route('admin.dashboard'));
+                    }
+
+                    if (! $request->wantsJson() && $request->user()->can('viewAny', Property::class)) {
+                        return redirect()->intended(route('owner.dashboard'));
                     }
 
                     return parent::toResponse($request);

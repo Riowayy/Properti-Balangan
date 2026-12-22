@@ -539,14 +539,14 @@
         color: var(--admin-muted);
         font-size: .7rem;
     }
-    .a02-table:not(.a03-table) td:nth-child(2)::before { content: 'Kategori'; }
-    .a02-table:not(.a03-table) td:nth-child(3)::before { content: 'Lokasi'; }
-    .a02-table:not(.a03-table) td:nth-child(4)::before { content: 'Pemilik'; }
-    .a02-table:not(.a03-table) td:nth-child(5)::before { content: 'Harga Sewa'; }
-    .a02-table:not(.a03-table) td:nth-child(6)::before { content: 'Publikasi'; }
-    .a02-table:not(.a03-table) td:nth-child(7)::before { content: 'Ketersediaan'; }
-    .a03-table td[data-label]::before { content: attr(data-label); }
-    .a03-table td:first-child { grid-column: 1; padding-right: 0; }
+    .a02-table:not(.a02-table-labeled) td:nth-child(2)::before { content: 'Kategori'; }
+    .a02-table:not(.a02-table-labeled) td:nth-child(3)::before { content: 'Lokasi'; }
+    .a02-table:not(.a02-table-labeled) td:nth-child(4)::before { content: 'Pemilik'; }
+    .a02-table:not(.a02-table-labeled) td:nth-child(5)::before { content: 'Harga Sewa'; }
+    .a02-table:not(.a02-table-labeled) td:nth-child(6)::before { content: 'Publikasi'; }
+    .a02-table:not(.a02-table-labeled) td:nth-child(7)::before { content: 'Ketersediaan'; }
+    .a02-table-labeled td[data-label]::before { content: attr(data-label); }
+    .a02-table-labeled td:first-child { grid-column: 1; padding-right: 0; }
 }
 
 @media (max-width: 29rem) {
@@ -820,6 +820,81 @@
 }
 .a04-map .leaflet-bar a:hover { background: var(--admin-active); }
 .a04-map .leaflet-control-attribution { background: var(--admin-surface); color: var(--admin-text); }
+
+.owner-workspace .admin-brand strong { font-size: 1rem; }
+.owner-workspace .admin-brand small { display: block; margin-top: .2rem; color: var(--admin-muted); font-weight: 500; }
+.owner-crest { flex: none; object-fit: contain; }
+.owner-workspace .admin-collapsed .owner-crest { width: 2rem; }
+.owner-dashboard .admin-intro h1 { font-size: clamp(1.65rem, 2.65vw, 2.3rem); }
+.owner-stats.admin-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.owner-stats .admin-stat {
+    --stat-tone: var(--admin-accent);
+    background: color-mix(in srgb, var(--stat-tone) 7%, var(--admin-surface));
+    border-color: color-mix(in srgb, var(--stat-tone) 19%, var(--admin-border));
+}
+.owner-stats .admin-stat:nth-child(2) { --stat-tone: var(--admin-live); }
+.owner-stats .admin-stat:nth-child(3) { --stat-tone: var(--admin-waiting); }
+.owner-stats .admin-stat:nth-child(4) { --stat-tone: var(--admin-revision); }
+.owner-stats .admin-stat > div > :first-child {
+    flex: none;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--stat-tone) 15%, var(--admin-surface));
+    color: var(--stat-tone);
+}
+.owner-stats .admin-stat .text-xs { color: var(--admin-text); font-size: .875rem; }
+.owner-callout {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: .65rem 1rem;
+    padding: clamp(.8rem, 1.5vw, 1.25rem);
+    border: 1px solid var(--admin-border);
+    border-radius: .85rem;
+}
+.owner-callout h2 { font-size: 1.05rem; font-weight: 750; }
+.owner-callout p { margin-top: .2rem; }
+.owner-callout .btn { grid-column: 2; justify-self: start; min-height: 2.75rem; }
+.owner-callout-icon { box-sizing: content-box; width: 1.4rem; height: 1.4rem; padding: .65rem; border-radius: 50%; }
+.owner-revision { background: color-mix(in srgb, var(--admin-waiting) 12%, var(--admin-surface)); }
+.owner-revision .owner-callout-icon {
+    color: var(--admin-waiting);
+    background: color-mix(in srgb, var(--admin-waiting) 14%, var(--admin-surface));
+}
+.owner-support { background: var(--admin-subtle); }
+.owner-support .owner-callout-icon { color: var(--admin-accent); background: var(--admin-area); }
+.owner-heading-icon { color: var(--admin-accent); }
+.owner-recent .a02-badge { height: auto; min-height: 1.5rem; padding-block: .2rem; white-space: normal; }
+.owner-recent .a02-badge:not(.owner-availability) { background: color-mix(in srgb, currentColor 11%, var(--admin-surface)); }
+.owner-recent .owner-availability { padding-inline: 0; background: transparent; }
+.owner-availability:is(.a02-badge-live, .a02-badge-rented)::before {
+    width: .5rem;
+    height: .5rem;
+    margin-inline-end: .35rem;
+    border-radius: 50%;
+    background: currentColor;
+    content: '';
+}
+.owner-recent .a02-property { align-items: center; }
+.owner-recent .a02-thumbnail { width: clamp(2.7rem, 5.5vw, 5rem); aspect-ratio: 4 / 3; }
+.owner-recent td:nth-child(2) .admin-muted { display: block; }
+.owner-dashboard .btn:disabled { color: var(--admin-muted); background: var(--admin-subtle); border-color: var(--admin-border); }
+
+@container (max-width: 53.99rem) {
+    .owner-recent td:first-child { grid-column: 1 / -1; grid-row: 1; }
+    .owner-recent td:last-child { grid-row: 3; align-self: end; }
+}
+@media (min-width: 42rem) {
+    .owner-stats.admin-stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .owner-callout { grid-template-columns: auto minmax(0, 1fr) auto; }
+    .owner-callout .btn { grid-column: 3; }
+}
+@media (min-width: 64rem) {
+    .owner-workspace .admin-shell:not(.admin-collapsed) { grid-template-columns: 17.5rem minmax(0, 1fr); }
+    .owner-stats .admin-stat { padding: 1rem; }
+    .owner-stats .admin-stat > div { flex-direction: row; gap: .8rem; }
+    .owner-stats .admin-stat > div > :first-child { width: 2.65rem; height: 2.65rem; }
+    .owner-stats .admin-stat .text-xs { min-height: 2.6em; }
+}
 .a04-map .leaflet-control-attribution a { color: var(--admin-accent); }
 
 @media (min-width: 42rem) {

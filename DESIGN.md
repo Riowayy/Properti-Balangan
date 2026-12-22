@@ -229,3 +229,9 @@ Detail memakai satu bidang identitas dan kontak, tab Daftar Properti dan Pengatu
 [Referensi A06 V2.0](docs/design/a06-master-data-v2.0.png) memakai dua statistik dan tab Kategori Properti serta Fasilitas Properti. Kategori bawaan memakai foto P01, kategori baru memakai ikon yang dipilih, dan fasilitas memakai kartu ikon ringkas. Grid empat kolom pada desktop menyesuaikan lebar layar. Label status tetap terbaca tanpa mengandalkan warna.
 
 Pencarian dan filter berada bersama aksi tambah. Tambah dan edit memakai modal tengah dengan pilihan ikon berlabel. Perubahan status memakai modal konfirmasi dengan keterangan dampak terhadap pilihan baru dan relasi lama. [Card maryUI](https://mary-ui.com/docs/components/card) · [Modal maryUI](https://mary-ui.com/docs/components/modal)
+
+## O01 — Dashboard Pemilik V1.0
+
+[Referensi O01 V1.0](docs/design/o01-dashboard-pemilik-v1.0.png) menerapkan Warm Minimalist V2.0, Neutral Dark, dan kontrol Unified Form V2.1 pada layout bersama admin. Logo resmi Kabupaten Balangan menandai ruang kerja pemilik. Sidebar memuat Dashboard dan Kelola Penawaran, dengan Lihat Website di bawah. Menu avatar membuka informasi profil dan menyediakan Keluar.
+
+Empat statistik memakai warna status dan tersusun dua kolom pada ponsel. Panel revisi muncul ketika ada penawaran yang perlu diperbaiki dan membuka daftar terkait beserta akses ke catatan tiap penawaran. Tabel menampilkan sampai tiga penawaran menurut waktu dibuat dan berubah menjadi baris bertumpuk pada layar sempit. Detail membuka ringkasan baca-saja. Tambah Penawaran, Kelola Penawaran, dan Lihat Semua tampil nonaktif sampai modul lanjutan tersedia. Hubungi Admin memakai nomor WhatsApp dari konfigurasi.

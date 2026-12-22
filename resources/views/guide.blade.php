@@ -1,9 +1,6 @@
 <x-layouts.public title="Panduan">
     @php
-        $adminNumber = (string) config('services.admin_whatsapp_number');
-        $adminWhatsappUrl = preg_match('/^[1-9][0-9]{7,14}$/', $adminNumber)
-            ? 'https://wa.me/'.$adminNumber.'?text='.rawurlencode('halo ka, saya mau promosikan properti saya')
-            : null;
+        $adminWhatsappUrl = \App\Support\AdminWhatsapp::url('halo ka, saya mau promosikan properti saya');
         $tenantSteps = [
             ['title' => 'Cari properti', 'description' => 'Buka katalog atau wilayah untuk menemukan properti yang Anda perlukan.', 'icon' => 'o-magnifying-glass'],
             ['title' => 'Sesuaikan filter', 'description' => 'Pilih kategori, kecamatan, desa/kelurahan, periode, dan rentang harga.', 'icon' => 'o-adjustments-horizontal'],

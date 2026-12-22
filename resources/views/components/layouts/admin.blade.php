@@ -1,4 +1,4 @@
-@props(['title'])
+@props(['title', 'ownerWorkspace' => false])
 
 <!doctype html>
 <html lang="id" data-theme="light">
@@ -14,15 +14,15 @@
     @endif
     @livewireStyles
 </head>
-<body class="admin-page"
-    x-data="{ collapsed: $persist(false).as('admin-sidebar-collapsed'), mobileOpen: false }">
+<body @class(['admin-page', 'owner-workspace' => $ownerWorkspace])
+    x-data="{ collapsed: $persist(false).as('{{ $ownerWorkspace ? 'owner' : 'admin' }}-sidebar-collapsed'), mobileOpen: false }">
     <a href="#konten-admin" class="home-skip">Lewati ke konten</a>
     <div class="admin-shell" :class="{ 'admin-collapsed': collapsed }">
         <aside class="admin-sidebar" id="admin-sidebar">
-            <x-admin.sidebar />
+            <x-admin.sidebar :$ownerWorkspace />
         </aside>
         <div class="admin-workspace">
-            <x-admin.header :$title />
+            <x-admin.header :$title :$ownerWorkspace />
             <main class="admin-content" id="konten-admin" tabindex="0">{{ $slot }}</main>
         </div>
     </div>
@@ -31,14 +31,14 @@
             @admin-drawer.window="open = true"
             @resize.window="if (matchMedia('(min-width: 64rem)').matches && open) close()"
             @open="mobileOpen = true" @close="mobileOpen = false">
-            <x-admin.sidebar mobile />
+            <x-admin.sidebar mobile :$ownerWorkspace />
         </x-drawer>
     </div>
     <x-modal id="admin-profile" title="Pengaturan Profil" aria-label="Pengaturan Profil" without-trap-focus>
         <dl class="admin-details">
             <div><dt>Nama</dt><dd>{{ auth()->user()->name }}</dd></div>
             <div><dt>Email</dt><dd>{{ auth()->user()->email }}</dd></div>
-            <div><dt>Peran</dt><dd>Administrator</dd></div>
+            <div><dt>Peran</dt><dd>{{ $ownerWorkspace ? 'Pemilik' : 'Administrator' }}</dd></div>
         </dl>
     </x-modal>
     @livewireScripts

@@ -1,5 +1,13 @@
 # Handoff Properti Sewaan Balangan
 
+## M5.9.1 — Dashboard Pemilik O01 V1.0
+
+Pemilik aktif yang terhubung ke identitas pemilik diarahkan ke `/pemilik/dashboard` setelah login biasa. O01 menampilkan statistik publikasi dan tiga penawaran terbaru dari kepemilikan akun, dengan akses foto privat melalui policy. Dipublikasikan menghitung status publikasi, termasuk penawaran tersewa. Detail dan catatan revisi untuk pengajuan terkini tersedia dalam dialog baca-saja. Aksi menuju modul lanjutan tampil nonaktif. Kontak admin mengikuti `ADMIN_WHATSAPP_NUMBER`. [Desain O01](../DESIGN.md#o01--dashboard-pemilik-v10)
+
+Playwright CLI pada port 8000 memeriksa O01 di 1440 × 900 dan 390 × 844 dalam Light Mode dan Neutral Dark. Pengujian mencakup statistik, tabel dan foto, akses revisi, menu, profil, tema, logout, keadaan kosong, dan larangan akses lintas akun. Regresi browser A01–A03 dan P01/P02/P03/P05 lulus. O01 tidak memuat Chart.js atau modul peta. Navigasi A03 mencatat peringatan preload CSS. Fixture, sesi browser, dan artefak sementara dibersihkan.
+
+PHPUnit lulus 58 tes dan 1.338 asersi pada MariaDB uji. Pint, lint PHP/JavaScript, kompilasi Blade, dan build Vite lulus.
+
 ## Baseline terkunci Admin Workspace V1.0
 
 Tag lokal `admin-workspace-v1.0` menandai baseline ini. Audit `8bb893b` dan commit dropdown Kecamatan `23e00a2` menjadi dasar Admin Workspace V1.0. Rincian verifikasi dan pembersihan ada di [audit akhir](AUDIT_ADMIN_FINAL.md#penguncian-admin-workspace-v10).

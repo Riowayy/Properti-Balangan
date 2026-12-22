@@ -1,7 +1,7 @@
-@props(['property', 'large' => false])
+@props(['property', 'large' => false, 'photoRoute' => 'admin.properties.photo'])
 
 @if ($property->primaryImage)
-    <img src="{{ route('admin.properties.photo', [$property, $property->primaryImage]) }}"
+    <img src="{{ route($photoRoute, [$property, $property->primaryImage]) }}"
         alt="{{ $large ? 'Foto utama '.$property->title : '' }}" loading="lazy"
         @class(['a02-thumbnail', 'a02-thumbnail-large' => $large])>
 @else

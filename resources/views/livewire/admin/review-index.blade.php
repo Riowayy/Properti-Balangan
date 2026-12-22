@@ -35,7 +35,7 @@
         @if ($rows->isEmpty())
             <p class="admin-empty">Tidak ada {{ $history ? 'keputusan' : 'pengajuan' }} yang cocok.</p>
         @else
-            <table class="table a02-table a03-table" role="table">
+            <table class="table a02-table a03-table a02-table-labeled" role="table">
                 <thead><tr><th scope="col">Properti</th><th scope="col">Status</th><th scope="col">{{ $dateLabel }}</th><th scope="col">Aksi</th></tr></thead>
                 <tbody>
                     @foreach ($rows as $row)
