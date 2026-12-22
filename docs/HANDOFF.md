@@ -8,9 +8,15 @@ Playwright CLI pada port 8000 memeriksa O01 di 1440 × 900 dan 390 × 844 dalam 
 
 PHPUnit lulus 58 tes dan 1.338 asersi pada MariaDB uji. Pint, lint PHP/JavaScript, kompilasi Blade, dan build Vite lulus.
 
+Finalisasi di atas `072657f` mengulang buka langsung A03 dan navigasi A02 → A03 di Chromium. Saat navigasi, Livewire memasang kembali dua tag preload yang dihasilkan Vite sambil memakai ulang dua stylesheet aktif. Chromium mencatat dua peringatan preload pada navigasi tersebut dan nol request CSS tambahan. Buka langsung A03 tidak memunculkan peringatan pada sampel ini. Strategi aset dipertahankan.
+
 ## Baseline terkunci Admin Workspace V1.0
 
-Tag lokal `admin-workspace-v1.0` menandai baseline ini. Audit `8bb893b` dan commit dropdown Kecamatan `23e00a2` menjadi dasar Admin Workspace V1.0. Rincian verifikasi dan pembersihan ada di [audit akhir](AUDIT_ADMIN_FINAL.md#penguncian-admin-workspace-v10).
+Tag lokal `admin-workspace-v1.0` menunjuk ke `c92961d`, baseline historis admin sebelum O01. Tag ini mencakup audit `8bb893b` dan commit dropdown Kecamatan `23e00a2`. Saat baseline admin ditetapkan, working tree bersih dan commit serta tag masih lokal.
+
+Verifikasi baseline admin pada MariaDB uji lulus 56 tes PHPUnit dan 1.278 asersi. Pint, lint PHP dan JavaScript, serta build Vite lulus. Playwright CLI port 8000 memeriksa dropdown Kecamatan di 1536 × 780 dan 390 × 720 dalam kedua tema, termasuk pencarian, Enter, penerapan filter, Reset, dan Escape.
+
+Empat skrip pengukuran dan dua salinan HTML demo dibersihkan. Tujuh skrip regresi Playwright dipertahankan. Sesi browser ditutup, fixture uji dibersihkan, dan aturan pengabaian artefak terverifikasi dengan `git check-ignore`. [Rincian audit akhir](AUDIT_ADMIN_FINAL.md#penguncian-admin-workspace-v10)
 
 ## M5.8.8 — Audit akhir admin dan autentikasi
 
