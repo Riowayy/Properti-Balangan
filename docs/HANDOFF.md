@@ -8,7 +8,9 @@ Playwright CLI pada port 8000 memeriksa O01 di 1440 × 900 dan 390 × 844 dalam 
 
 PHPUnit lulus 58 tes dan 1.338 asersi pada MariaDB uji. Pint, lint PHP/JavaScript, kompilasi Blade, dan build Vite lulus.
 
-Finalisasi di atas `072657f` mengulang buka langsung A03 dan navigasi A02 → A03 di Chromium. Saat navigasi, Livewire memasang kembali dua tag preload yang dihasilkan Vite sambil memakai ulang dua stylesheet aktif. Chromium mencatat dua peringatan preload pada navigasi tersebut dan nol request CSS tambahan. Buka langsung A03 tidak memunculkan peringatan pada sampel ini. Strategi aset dipertahankan.
+Gunakan `40afeb9` sebagai acuan finalisasi O01. Implementasi ada di `072657f`. O02–O04 masih menunggu tugas berikutnya.
+
+Finalisasi mengulang buka langsung A03 dan navigasi A02 → A03 di Chromium. Saat navigasi, Livewire memasang kembali dua tag preload yang dihasilkan Vite sambil memakai ulang dua stylesheet aktif. Chromium mencatat dua peringatan preload pada navigasi tersebut dan nol request CSS tambahan. Buka langsung A03 tidak memunculkan peringatan pada sampel ini. Strategi aset dipertahankan. Regresi terfokus untuk aset Vite, pemeriksaan admin, dan O01 lulus 7 tes dengan 124 asersi. Sesi browser ditutup dan fixture dibersihkan.
 
 ## Baseline terkunci Admin Workspace V1.0
 
