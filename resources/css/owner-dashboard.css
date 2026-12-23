@@ -19,16 +19,16 @@
 .owner-welcome img, .owner-welcome::after {
     position: absolute;
     inset: 0 0 0 auto;
-    width: 65%;
+    width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 65% 43%;
+    object-position: right 28%;
     z-index: -1;
 }
 
 .owner-welcome::after {
     width: 100%;
-    background: linear-gradient(90deg, #4c3028 31%, #4c3028f5 41%, #4c302859 69%, #39231d0d);
+    background: linear-gradient(90deg, #39231d70, #39231d22 48%, transparent 74%);
     content: '';
 }
 
@@ -94,20 +94,27 @@
 .owner-empty p { margin-block: .45rem .9rem; }
 
 .owner-dashboard .owner-support {
-    background: linear-gradient(105deg, var(--owner-support), var(--owner-panel) 75%);
+    background:
+        radial-gradient(ellipse 36% 110% at 75% 172%, var(--admin-area) 98%, transparent 100%),
+        radial-gradient(ellipse 45% 125% at 100% 155%, var(--owner-support) 98%, transparent 100%),
+        linear-gradient(105deg, var(--owner-support), var(--owner-panel));
     border-radius: 1rem;
 }
 .owner-support-mark {
-    --whatsapp-cutout: var(--owner-support);
     display: grid;
     width: 3.4rem;
     aspect-ratio: 1;
     place-items: center;
     border: 1px solid var(--owner-line);
     border-radius: .85rem;
-    background: var(--owner-support);
-    color: var(--admin-live);
+    background: color-mix(in srgb, var(--admin-accent) 16%, var(--owner-panel));
+    color: var(--admin-accent);
 }
+.owner-support-copy { padding-inline-start: .9rem; border-inline-start: 1px solid var(--owner-line); }
+.owner-support-copy > span { color: var(--admin-accent); font-size: .72rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.owner-support-copy h2 { font-size: 1.15rem; font-weight: 800; }
+.owner-support .owner-whatsapp { --whatsapp-cutout: var(--light-primary, #795548); }
+.owner-support .btn:hover .owner-whatsapp { --whatsapp-cutout: var(--light-primary-hover, #674638); }
 .owner-support .btn, .owner-list-header .btn, .owner-empty .btn { min-height: 2.75rem; border-radius: .6rem; }
 .owner-dashboard :is(.owner-list-header, .owner-empty, .owner-support) .btn:disabled {
     border-color: var(--owner-line);
@@ -127,10 +134,9 @@
     .owner-dashboard .owner-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 37rem) {
-    .owner-welcome img { width: 100%; object-position: 68% 48%; }
+    .owner-welcome img { object-position: 88% center; }
     .owner-welcome::after {
-        background: linear-gradient(90deg, #4c3028ed, #4c302897 68%, #4c30284f),
-            linear-gradient(0deg, transparent, #4c30288a);
+        background: linear-gradient(90deg, #39231de8, #39231da0 68%, #39231d34);
     }
     .owner-welcome-copy { width: 100%; }
     .owner-stat dt { min-height: 2.7em; }
@@ -146,6 +152,6 @@
     .owner-list-header .btn { grid-column: 2; justify-self: start; }
 }
 @media (prefers-reduced-motion: no-preference) {
-    .owner-support .btn:not(:disabled) svg { transition: translate 150ms ease-out; }
-    .owner-support .btn:not(:disabled):is(:hover, :focus-visible) svg { translate: 2px -2px; }
+    .owner-support .btn:not(:disabled) span svg { transition: translate 150ms ease-out; }
+    .owner-support .btn:not(:disabled):is(:hover, :focus-visible) span svg { translate: 2px -2px; }
 }

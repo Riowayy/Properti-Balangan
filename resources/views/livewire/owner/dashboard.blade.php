@@ -1,6 +1,6 @@
 <div class="admin-dashboard owner-dashboard">
     <section class="owner-welcome" aria-labelledby="owner-welcome-title">
-        <img src="{{ asset('images/owner/dashboard-house.webp') }}" alt="" width="1120" height="480"
+        <img src="{{ asset('images/hero/owner-dashboard-v2.1.webp') }}" alt="" width="2172" height="724"
             fetchpriority="high">
         <div class="owner-welcome-copy">
             <h1 id="owner-welcome-title">Selamat datang, {{ auth()->user()->name }}.</h1>
@@ -92,15 +92,25 @@
     @php($adminWhatsappUrl = \App\Support\AdminWhatsapp::url('Halo, saya memerlukan bantuan mengelola penawaran properti.'))
     <section class="owner-callout owner-support" aria-labelledby="owner-support-title">
         <span class="owner-support-mark">
-            <x-public.whatsapp-mark class="size-8" />
+            <svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 13v-2a9 9 0 0 1 18 0v5a5 5 0 0 1-5 5h-3" />
+                <rect x="3" y="11" width="4" height="7" rx="2" fill="currentColor" />
+                <rect x="17" y="11" width="4" height="7" rx="2" fill="currentColor" />
+                <path d="M11 21h2" stroke-width="3" />
+            </svg>
         </span>
-        <div>
-            <h2 id="owner-support-title">Dukungan Pemilik</h2>
-            <p class="admin-muted">{{ $adminWhatsappUrl ? 'Tim Properti Balangan siap membantu pengajuan dan pengelolaan penawaran Anda.' : 'Kontak WhatsApp admin belum tersedia.' }}</p>
+        <div class="owner-support-copy">
+            <span>Dukungan Pemilik</span>
+            <h2 id="owner-support-title">Kami siap membantu Anda.</h2>
+            <p class="admin-muted">{{ $adminWhatsappUrl ? 'Butuh bantuan pengajuan atau pengelolaan penawaran properti?' : 'Kontak WhatsApp admin belum tersedia.' }}</p>
         </div>
         @if ($adminWhatsappUrl)
             <x-button icon-right="o-arrow-up-right" class="a02-primary" :link="$adminWhatsappUrl"
-                external rel="noopener noreferrer">Hubungi Admin</x-button>
+                external rel="noopener noreferrer">
+                <x-public.whatsapp-mark class="owner-whatsapp size-5" />
+                Hubungi Admin
+            </x-button>
         @else
             <x-button label="Hubungi Admin" class="a04-secondary" disabled />
         @endif

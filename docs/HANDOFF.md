@@ -2,6 +2,8 @@
 
 ## M5.9.1 — Dashboard Pemilik O01 V2.1
 
+Refinement lanjutan memakai banner arsitektur O01 beresolusi 2172 × 724 dalam WebP (142 KB). Panel bantuan mengikuti referensi headset, aksen gelombang, dan tombol dengan logo WhatsApp. Playwright memeriksa banner dan panel pada 1440 dan 390 px dalam kedua tema, termasuk nama dinamis dan tujuan WhatsApp.
+
 Refinement O01 menambahkan banner arsitektur WebP, empat kartu statistik, ilustrasi keadaan kosong, dan panel bantuan dengan logo WhatsApp lokal. Label Ruang Kerja Pemilik dan tombol Tambah Penawaran tidak tampil. Layout pemilik tetap berbagi sidebar dan header admin. Tombol menuju O02–O04 masih nonaktif. [Desain O01 V2.1](../DESIGN.md#o01-v21--refinement-dashboard-pemilik)
 
 Playwright CLI membandingkan hasil dengan referensi pada 1440 × 900 dan 390 × 844 di Light Theme V2.0 maupun Neutral Dark. Iterasi merapikan header panel pada ponsel dan memperjelas tombol nonaktif. Pengujian memakai MariaDB uji dan mencakup statistik kosong dan terisi, revisi, detail, tautan WhatsApp dengan intersepsi, menu seluler, profil, logout, pengalihan tamu, dan penolakan akses silang admin/pemilik. Regresi penuh lulus 58 tes dan 1.338 asersi. Build Vite dan kompilasi Blade lulus.
