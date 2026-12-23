@@ -1,6 +1,14 @@
 # Handoff Properti Sewaan Balangan
 
-## M5.9.1 — Dashboard Pemilik O01 V1.0
+## M5.9.1 — Dashboard Pemilik O01 V2.1
+
+Refinement O01 menambahkan banner arsitektur WebP, empat kartu statistik, ilustrasi keadaan kosong, dan panel bantuan dengan logo WhatsApp lokal. Label Ruang Kerja Pemilik dan tombol Tambah Penawaran tidak tampil. Layout pemilik tetap berbagi sidebar dan header admin. Tombol menuju O02–O04 masih nonaktif. [Desain O01 V2.1](../DESIGN.md#o01-v21--refinement-dashboard-pemilik)
+
+Playwright CLI membandingkan hasil dengan referensi pada 1440 × 900 dan 390 × 844 di Light Theme V2.0 maupun Neutral Dark. Iterasi merapikan header panel pada ponsel dan memperjelas tombol nonaktif. Pengujian memakai MariaDB uji dan mencakup statistik kosong dan terisi, revisi, detail, tautan WhatsApp dengan intersepsi, menu seluler, profil, logout, pengalihan tamu, dan penolakan akses silang admin/pemilik. Regresi penuh lulus 58 tes dan 1.338 asersi. Build Vite dan kompilasi Blade lulus.
+
+Fixture sementara, sesi Playwright, server uji, dan screenshot pemeriksaan telah dibersihkan. Gambar referensi V2.1 tersimpan di dokumentasi.
+
+### Riwayat O01 V1.0
 
 Pemilik aktif yang terhubung ke identitas pemilik diarahkan ke `/pemilik/dashboard` setelah login biasa. O01 menampilkan statistik publikasi dan tiga penawaran terbaru dari kepemilikan akun, dengan akses foto privat melalui policy. Dipublikasikan menghitung status publikasi, termasuk penawaran tersewa. Detail dan catatan revisi untuk pengajuan terkini tersedia dalam dialog baca-saja. Aksi menuju modul lanjutan tampil nonaktif. Kontak admin mengikuti `ADMIN_WHATSAPP_NUMBER`. [Desain O01](../DESIGN.md#o01--dashboard-pemilik-v10)
 

@@ -1,3 +1,5 @@
+@import './owner-dashboard.css';
+
 .admin-page {
     --admin-ground: #f3eee6;
     --admin-surface: #fffefd;
@@ -825,23 +827,6 @@
 .owner-workspace .admin-brand small { display: block; margin-top: .2rem; color: var(--admin-muted); font-weight: 500; }
 .owner-crest { flex: none; object-fit: contain; }
 .owner-workspace .admin-collapsed .owner-crest { width: 2rem; }
-.owner-dashboard .admin-intro h1 { font-size: clamp(1.65rem, 2.65vw, 2.3rem); }
-.owner-stats.admin-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.owner-stats .admin-stat {
-    --stat-tone: var(--admin-accent);
-    background: color-mix(in srgb, var(--stat-tone) 7%, var(--admin-surface));
-    border-color: color-mix(in srgb, var(--stat-tone) 19%, var(--admin-border));
-}
-.owner-stats .admin-stat:nth-child(2) { --stat-tone: var(--admin-live); }
-.owner-stats .admin-stat:nth-child(3) { --stat-tone: var(--admin-waiting); }
-.owner-stats .admin-stat:nth-child(4) { --stat-tone: var(--admin-revision); }
-.owner-stats .admin-stat > div > :first-child {
-    flex: none;
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--stat-tone) 15%, var(--admin-surface));
-    color: var(--stat-tone);
-}
-.owner-stats .admin-stat .text-xs { color: var(--admin-text); font-size: .875rem; }
 .owner-callout {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -860,9 +845,6 @@
     color: var(--admin-waiting);
     background: color-mix(in srgb, var(--admin-waiting) 14%, var(--admin-surface));
 }
-.owner-support { background: var(--admin-subtle); }
-.owner-support .owner-callout-icon { color: var(--admin-accent); background: var(--admin-area); }
-.owner-heading-icon { color: var(--admin-accent); }
 .owner-recent .a02-badge { height: auto; min-height: 1.5rem; padding-block: .2rem; white-space: normal; }
 .owner-recent .a02-badge:not(.owner-availability) { background: color-mix(in srgb, currentColor 11%, var(--admin-surface)); }
 .owner-recent .owner-availability { padding-inline: 0; background: transparent; }
@@ -884,16 +866,11 @@
     .owner-recent td:last-child { grid-row: 3; align-self: end; }
 }
 @media (min-width: 42rem) {
-    .owner-stats.admin-stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .owner-callout { grid-template-columns: auto minmax(0, 1fr) auto; }
     .owner-callout .btn { grid-column: 3; }
 }
 @media (min-width: 64rem) {
     .owner-workspace .admin-shell:not(.admin-collapsed) { grid-template-columns: 17.5rem minmax(0, 1fr); }
-    .owner-stats .admin-stat { padding: 1rem; }
-    .owner-stats .admin-stat > div { flex-direction: row; gap: .8rem; }
-    .owner-stats .admin-stat > div > :first-child { width: 2.65rem; height: 2.65rem; }
-    .owner-stats .admin-stat .text-xs { min-height: 2.6em; }
 }
 .a04-map .leaflet-control-attribution a { color: var(--admin-accent); }
 

@@ -1,14 +1,23 @@
 <div class="admin-dashboard owner-dashboard">
-    <div class="a02-heading">
-        <div class="admin-intro">
-            <h1>Dashboard</h1>
-            <p class="admin-muted">Selamat datang, {{ auth()->user()->name }}. Pantau penawaran properti Anda.</p>
+    <section class="owner-welcome" aria-labelledby="owner-welcome-title">
+        <img src="{{ asset('images/owner/dashboard-house.webp') }}" alt="" width="1120" height="480"
+            fetchpriority="high">
+        <div class="owner-welcome-copy">
+            <h1 id="owner-welcome-title">Selamat datang, {{ auth()->user()->name }}.</h1>
+            <p>Pantau status penawaran dan tindak lanjuti hasil pemeriksaan properti Anda.</p>
         </div>
-        <x-button label="Tambah Penawaran" icon="o-plus" class="a02-primary" disabled />
-    </div>
+    </section>
 
-    <x-admin.statistics :$stats class="owner-stats" aria-label="Statistik penawaran"
-        :icons="['o-home', 'o-check', 'o-clock', 'o-exclamation-circle']" />
+    <dl class="owner-stats" aria-label="Statistik penawaran">
+        @foreach ([
+            'Total Properti' => ['o-home', 'Seluruh penawaran Anda', 'total'],
+            'Dipublikasikan' => ['o-check-circle', 'Berstatus terbit', 'live'],
+            'Menunggu Pemeriksaan' => ['o-clock', 'Dalam antrean admin', 'waiting'],
+            'Perlu Revisi' => ['o-pencil-square', 'Perlu ditindaklanjuti', 'revision'],
+        ] as $label => [$icon, $description, $tone])
+            <x-owner.stat :$label :$icon :$description :$tone :value="$stats[$label]" />
+        @endforeach
+    </dl>
 
     @if ($stats['Perlu Revisi'] > 0)
         <section class="owner-callout owner-revision" aria-labelledby="owner-revision-title">
@@ -22,16 +31,24 @@
         </section>
     @endif
 
-    <x-card class="admin-panel a02-list owner-list">
-        <div class="a02-heading mb-2">
-            <h2 class="flex items-center gap-2">
-                <x-icon name="o-clipboard-document-list" class="owner-heading-icon size-6" />
-                Penawaran Terbaru
-            </h2>
-            <x-button label="Lihat Semua" icon-right="o-chevron-right" class="btn-ghost" disabled />
+    <x-card class="admin-panel a02-list owner-list" role="region" aria-labelledby="owner-recent-title">
+        <div class="owner-list-header">
+            <x-icon name="o-clipboard-document-list" class="owner-heading-icon size-7" aria-hidden="true" />
+            <div>
+                <h2 id="owner-recent-title">Penawaran Terbaru</h2>
+                <p class="admin-muted">Pantau aktivitas penawaran properti Anda.</p>
+            </div>
+            <x-button label="Lihat Semua" icon-right="o-chevron-right" class="a04-secondary" disabled />
         </div>
         @if ($recent->isEmpty())
-            <p class="admin-empty">Belum ada penawaran properti.</p>
+            <div class="owner-empty">
+                <img src="{{ asset('images/owner/first-listing.svg') }}" alt="" width="248" height="200">
+                <div>
+                    <h3>Belum ada penawaran properti.</h3>
+                    <p class="admin-muted">Penawaran Anda akan muncul di sini setelah ditambahkan. Hubungi admin jika ingin mulai mempromosikan properti.</p>
+                    <x-button label="Buat Penawaran Pertama" icon="o-plus" class="a04-secondary" disabled />
+                </div>
+            </div>
         @else
             <table class="table a02-table a02-table-labeled owner-recent" role="table" aria-label="Penawaran terbaru">
                 <thead>
@@ -74,16 +91,18 @@
 
     @php($adminWhatsappUrl = \App\Support\AdminWhatsapp::url('Halo, saya memerlukan bantuan mengelola penawaran properti.'))
     <section class="owner-callout owner-support" aria-labelledby="owner-support-title">
-        <x-icon name="o-lifebuoy" class="owner-callout-icon" />
+        <span class="owner-support-mark">
+            <x-public.whatsapp-mark class="size-8" />
+        </span>
         <div>
-            <h2 id="owner-support-title">Butuh bantuan mengelola properti?</h2>
-            <p class="admin-muted">{{ $adminWhatsappUrl ? 'Hubungi admin Properti Balangan melalui WhatsApp.' : 'Kontak WhatsApp admin belum tersedia.' }}</p>
+            <h2 id="owner-support-title">Dukungan Pemilik</h2>
+            <p class="admin-muted">{{ $adminWhatsappUrl ? 'Tim Properti Balangan siap membantu pengajuan dan pengelolaan penawaran Anda.' : 'Kontak WhatsApp admin belum tersedia.' }}</p>
         </div>
         @if ($adminWhatsappUrl)
-            <x-button label="Hubungi Admin" icon-right="o-arrow-up-right" class="btn-ghost a04-secondary"
-                :link="$adminWhatsappUrl" external rel="noopener noreferrer" />
+            <x-button icon-right="o-arrow-up-right" class="a02-primary" :link="$adminWhatsappUrl"
+                external rel="noopener noreferrer">Hubungi Admin</x-button>
         @else
-            <x-button label="Hubungi Admin" class="btn-ghost a04-secondary" disabled />
+            <x-button label="Hubungi Admin" class="a04-secondary" disabled />
         @endif
     </section>
 
