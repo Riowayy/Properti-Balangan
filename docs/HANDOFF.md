@@ -1,10 +1,18 @@
 # Handoff Properti Sewaan Balangan
 
+## M5.9.2 — Kelola Penawaran Pemilik O02 V1.2
+
+O02 tersedia di `/pemilik/properti` melalui sidebar pemilik dan Lihat Semua di O01. Empat statistik dan detail baca saja berbagi komponen dengan O01. Grid dan tabel memakai satu query berlingkup kepemilikan dengan foto utama privat, kategori, dan lokasi dimuat bersama. Daftar menyediakan tab status, pencarian dengan debounce, filter, pengurutan, dan pagination sembilan penawaran. Preferensi tampilan disimpan dalam sesi. Toolbar menempatkan Tambah Penawaran di kanan di bawah Perlu Revisi. Tambah, edit, dan usulan perubahan menunggu O03/O04. [Desain O02](../DESIGN.md#o02--kelola-penawaran-pemilik-v12)
+
+Playwright CLI membandingkan Grid dan Tabel dengan referensi pada 1440 × 900 dan 390 × 844 dalam Light Theme V2.0 serta Neutral Dark. Iterasi merapikan kontras kolom pencarian dan ruang judul pada tabel seluler. Pengujian meliputi tab status, filter kategori, pencarian lokasi, urutan, pagination, keadaan tanpa hasil, persistensi tampilan, dan detail pengajuan terkunci. Pemilik lain tidak dapat melihat foto privat, admin mendapat 403 di O02, dan katalog hanya menampilkan penawaran uji yang lolos aturan publik.
+
+Regresi penuh MariaDB uji lulus 59 tes dan 1.362 asersi. Build Vite, lint PHP, Pint, dan kompilasi Blade lulus. Fixture, sesi browser, server uji, dan screenshot sementara dibersihkan.
+
 ## M5.9.1 — Dashboard Pemilik O01 V2.1
 
 Refinement lanjutan memakai banner arsitektur O01 beresolusi 2172 × 724 dalam WebP (142 KB). Panel bantuan mengikuti referensi headset, aksen gelombang, dan tombol dengan logo WhatsApp. Playwright memeriksa banner dan panel pada 1440 dan 390 px dalam kedua tema, termasuk nama dinamis dan tujuan WhatsApp.
 
-Refinement O01 menambahkan banner arsitektur WebP, empat kartu statistik, ilustrasi keadaan kosong, dan panel bantuan dengan logo WhatsApp lokal. Label Ruang Kerja Pemilik dan tombol Tambah Penawaran tidak tampil. Layout pemilik tetap berbagi sidebar dan header admin. Tombol menuju O02–O04 masih nonaktif. [Desain O01 V2.1](../DESIGN.md#o01-v21--refinement-dashboard-pemilik)
+Refinement O01 menambahkan banner arsitektur WebP, empat kartu statistik, ilustrasi keadaan kosong, dan panel bantuan dengan logo WhatsApp lokal. Label Ruang Kerja Pemilik dan tombol Tambah Penawaran tidak tampil. Layout pemilik tetap berbagi sidebar dan header admin. O02 terhubung, sedangkan tindakan yang memerlukan O03/O04 masih nonaktif. [Desain O01 V2.1](../DESIGN.md#o01-v21--refinement-dashboard-pemilik)
 
 Playwright CLI membandingkan hasil dengan referensi pada 1440 × 900 dan 390 × 844 di Light Theme V2.0 maupun Neutral Dark. Iterasi merapikan header panel pada ponsel dan memperjelas tombol nonaktif. Pengujian memakai MariaDB uji dan mencakup statistik kosong dan terisi, revisi, detail, tautan WhatsApp dengan intersepsi, menu seluler, profil, logout, pengalihan tamu, dan penolakan akses silang admin/pemilik. Regresi penuh lulus 58 tes dan 1.338 asersi. Build Vite dan kompilasi Blade lulus.
 

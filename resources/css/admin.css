@@ -1,4 +1,5 @@
 @import './owner-dashboard.css';
+@import './owner-properties.css';
 
 .admin-page {
     --admin-ground: #f3eee6;

@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Enums\UserRole;
 use App\Livewire\Owner\Dashboard;
+use App\Livewire\Owner\PropertyIndex;
 use App\Models\Property;
 use App\Models\PropertyCategory;
 use App\Models\PropertyImage;
@@ -18,6 +19,34 @@ use Tests\TestCase;
 class OwnerDashboardTest extends TestCase
 {
     use RefreshesIsolatedMariaDb;
+
+    public function test_owner_property_list_paginates_filters_and_protects_details(): void
+    {
+        $owner = $this->owner('Pemilik daftar');
+        $other = $this->owner('Pemilik lain');
+        $admin = User::factory()->create(['role' => UserRole::Admin]);
+        $base = ['property_owner_id' => $owner->id, 'created_by' => $admin->id, 'updated_by' => $admin->id];
+        for ($i = 1; $i <= 10; $i++) {
+            Property::forceCreate(['title' => "Draf daftar {$i}", 'created_at' => now()->addSeconds($i)] + $base);
+        }
+        $foreign = Property::forceCreate(['title' => 'Draf privat asing', 'property_owner_id' => $other->id] + $base);
+        $url = route('owner.properties.index');
+
+        $this->get($url)->assertRedirect(route('login'));
+        $this->actingAs($admin)->get($url)->assertForbidden();
+        Livewire::test(PropertyIndex::class)->assertForbidden();
+        $this->actingAs($owner->user)->get($url)->assertOk()->assertSeeText('Properti Saya');
+
+        $list = Livewire::test(PropertyIndex::class);
+        $this->assertSame(10, $list->viewData('counts')['']);
+        $list->assertSeeText('Draf daftar 10')->assertDontSeeText('Draf privat asing')
+            ->call('nextPage')->assertSeeText('Draf daftar 1')->assertDontSeeText('Draf daftar 10')
+            ->set('search', 'tidak ditemukan')->assertSeeText('Tidak ada penawaran yang cocok.')
+            ->call('resetFilters')->call('selectStatus', 'pending')->assertSeeText('Tidak ada penawaran yang cocok.')
+            ->call('resetFilters')->call('selectView', 'table')->assertSet('viewMode', 'table');
+        Livewire::test(PropertyIndex::class)->assertSet('viewMode', 'table')->call('inspect', $foreign->id)->assertNotFound();
+        $this->actingAs($other->user)->get($url)->assertOk()->assertSeeText('Draf privat asing')->assertDontSeeText('Draf daftar 10');
+    }
 
     public function test_linked_owner_lands_on_empty_dashboard_and_other_roles_are_denied(): void
     {

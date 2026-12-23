@@ -12,6 +12,7 @@ use App\Livewire\Admin\PropertyIndex;
 use App\Livewire\Admin\ReviewDetail;
 use App\Livewire\Admin\ReviewIndex;
 use App\Livewire\Owner\Dashboard as OwnerDashboard;
+use App\Livewire\Owner\PropertyIndex as OwnerPropertyIndex;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Http\Controllers\AuthenticatedSessionController;
 
@@ -46,6 +47,7 @@ Route::middleware(['auth:web', 'can:access-admin', 'cache.headers:private;no_sto
 Route::middleware(['auth:web', 'can:access-owner', 'cache.headers:private;no_store'])
     ->prefix('pemilik')->name('owner.')->group(function () {
         Route::livewire('/dashboard', OwnerDashboard::class)->name('dashboard');
+        Route::livewire('/properti', OwnerPropertyIndex::class)->name('properties.index');
         Route::get('/properti/{property}/foto/{image}', [PropertyPhotoController::class, 'workspace'])
             ->whereNumber(['property', 'image'])->name('properties.photo');
     });

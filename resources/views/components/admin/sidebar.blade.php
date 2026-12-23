@@ -4,7 +4,7 @@
     $tooltipBinding = $mobile ? 'null' : "collapsed && 'tooltip tooltip-right'";
     $items = $ownerWorkspace ? [
         ['Dashboard', 'o-squares-2x2', 'owner.dashboard'],
-        ['Kelola Penawaran', 'o-home', null],
+        ['Kelola Penawaran', 'o-home', 'owner.properties.index'],
     ] : [
         ['Dashboard', 'o-squares-2x2', 'admin.dashboard'],
         ['Kelola Penawaran', 'o-building-office-2', 'admin.properties.index'],

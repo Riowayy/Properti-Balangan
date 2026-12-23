@@ -8,16 +8,7 @@
         </div>
     </section>
 
-    <dl class="owner-stats" aria-label="Statistik penawaran">
-        @foreach ([
-            'Total Properti' => ['o-home', 'Seluruh penawaran Anda', 'total'],
-            'Dipublikasikan' => ['o-check-circle', 'Berstatus terbit', 'live'],
-            'Menunggu Pemeriksaan' => ['o-clock', 'Dalam antrean admin', 'waiting'],
-            'Perlu Revisi' => ['o-pencil-square', 'Perlu ditindaklanjuti', 'revision'],
-        ] as $label => [$icon, $description, $tone])
-            <x-owner.stat :$label :$icon :$description :$tone :value="$stats[$label]" />
-        @endforeach
-    </dl>
+    <x-owner.statistics :$stats />
 
     @if ($stats['Perlu Revisi'] > 0)
         <section class="owner-callout owner-revision" aria-labelledby="owner-revision-title">
@@ -38,7 +29,7 @@
                 <h2 id="owner-recent-title">Penawaran Terbaru</h2>
                 <p class="admin-muted">Pantau aktivitas penawaran properti Anda.</p>
             </div>
-            <x-button label="Lihat Semua" icon-right="o-chevron-right" class="a04-secondary" disabled />
+            <x-button label="Lihat Semua" icon-right="o-chevron-right" class="a04-secondary" :link="route('owner.properties.index')" />
         </div>
         @if ($recent->isEmpty())
             <div class="owner-empty">
@@ -133,28 +124,5 @@
         </x-slot:actions>
     </x-modal>
 
-    <x-modal title="Detail Penawaran" aria-label="Detail Penawaran" wire:model="detailOpen">
-        @if ($detail)
-            <div class="grid gap-3">
-                @if ($detail->primaryImage)
-                    <x-admin.property-thumbnail :property="$detail" photo-route="owner.properties.photo" large />
-                @endif
-                <h3 class="text-lg font-bold">{{ $detail->title ?? 'Draf tanpa judul' }}</h3>
-                <dl class="admin-details">
-                    <div><dt>Lokasi</dt><dd>{{ $detail->village?->name ?? '—' }}@if ($detail->village?->district), {{ $detail->village->district->name }}@endif</dd></div>
-                    <div><dt>Harga Sewa</dt><dd><x-admin.property-price :property="$detail" /></dd></div>
-                    <div><dt>Publikasi</dt><dd><x-admin.property-status :status="$detail->publication_status" localized /></dd></div>
-                    <div><dt>Ketersediaan</dt><dd><x-admin.property-status :status="$detail->availability_status" /></dd></div>
-                    @if ($revision)
-                        <div><dt>Catatan Revisi</dt><dd>{{ $revision->notes }}</dd></div>
-                    @endif
-                </dl>
-            </div>
-        @else
-            <p class="admin-muted">Penawaran sudah tidak tersedia.</p>
-        @endif
-        <x-slot:actions>
-            <x-button label="Tutup" class="btn-ghost" @click="$wire.detailOpen = false" />
-        </x-slot:actions>
-    </x-modal>
+    <x-owner.property-detail :$detail :$revision />
 </div>
