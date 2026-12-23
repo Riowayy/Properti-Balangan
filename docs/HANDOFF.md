@@ -1,5 +1,15 @@
 # Handoff Properti Sewaan Balangan
 
+## M5.9.3 — Property Editor Pemilik O03 V1.0
+
+O03 tersedia dari Tambah Penawaran dan Ubah di O01/O02. Editor lima tab berbagi validasi, upload privat, pengurutan foto, pemilih lokasi, dan transaksi penyimpanan dengan A04. Tampilan pemilik memakai satu kolom. Simpan Draf berlaku untuk penawaran baru atau draf. Untuk revisi dan perubahan penawaran terbit, isian hanya ditulis saat diajukan. [Desain O03](../DESIGN.md#o03--property-editor-pemilik-v10)
+
+Identitas dan nomor WhatsApp diambil dari akun pemilik aktif. Simpan final mengunci penawaran, memeriksa kembali akses dan versi, mencatat persetujuan pemilik pada waktu server, menaikkan `submission_version`, dan memindahkan data ke pending dalam satu transaksi. Ketersediaan yang disetujui tetap tercatat sampai keputusan A03. Pengajuan pending dan revisi tidak lolos scope publik. Perubahan koordinat mencabut izin titik lama, sedangkan titik baru memerlukan persetujuan yang dicatat admin. Tidak ada migrasi atau dependency baru.
+
+Playwright CLI memeriksa 1440 × 900 dan 390 × 844 pada Light Theme V2.0 dan Neutral Dark. Pembandingan dengan referensi merapikan susunan harga/periode dan toolbar desktop. Verifikasi browser mencakup validasi lintas tab, draf dan batal, unggah serta urut foto, pemilih lokasi, pending terkunci, penolakan akses silang, revisi admin, pengajuan ulang, publikasi, dan pemeriksaan ulang setelah perubahan penawaran terbit. A04 juga diperiksa. Browser memakai MariaDB uji, penyimpanan foto sementara, dan mailer array.
+
+Regresi penuh lulus 61 tes dan 1.466 asersi, termasuk penolakan manipulasi identitas, penolakan nomor WhatsApp yang berubah sebelum pengajuan, dan penyembunyian foto sampai penawaran disetujui. Pint, lint PHP, kompilasi Blade, dan build Vite lulus. Fixture, penyimpanan foto uji, screenshot sementara, sesi browser, dan server uji dibersihkan.
+
 ## M5.9.2 — Kelola Penawaran Pemilik O02 V1.3
 
 V1.3 mengganti tab dengan empat kartu statistik sebagai filter status. Filter lanjutan tetap menyediakan Draf dan memakai state yang sama dengan kartu. Perubahan status kembali ke halaman pertama dan mempertahankan filter lain. Tambah Penawaran tetap di kanan toolbar dan nonaktif hingga O03 tersedia. Tombol tersebut dan mode Grid/Tabel yang aktif memakai warna cokelat solid. [Desain V1.3](../DESIGN.md#o02-v13--kartu-sebagai-filter-status)

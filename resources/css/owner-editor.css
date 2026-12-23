@@ -1,0 +1,45 @@
+.o03-page .a04-layout { grid-template-columns: minmax(0, 1fr); }
+.o03-back {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    min-height: 2.75rem;
+    color: var(--admin-accent);
+    font-weight: 700;
+    letter-spacing: .005em;
+}
+.o03-back:hover { text-decoration: underline; text-underline-offset: .2em; }
+.o03-page .a04-tabs {
+    scroll-padding-inline: .45rem;
+    gap: .4rem;
+}
+.o03-page .a04-tabs .btn { flex: 1 0 auto; min-height: 2.9rem; border-radius: .6rem; }
+.o03-page .a04-tabs .btn[aria-selected="true"] { background: var(--light-primary, #795548); color: #fff; }
+.o03-page .a04-form { border-radius: .9rem; }
+.o03-page .a04-section-heading { padding-block-end: .7rem; border-block-end: 1px solid var(--admin-border); }
+.o03-page .a04-section-heading h2 { font-size: 1.15rem; font-weight: 800; }
+.o03-page .o03-pricing { grid-template-columns: minmax(0, 1fr); }
+.o03-page .o03-rent { align-items: end; }
+.o03-identity { display: flex; align-items: center; gap: .45rem; padding-top: .55rem; border-top: 1px solid var(--admin-border); }
+.o03-actions, .o03-step-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; }
+.o03-actions { justify-content: space-between; padding-block: .85rem 0; border-block-start: 1px solid var(--admin-border); }
+.o03-step-actions { justify-content: end; }
+.o03-actions .btn { min-height: 2.75rem; border-radius: .65rem; }
+@media (min-width: 42rem) {
+    .o03-page .o03-rent, .o03-page .o03-availability .a04-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .o03-page .o03-rent h3 { grid-column: 1 / -1; }
+}
+@media (min-width: 64rem) {
+    .admin-content:has(.o03-page) { scroll-padding-block-end: 5rem; }
+    .o03-actions {
+        position: sticky;
+        z-index: 2;
+        bottom: 0;
+        padding-block-end: .55rem;
+        background: var(--admin-ground);
+        box-shadow: 0 var(--admin-content-gutter) var(--admin-ground);
+    }
+}
+@media (max-width: 34rem) {
+    .o03-step-actions { justify-content: start; }
+}

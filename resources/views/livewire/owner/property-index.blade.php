@@ -40,8 +40,11 @@
                 <x-button icon="o-list-bullet" aria-label="Tabel" class="btn-ghost btn-square"
                     :aria-pressed="$viewMode === 'table' ? 'true' : 'false'" wire:click="selectView('table')" />
             </div>
-            <x-button label="Tambah Penawaran" icon="o-plus" class="o02-create" disabled />
+            <x-button label="Tambah Penawaran" icon="o-plus" class="o02-create" :link="route('owner.properties.create')" />
         </div>
+        @if (session('propertyNotice'))
+            <p class="a02-notice" role="status">{{ session('propertyNotice') }}</p>
+        @endif
 
         @if ($properties->isEmpty())
             <div class="o02-empty">

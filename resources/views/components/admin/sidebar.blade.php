@@ -48,6 +48,7 @@
                     $active = request()->routeIs(match ($route) {
                         'admin.reviews.index' => 'admin.reviews.*',
                         'admin.properties.index' => 'admin.properties.*',
+                        'owner.properties.index' => 'owner.properties.*',
                         'admin.owners.index' => 'admin.owners.*',
                         default => $route,
                     });

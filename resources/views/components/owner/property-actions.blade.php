@@ -10,10 +10,7 @@
         @case(\App\Enums\PublicationStatus::Pending)
             <li><x-button class="btn-ghost" label="Terkunci saat diperiksa" icon="o-lock-closed" disabled /></li>
             @break
-        @case(\App\Enums\PublicationStatus::Published)
-            <li><x-button class="btn-ghost" label="Ajukan Perubahan" icon="o-pencil-square" disabled /></li>
-            @break
         @default
-            <li><x-button class="btn-ghost" label="Edit Penawaran" icon="o-pencil-square" disabled /></li>
+            <li><x-button class="btn-ghost" label="Ubah Penawaran" icon="o-pencil-square" :link="route('owner.properties.edit', $property)" /></li>
     @endswitch
 </x-admin.action-dropdown>

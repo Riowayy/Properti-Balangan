@@ -1,5 +1,6 @@
 @import './owner-dashboard.css';
 @import './owner-properties.css';
+@import './owner-editor.css';
 
 .admin-page {
     --admin-ground: #f3eee6;
@@ -287,10 +288,11 @@
 .admin-details dd { font-weight: 600; white-space: pre-wrap; }
 
 .admin-content {
+    --admin-content-gutter: clamp(.75rem, 2.15vw, 2rem);
     min-width: 0;
     overflow: auto;
     overscroll-behavior: contain;
-    padding: clamp(.75rem, 2.15vw, 2rem);
+    padding: var(--admin-content-gutter);
 }
 .admin-content:focus-visible { outline-offset: -2px; }
 .admin-dashboard, .admin-charts { display: grid; gap: 1rem; min-width: 0; }

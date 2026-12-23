@@ -29,7 +29,12 @@
                 <h2 id="owner-recent-title">Penawaran Terbaru</h2>
                 <p class="admin-muted">Pantau aktivitas penawaran properti Anda.</p>
             </div>
-            <x-button label="Lihat Semua" icon-right="o-chevron-right" class="a04-secondary" :link="route('owner.properties.index')" />
+            <div class="owner-list-actions">
+                <x-button label="Lihat Semua" icon-right="o-chevron-right" class="a04-secondary" :link="route('owner.properties.index')" />
+                @if ($recent->isNotEmpty())
+                    <x-button label="Tambah Penawaran" icon="o-plus" class="a02-primary" :link="route('owner.properties.create')" />
+                @endif
+            </div>
         </div>
         @if ($recent->isEmpty())
             <div class="owner-empty">
@@ -37,7 +42,7 @@
                 <div>
                     <h3>Belum ada penawaran properti.</h3>
                     <p class="admin-muted">Penawaran Anda akan muncul di sini setelah ditambahkan. Hubungi admin jika ingin mulai mempromosikan properti.</p>
-                    <x-button label="Buat Penawaran Pertama" icon="o-plus" class="a04-secondary" disabled />
+                    <x-button label="Buat Penawaran Pertama" icon="o-plus" class="a02-primary" :link="route('owner.properties.create')" />
                 </div>
             </div>
         @else
@@ -71,6 +76,10 @@
                             <td>
                                 <x-button label="Detail" icon-right="o-chevron-right" class="btn-ghost a04-secondary"
                                     aria-label="Detail {{ $title }}" wire:click="inspect({{ $property->id }})" />
+                                @if ($property->publication_status !== \App\Enums\PublicationStatus::Pending)
+                                    <x-button label="Ubah" class="btn-ghost a04-secondary" aria-label="Ubah {{ $title }}"
+                                        :link="route('owner.properties.edit', $property)" />
+                                @endif
                             </td>
                         </tr>
                     @endforeach

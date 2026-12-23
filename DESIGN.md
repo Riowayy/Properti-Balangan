@@ -240,16 +240,24 @@ Empat statistik memakai warna status dan tersusun dua kolom pada ponsel. Panel r
 
 [Referensi O01 V2.1](docs/design/o01-dashboard-pemilik-v2.1.png) menjadi baseline untuk banner sapaan berfoto arsitektur, empat statistik, ilustrasi penawaran kosong, dan panel Dukungan Pemilik. Banner memakai WebP 2172 × 724 dari aset arsitektur O01, dengan rumah di kanan dan lapisan cokelat untuk kontras sapaan. Header dan sidebar bersama mempertahankan Light Theme V2.0, Neutral Dark, menu akun, dan menu seluler. Sapaan tidak memuat label ruang kerja atau tombol Tambah Penawaran.
 
-Kartu statistik memakai aksen warna status, angka tabular, dan deskripsi singkat. Dipublikasikan menghitung semua penawaran berstatus terbit, termasuk yang tersewa. Pada ponsel kartu menjadi dua kolom, ilustrasi berada di atas pesan kosong, dan panel bantuan membungkus tombol ke baris kedua. Lihat Semua menuju O02. Buat Penawaran Pertama tetap nonaktif hingga modul pengajuan tersedia. Panel bantuan memakai ikon headset dan aksen gelombang. Tombol Hubungi Admin memakai logo WhatsApp lokal dan dinonaktifkan saat nomor admin tidak tersedia. Panel revisi, tabel terisi, dan dialog detail tetap menggunakan alur O01.
+Kartu statistik memakai aksen warna status, angka tabular, dan deskripsi singkat. Dipublikasikan menghitung semua penawaran berstatus terbit, termasuk yang tersewa. Pada ponsel kartu menjadi dua kolom, ilustrasi berada di atas pesan kosong, dan panel bantuan membungkus tombol ke baris kedua. Lihat Semua menuju O02. Buat Penawaran Pertama membuka O03. Panel bantuan memakai ikon headset dan aksen gelombang. Tombol Hubungi Admin memakai logo WhatsApp lokal dan dinonaktifkan saat nomor admin tidak tersedia. Panel revisi, tabel terisi, dan dialog detail tetap menggunakan alur O01.
 
 ## O02 — Kelola Penawaran Pemilik V1.2
 
 [Referensi O02 V1.1](docs/design/o02-kelola-penawaran-v1.1.png) menetapkan komposisi daftar, statistik, dan penekanan foto. V1.2 memakai sidebar dan header pemilik, empat statistik O01, tab status bergaris bawah, pencarian nama atau lokasi, filter yang dapat dibuka, dan urutan Terbaru/Terlama. Toolbar menempatkan pemilih Grid/Tabel dan Tambah Penawaran di kanan tepat sebelum hasil, di bawah kartu Perlu Revisi.
 
-Grid menampilkan foto utama privat, kategori, status, judul, lokasi, harga, dan spesifikasi kamar yang tercatat. Tabel menyusun data menjadi baris berlabel pada layar sempit. Pemilih tampilan bertahan dalam sesi. Grid dan tabel berbagi hasil, pagination sembilan penawaran, serta menu aksi yang membuka detail baca saja. Pengajuan yang menunggu pemeriksaan diberi penanda terkunci di menu. Aksi O03/O04 tetap nonaktif. Tautan Lihat Semua dari O01 dan menu Kelola Penawaran membuka O02.
+Grid menampilkan foto utama privat, kategori, status, judul, lokasi, harga, dan spesifikasi kamar yang tercatat. Tabel menyusun data menjadi baris berlabel pada layar sempit. Pemilih tampilan bertahan dalam sesi. Grid dan tabel berbagi hasil, pagination sembilan penawaran, serta menu aksi yang membuka detail baca saja. Pengajuan yang menunggu pemeriksaan diberi penanda terkunci di menu. Aksi tambah dan ubah membuka O03. Aksi O04 tetap menunggu modulnya. Tautan Lihat Semua dari O01 dan menu Kelola Penawaran membuka O02.
 
 ### O02 V1.3 — Kartu sebagai filter status
 
 Empat kartu statistik menggantikan tab status. Total Properti memilih semua status. Kartu terpilih memakai garis tepi dan latar lembut sesuai warna status serta `aria-pressed`. Filter lanjutan menyediakan semua status termasuk Draf dan berbagi pilihan yang sama dengan kartu. Perubahan status kembali ke halaman pertama sambil mempertahankan filter lain. O01 tetap memakai kartu statistik baca saja.
 
-Toolbar mempertahankan posisi Tambah Penawaran di kanan. Tombol memakai warna cokelat solid, ikon plus, dan warna yang lebih lembut saat nonaktif hingga O03 tersedia. Pemilih tampilan aktif memakai warna cokelat solid dan ikon putih pada kedua tema.
+Toolbar mempertahankan posisi Tambah Penawaran di kanan. Tombol memakai warna cokelat solid, ikon plus, dan radius yang selaras dengan kontrol lainnya. Pemilih tampilan aktif memakai warna cokelat solid dan ikon putih pada kedua tema.
+
+## O03 — Property Editor Pemilik V1.0
+
+[Referensi O03 V1.0](docs/design/o03-property-editor-v1.0.png) menetapkan judul tambah/ubah, lima tab, dan toolbar bawah. O03 memakai layout pemilik, Light Theme V2.0, Neutral Dark, serta satu kolom editor penuh. Instruksi singkat berada di bagian terkait. Harga dan periode sejajar pada layar lebar, pilihan ketersediaan berada di bawahnya, dan identitas yang terkait dengan akun tampil sebagai informasi baca saja.
+
+Informasi Umum, Lokasi, Spesifikasi & Fasilitas, Foto Properti, serta Persetujuan & Pengajuan berbagi isi dan aturan validasi A04. Tab dan tombol Sebelumnya/Selanjutnya mempertahankan isian, sedangkan penyimpanan mengarahkan fokus ke bagian kesalahan pertama. Foto utama mengikuti urutan unggahan dan dapat dipindah. Saat mengubah penawaran revisi, alasan admin tampil di atas editor. Simpan Draf tersedia pada penawaran baru dan draf. Penawaran revisi atau terbit hanya disimpan saat diajukan, supaya versi sebelumnya tidak berubah selama form diisi. Koordinat baru tetap privat sampai admin mencatat persetujuannya.
+
+O01 dan O02 membuka Tambah/Ubah, dengan O02 mempertahankan posisi tombol tambah di kanan toolbar. Pending hanya dapat dibaca. Pemilik mengonfirmasi izin informasi dan nomor WhatsApp pada tab terakhir. Ajukan Pemeriksaan mengirim penawaran ke antrean A03.
