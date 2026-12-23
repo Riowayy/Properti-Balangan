@@ -4,7 +4,7 @@
         <p class="admin-muted">Kelola dan pantau seluruh penawaran properti Anda.</p>
     </div>
 
-    <x-owner.statistics :$stats />
+    <x-owner.statistics :$stats :$status />
 
     <x-card class="admin-panel a02-list o02-list">
         <h2 class="o02-list-title">
@@ -12,26 +12,17 @@
             Daftar Penawaran
         </h2>
 
-        <div class="o02-tabs" role="group" aria-label="Status publikasi">
-            @foreach ($statuses as $key => $label)
-                <x-button class="btn-ghost o02-tab" :aria-pressed="$status === $key ? 'true' : 'false'"
-                    wire:click="selectStatus('{{ $key }}')">
-                    {{ $label }}
-                    <x-badge :value="number_format($counts[$key] ?? 0, 0, ',', '.')" class="a02-badge a02-badge-neutral" />
-                </x-button>
-            @endforeach
-        </div>
-
         <div x-data="{ filtersOpen: false }">
             <div class="o02-search">
                 <x-admin.input aria-label="Cari penawaran" icon="o-magnifying-glass" placeholder="Cari nama atau lokasi"
                     wire:model.live.debounce.350ms="search" maxlength="100" />
-                <x-button label="Filter" icon="o-funnel" class="a04-secondary" aria-controls="o02-filters"
+                <x-button :label="$status === 'draft' ? 'Filter · Draf' : 'Filter'" icon="o-funnel" class="a04-secondary" aria-controls="o02-filters"
                     x-bind:aria-expanded="filtersOpen" @click="filtersOpen = !filtersOpen" />
                 <x-admin.select aria-label="Urutkan" wire:model.live="sort"
                     :options="[['id' => 'latest', 'name' => 'Terbaru'], ['id' => 'oldest', 'name' => 'Terlama']]" />
             </div>
             <div id="o02-filters" class="o02-filters" x-show="filtersOpen" x-cloak>
+                <x-admin.select label="Status publikasi" :options="$statusOptions" wire:model.live="status" />
                 <x-admin.select label="Kategori" placeholder="Semua" :options="$categories" wire:model.live="category" />
                 <x-admin.select searchable prefer-below label="Kecamatan" placeholder="Semua" :options="$districts"
                     wire:model.live="district" />
@@ -49,7 +40,7 @@
                 <x-button icon="o-list-bullet" aria-label="Tabel" class="btn-ghost btn-square"
                     :aria-pressed="$viewMode === 'table' ? 'true' : 'false'" wire:click="selectView('table')" />
             </div>
-            <x-button label="Tambah Penawaran" icon="o-plus" class="a04-secondary" disabled />
+            <x-button label="Tambah Penawaran" icon="o-plus" class="o02-create" disabled />
         </div>
 
         @if ($properties->isEmpty())

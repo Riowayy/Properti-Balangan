@@ -38,10 +38,14 @@ class OwnerDashboardTest extends TestCase
         $this->actingAs($owner->user)->get($url)->assertOk()->assertSeeText('Properti Saya');
 
         $list = Livewire::test(PropertyIndex::class);
-        $this->assertSame(10, $list->viewData('counts')['']);
+        $this->assertSame(10, $list->viewData('stats')['Total Properti']);
         $list->assertSeeText('Draf daftar 10')->assertDontSeeText('Draf privat asing')
             ->call('nextPage')->assertSeeText('Draf daftar 1')->assertDontSeeText('Draf daftar 10')
+            ->set('status', 'draft')->assertSeeText('Draf daftar 10')
+            ->call('selectStatus', '')->assertSet('status', '')
             ->set('search', 'tidak ditemukan')->assertSeeText('Tidak ada penawaran yang cocok.')
+            ->call('selectStatus', 'draft')->assertSet('search', 'tidak ditemukan')
+            ->assertSeeText('Tidak ada penawaran yang cocok.')
             ->call('resetFilters')->call('selectStatus', 'pending')->assertSeeText('Tidak ada penawaran yang cocok.')
             ->call('resetFilters')->call('selectView', 'table')->assertSet('viewMode', 'table');
         Livewire::test(PropertyIndex::class)->assertSet('viewMode', 'table')->call('inspect', $foreign->id)->assertNotFound();

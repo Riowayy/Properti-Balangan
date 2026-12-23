@@ -65,7 +65,7 @@
 .owner-stat[data-tone="live"] { --tone: var(--admin-live); }
 .owner-stat[data-tone="waiting"] { --tone: var(--admin-waiting); }
 .owner-stat[data-tone="revision"] { --tone: var(--admin-revision); }
-.owner-stat dt { grid-column: 1 / -1; font-size: .84rem; font-weight: 700; line-height: 1.35; }
+.owner-stat-label { grid-column: 1 / -1; font-size: .84rem; font-weight: 700; line-height: 1.35; }
 .owner-stat-value { grid-row: 2; font-size: clamp(1.75rem, 2.6vw, 2.45rem); font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .owner-stat-description { grid-column: 1 / -1; color: var(--admin-muted); font-size: .75rem; }
 .owner-stat-icon { grid-column: 2; grid-row: 2; align-self: center; width: 1.5rem; height: 1.5rem; color: var(--tone); }
@@ -127,7 +127,7 @@
 
 @media (min-width: 46rem) {
     .owner-dashboard .owner-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .owner-stat dt { grid-column: 1; }
+    .owner-stat-label { grid-column: 1; }
     .owner-stat-icon { grid-row: 1 / 3; }
 }
 @media (min-width: 64rem) and (max-width: 73.99rem) {
@@ -139,7 +139,7 @@
         background: linear-gradient(90deg, #39231de8, #39231da0 68%, #39231d34);
     }
     .owner-welcome-copy { width: 100%; }
-    .owner-stat dt { min-height: 2.7em; }
+    .owner-stat-label { min-height: 2.7em; }
     .owner-list-header p { font-size: .8rem; }
     .owner-list-header .btn { padding-inline: .6rem; font-size: .75rem; }
     .owner-list-header .btn svg { display: none; }

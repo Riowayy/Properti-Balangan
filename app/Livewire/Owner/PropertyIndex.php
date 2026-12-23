@@ -40,6 +40,10 @@ class PropertyIndex extends PropertyWorkspace
 
     public function updated(string $name): void
     {
+        if ($name === 'status') {
+            $this->selectStatus($this->status);
+        }
+
         if (in_array($name, ['search', 'category', 'district', 'availability', 'sort'], true)) {
             $this->resetPage();
         }
@@ -92,8 +96,7 @@ class PropertyIndex extends PropertyWorkspace
 
         return view('livewire.owner.property-index', [
             'stats' => $this->statistics($counts),
-            'counts' => ['' => $counts->sum()] + $counts->all(),
-            'statuses' => self::STATUSES,
+            'statusOptions' => collect(self::STATUSES)->map(fn ($name, $id) => compact('id', 'name'))->values(),
             'categories' => PropertyCategory::query()->orderBy('name')->get(['id', 'name']),
             'districts' => District::query()->orderBy('name')->get(['id', 'name']),
             'properties' => $query->orderBy('created_at', $direction)->orderBy('id', $direction)->paginate(9),

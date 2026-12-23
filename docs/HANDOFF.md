@@ -1,6 +1,12 @@
 # Handoff Properti Sewaan Balangan
 
-## M5.9.2 — Kelola Penawaran Pemilik O02 V1.2
+## M5.9.2 — Kelola Penawaran Pemilik O02 V1.3
+
+V1.3 mengganti tab dengan empat kartu statistik sebagai filter status. Filter lanjutan tetap menyediakan Draf dan memakai state yang sama dengan kartu. Perubahan status kembali ke halaman pertama dan mempertahankan filter lain. Tambah Penawaran tetap di kanan toolbar dan nonaktif hingga O03 tersedia. Tombol tersebut dan mode Grid/Tabel yang aktif memakai warna cokelat solid. [Desain V1.3](../DESIGN.md#o02-v13--kartu-sebagai-filter-status)
+
+Playwright CLI memeriksa Grid dan Tabel di 1440 × 900 dan 390 × 844 dalam kedua tema, pilihan status dua arah, Draf, pagination, keadaan kosong, reset, serta persistensi tampilan. Regresi O01/O02, Policy, dan katalog publik lulus 16 tes dan 498 asersi. Build Vite, Pint, dan kompilasi Blade lulus. Fixture dan sesi browser sementara dibersihkan.
+
+### Riwayat O02 V1.2
 
 O02 tersedia di `/pemilik/properti` melalui sidebar pemilik dan Lihat Semua di O01. Empat statistik dan detail baca saja berbagi komponen dengan O01. Grid dan tabel memakai satu query berlingkup kepemilikan dengan foto utama privat, kategori, dan lokasi dimuat bersama. Daftar menyediakan tab status, pencarian dengan debounce, filter, pengurutan, dan pagination sembilan penawaran. Preferensi tampilan disimpan dalam sesi. Toolbar menempatkan Tambah Penawaran di kanan di bawah Perlu Revisi. Tambah, edit, dan usulan perubahan menunggu O03/O04. [Desain O02](../DESIGN.md#o02--kelola-penawaran-pemilik-v12)
 

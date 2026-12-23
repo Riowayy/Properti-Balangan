@@ -247,3 +247,9 @@ Kartu statistik memakai aksen warna status, angka tabular, dan deskripsi singkat
 [Referensi O02 V1.1](docs/design/o02-kelola-penawaran-v1.1.png) menetapkan komposisi daftar, statistik, dan penekanan foto. V1.2 memakai sidebar dan header pemilik, empat statistik O01, tab status bergaris bawah, pencarian nama atau lokasi, filter yang dapat dibuka, dan urutan Terbaru/Terlama. Toolbar menempatkan pemilih Grid/Tabel dan Tambah Penawaran di kanan tepat sebelum hasil, di bawah kartu Perlu Revisi.
 
 Grid menampilkan foto utama privat, kategori, status, judul, lokasi, harga, dan spesifikasi kamar yang tercatat. Tabel menyusun data menjadi baris berlabel pada layar sempit. Pemilih tampilan bertahan dalam sesi. Grid dan tabel berbagi hasil, pagination sembilan penawaran, serta menu aksi yang membuka detail baca saja. Pengajuan yang menunggu pemeriksaan diberi penanda terkunci di menu. Aksi O03/O04 tetap nonaktif. Tautan Lihat Semua dari O01 dan menu Kelola Penawaran membuka O02.
+
+### O02 V1.3 — Kartu sebagai filter status
+
+Empat kartu statistik menggantikan tab status. Total Properti memilih semua status. Kartu terpilih memakai garis tepi dan latar lembut sesuai warna status serta `aria-pressed`. Filter lanjutan menyediakan semua status termasuk Draf dan berbagi pilihan yang sama dengan kartu. Perubahan status kembali ke halaman pertama sambil mempertahankan filter lain. O01 tetap memakai kartu statistik baca saja.
+
+Toolbar mempertahankan posisi Tambah Penawaran di kanan. Tombol memakai warna cokelat solid, ikon plus, dan warna yang lebih lembut saat nonaktif hingga O03 tersedia. Pemilih tampilan aktif memakai warna cokelat solid dan ikon putih pada kedua tema.
