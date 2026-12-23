@@ -86,6 +86,9 @@
     @endif
 
     <div class="a04-layout">
+        @if ($ownerEditor)
+            <x-owner.editor-guide />
+        @endif
         <form class="admin-panel a04-form" @submit.prevent>
             <section id="a04-panel-general" role="tabpanel" aria-labelledby="a04-tab-general" x-show="$wire.tab === 'general'" class="a04-fields" tabindex="-1">
                 <div class="a04-section-heading">

@@ -1,6 +1,10 @@
 # Handoff Properti Sewaan Balangan
 
-## M5.9.3 — Property Editor Pemilik O03 V1.0
+## M5.9.3 — Property Editor Pemilik O03 V1.1
+
+V1.1 menambahkan Panduan Pengisian kontekstual untuk kelima tab O03. Panel melekat di kanan pada layout desktop 70:30 dan bisa dibuka atau ditutup di atas form seluler. [Desain V1.1](../DESIGN.md#o03-v11--panduan-pengisian)
+
+### Riwayat O03 V1.0
 
 O03 tersedia dari Tambah Penawaran dan Ubah di O01/O02. Editor lima tab berbagi validasi, upload privat, pengurutan foto, pemilih lokasi, dan transaksi penyimpanan dengan A04. Tampilan pemilik memakai satu kolom. Simpan Draf berlaku untuk penawaran baru atau draf. Untuk revisi dan perubahan penawaran terbit, isian hanya ditulis saat diajukan. [Desain O03](../DESIGN.md#o03--property-editor-pemilik-v10)
 

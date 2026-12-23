@@ -261,3 +261,7 @@ Toolbar mempertahankan posisi Tambah Penawaran di kanan. Tombol memakai warna co
 Informasi Umum, Lokasi, Spesifikasi & Fasilitas, Foto Properti, serta Persetujuan & Pengajuan berbagi isi dan aturan validasi A04. Tab dan tombol Sebelumnya/Selanjutnya mempertahankan isian, sedangkan penyimpanan mengarahkan fokus ke bagian kesalahan pertama. Foto utama mengikuti urutan unggahan dan dapat dipindah. Saat mengubah penawaran revisi, alasan admin tampil di atas editor. Simpan Draf tersedia pada penawaran baru dan draf. Penawaran revisi atau terbit hanya disimpan saat diajukan, supaya versi sebelumnya tidak berubah selama form diisi. Koordinat baru tetap privat sampai admin mencatat persetujuannya.
 
 O01 dan O02 membuka Tambah/Ubah, dengan O02 mempertahankan posisi tombol tambah di kanan toolbar. Pending hanya dapat dibaca. Pemilik mengonfirmasi izin informasi dan nomor WhatsApp pada tab terakhir. Ajukan Pemeriksaan mengirim penawaran ke antrean A03.
+
+### O03 V1.1 — Panduan Pengisian
+
+Panel panduan mengikuti tab aktif. Pada desktop, editor dan panduan memakai proporsi 70:30, dengan panduan tetap terjangkau di kanan saat menggulir. Pada seluler, panduan berada di atas form dan tertutup saat halaman dibuka. Isinya merangkum aturan harga, lokasi, spesifikasi, foto, persetujuan, dan pemeriksaan sesuai tab. Panel memakai token Light Theme V2.0 dan Neutral Dark.
